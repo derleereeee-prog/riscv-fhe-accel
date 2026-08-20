@@ -1,0 +1,9 @@
+step	operation	source	target	pre_hash	post_hash	result	timestamp	notes
+PREFLIGHT	verify current writers and protected paths	external_repos/ara/apps/fhe_fastks_direct/; worklog/poly_mac/; runs/development/poly_mac/	N/A	N/A	N/A	PASS	2026-08-18	No current writer into frozen research root; active source/runner/plans remain separate.
+MANIFEST	freeze 124-file premove manifest	research/poly_mac/	worklog/GOAL_2K_PREMOVE_MANIFEST.tsv	N/A	N/A	PASS	2026-08-18	All remaining files classified as frozen evidence; no speculative exclusions.
+STAGE_COPY	rsync exact evidence tree	research/poly_mac/	archives/phase/2026-07-13_to_07-18/poly_mac/experiment/	per-file in manifest	per-file in integrity map	PASS	2026-08-18	124 files staged; canonical STAGE_CONCLUSIONS.md was not duplicated.
+INTEGRITY	compare hashes and sizes	staged files	archives/phase/2026-07-13_to_07-18/poly_mac/experiment/	per-file	per-file	PASS	2026-08-18	124/124 content and size matches.
+REFERENCE_REWRITE	update current navigation only	PROJECT_INDEX.md; ACTIVE_CAPABILITY_MAP.tsv; SCRIPT_CAPABILITY_MAP.tsv; worklog/poly_mac/*	archive experiment paths	N/A	N/A	PASS	2026-08-18	Portable relative links; historical Goal2J literals preserved.
+STALE_SCAN	audit current references and Markdown links	current navigation and worklog/poly_mac/	N/A	N/A	N/A	PASS	2026-08-18	0 stale current old-root references; 0 broken links; 0 new absolute live links.
+REMOVE_SOURCE	remove successfully migrated frozen evidence files	research/poly_mac/ (124 files)	N/A	manifest hashes	N/A	PASS	2026-08-18	Only frozen evidence files removed; no active source/plan/RTL touched.
+POST_VALIDATE	verify archive and protected trees	archive experiment; active source; plans; development outputs	N/A	N/A	N/A	PASS	2026-08-18	Archive contains 124 files; protected workflow unchanged; no benchmark/build/replay executed.

@@ -1,0 +1,10 @@
+case_id	operation	command_or_method	result	output	mutations
+R01	archive validation	ROOFLINE_OUTPUT_ROOT=runs/validation/goal3f/R01_roofline analysis/roofline/run_v2.sh	PASS	13 formal rows + point table	only runs/validation
+R02	archive analysis	python3 analysis/barrett/candidate_s/analyze_v13.py --runs-root validation copy	PASS	V13 delta 14847; 83457/68610 match	only runs/validation
+R03	current check + historical replay	fhe_ntt.../run_active.sh --check; Verilator archived H4 ELF no timeout	PASS	forward359329; SUCCESS; hw892415	validation copy only; source untouched
+R04	current check + historical replay	--check; Verilator archived A2 ELF	PASS	33811 hw-cycles; SUCCESS	validation copy; build products pre-existing/current generated
+R05	current check + historical replay	--check; Verilator archived M1 ELF	PASS	20147 hw-cycles; SUCCESS	validation copy; build products pre-existing/current generated
+R06	current check + current ELF replay	--check; Verilator current FastKS ELF no timeout	PASS	29291 hw-cycles; SUCCESS	validation copy only
+R07	package smoke	four temporary CMake configure/build projects	PASS	4/4 compile+link	/tmp and validation logs only
+R08	gem5 check + smoke	tools/gem5/run_gem5.sh --check/--run	DEFERRED	launch/config produced; timeout before completion	validation output only
+R09	dependency dry-run	make -C <root> -n all	PASS	5/5	logs under validation only

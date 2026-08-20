@@ -1,0 +1,2 @@
+[LWE-KeySwitch RVV] self-check: OK
+BENCH TFHE gate bootstrap (EvalBinGate AND) cycles: 97050661

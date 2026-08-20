@@ -1,0 +1,9 @@
+check	command	result	evidence	notes
+gem5_path_check	tools/gem5/run_gem5.sh --check --workload standalone/benchmark/bin/small/bench_add --run-id goal3p_path_check	PASS	worklog/goal3p_gem5_check.log	no simulation
+pmul_legacy_dryrun	make -C standalone/kernels/pmul -n run_*	PASS	worklog/goal3p_pmul_legacy_dryrun.log	canonical runner; local m5out writer=0
+automorph_legacy_dryrun	make -C standalone/kernels/automorph -n run*	PASS	worklog/goal3p_automorph_legacy_dryrun.log	canonical runner; local m5out writer=0
+benchmark_legacy_dryrun	make -C standalone/benchmark -n run_*	PASS	worklog/goal3p_benchmark_legacy_dryrun.log	canonical runner; old root paths=0; local m5out writer=0
+root_m5out_writer_check	static active Makefile audit	PASS	worklog/GOAL_3P_GEM5_VALIDATION.tsv	root m5out writers=0
+G12_hash_identity	pre-move source vs target m5out SHA-256	PASS	worklog/GOAL_3P_CONTENT_INTEGRITY.tsv	byte-identical preserve-with-owning-subsystem
+G13_hash_identity	pre-move source vs target m5out SHA-256	PASS	worklog/GOAL_3P_CONTENT_INTEGRITY.tsv	byte-identical preserve-with-owning-subsystem
+G17_hash_identity	pre-move source vs target m5out SHA-256	PASS	worklog/GOAL_3P_CONTENT_INTEGRITY.tsv	byte-identical preserve-with-owning-subsystem

@@ -1,0 +1,8 @@
+path	role	writes_old_closeout_tree	status	evidence
+research/ara_ntt_final_closeout/scripts/run_all.sh	FROZEN_REFERENCE	YES	HISTORICAL_LAYOUT_BOUND	retained only inside staged archive; not current tooling
+research/ara_ntt_final_closeout/scripts/collect_results.py	FROZEN_REFERENCE	NO	HISTORICAL_LAYOUT_BOUND	read-only postprocessor
+research/ara_ntt_final_closeout/scripts/verify_closeout.py	FROZEN_REFERENCE	NO	HISTORICAL_LAYOUT_BOUND	read-only validator
+external_repos/ara/apps/fhe_ntt_openfhe_n4096/run_active.sh	CURRENT_DEVELOPMENT_RUNNER	NO	CURRENT_WRITER=0	writes only runs/development/ntt_n4096/<run-id>
+PROJECT_INDEX.md	CURRENT_NAVIGATION	NO	CURRENT_WRITER=0	points to active runner and archive experiment
+worklog/ACTIVE_CAPABILITY_MAP.tsv	CURRENT_NAVIGATION	NO	CURRENT_WRITER=0	points to active runner
+worklog/SCRIPT_CAPABILITY_MAP.tsv	CURRENT_NAVIGATION	NO	CURRENT_WRITER=0	frozen validators point to archive

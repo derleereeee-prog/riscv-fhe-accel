@@ -1,0 +1,9 @@
+step	operation	source	target	pre_hash	post_hash	result	timestamp	notes
+PREFLIGHT	verify approved components	research/ara_barrett_vminu_correction	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment	NA	NA	PASS	2026-08-17T23:00:00+08:00	Goal2G exclusions re-read; target absent
+BASELINE	read-only analyzer	temp copy of old runs	TEMP_OLD_ROOT_ANALYSIS	NA	NA	PASS	2026-08-17T23:00:00+08:00	V13_STATUS=PASS; no repository evidence modified
+DECOUPLE	modify canonical analyzer	analysis/barrett/candidate_s/analyze_v13.py	analysis/barrett/candidate_s/analyze_v13.py	3ac432ac7f47f02911be96ab59aa7d1604af2234a73f76c31575ff32f2a16f30	modified	PASS	2026-08-17T23:00:00+08:00	required --runs-root; no fallback; fail closed
+STAGE_COPY	copy approved evidence	research/ara_barrett_vminu_correction	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment	NA	NA	PASS	2026-08-17T23:00:00+08:00	109 files; __pycache__ excluded
+ARCHIVE_VALIDATE	staged analyzer	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/runs	TEMP_ARCHIVE_ROOT_ANALYSIS	NA	NA	PASS	2026-08-17T23:00:00+08:00	semantic output byte equality
+REFERENCE_REWRITE	update current navigation	current metadata	archive paths	NA	NA	PASS	2026-08-17T23:00:00+08:00	approved rows only; historical reports untouched
+REMOVE_SOURCE	delete approved evidence components	research/ara_barrett_vminu_correction	archive experiment	NA	NA	PASS	2026-08-17T23:00:00+08:00	old root retains only excluded __pycache__
+POST_VALIDATE	old-path scan	repository	current consumers	NA	NA	PASS	2026-08-17T23:00:00+08:00	CURRENT_LIVE_REFERENCE=0; UNKNOWN=0

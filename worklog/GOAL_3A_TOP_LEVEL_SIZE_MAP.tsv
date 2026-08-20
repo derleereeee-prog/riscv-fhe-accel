@@ -1,0 +1,59 @@
+entry	logical_size_bytes	file_count	largest_immediate_child	large_class	notes
+.agents	0	0	N/A	NONE	empty control directory
+.claude	123	1	settings.local.json	NONE	local agent settings
+.codex	0	0	N/A	NONE	empty project-local control directory
+.contam_bak	129720	4	src_core_include_math_hal_intnat_transformnat-impl.h	NONE	contamination backup; preserved for provenance
+.git	517428011	7636	objects	>100MB	repository metadata; not a Goal 3A mutation target
+.gitignore	363	1	N/A	NONE	repository control file
+.tools	50	0	verilator-root	NONE	local tooling indirection
+.venv-ara	82271263	2349	lib	NONE	virtual environment; rebuildable only after dependency closure
+.venv-roofline	175198939	4384	lib	>50MB	virtual environment; rebuildable only after dependency closure
+.worktrees	24971186408	19430	ara-roofline-v2-baseline	>1GB	detached worktree collection; provenance and active-state audit required
+ARA_BARRETT_VMINU_CORRECTION_OPTIMIZATION.md	10939	1	N/A	NONE	root design note
+ARA_BARRETT_VMINU_CORRECTION_OPTIMIZATION.md:Zone.Identifier	25	1	N/A	NONE	filesystem metadata sidecar
+Ara_Barrett_Operator_Execution_Ledger_V11.xlsx	60584	1	N/A	NONE	root evidence ledger
+Ara_Barrett_Operator_Execution_Ledger_V11.xlsx:Zone.Identifier	25	1	N/A	NONE	filesystem metadata sidecar
+CANONICAL_ASSET_MAP.tsv	8427	1	N/A	NONE	current navigation metadata
+CURRENT_PROJECT_MAP.tsv	11635	1	N/A	NONE	current navigation metadata
+HANDOFF_HW_EXTENSION.md	11869	1	N/A	NONE	project handoff document
+ISA_reference	11372354	104	riscv-vector-primer	>10MB	reference corpus
+PROJECT_INDEX.md	4874	1	N/A	NONE	canonical entry index
+PROJECT_REORGANIZATION_PLAN.md	10414	1	N/A	NONE	reorganization design record
+TODOlist.md	8985	1	N/A	NONE	work planning record
+analysis	103754	20	barrett	NONE	current analysis home
+archives	8694575640	2538	phase	>1GB	canonical frozen evidence archive
+automorph	1625054	32	bin	>1MB	legacy standalone implementation plus products
+barrett.patch	1431	1	N/A	NONE	patch provenance
+benchmark	894639415	124	tfhe_data	>100MB	mixed benchmark source and generated products
+data	139939450	170	ara_ntt_refactor_v2_child_parent.csv	>100MB	frozen/generated evidence; ownership must stay explicit
+decomp	6483369	23	bin	>1MB	standalone decomposition source and products
+example-ofhe-app	28312348	93	build	>10MB	OpenFHE example plus build products
+external_repos	17925614531	22285	ara	>1GB	external source checkout collection
+gem5-model	21239	5	__pycache__	NONE	standalone gem5 model files; active-role closure needed
+gem5-results	95527	2	neural-net-small-scalar.log	NONE	legacy gem5 result pair
+hardware_baseline	574140	217	logs	NONE	mixed baseline scripts/reports/logs
+keyswitch_mul_rvv_plan.md	24669	1	N/A	NONE	planning document
+logs	18348	9	gem5_profile_full.log	NONE	root legacy software logs
+m5out	485781	7	stats.txt	NONE	root gem5 generated output
+my_review	16912	4	OWNERSHIP_MAP.md	NONE	review/audit notes
+ntt	1293436	15	bin	>1MB	standalone NTT source and products
+openfhe-development	513663898	3318	build	>100MB	active OpenFHE checkout with dirty RVV changes
+openfhe-install	56398196	359	lib	>50MB	OpenFHE install prefix
+openfhe-install-baseline	56392077	359	lib	>50MB	OpenFHE baseline install prefix
+openfhe-install-clang18	56605472	362	lib	>50MB	OpenFHE clang18 install prefix
+openfhe-install-purescalar	56050728	359	lib	>50MB	OpenFHE purescalar install prefix
+paper	10255	1	draft_main.tex	NONE	paper draft
+pmul	4544702	36	bin	>1MB	separate standalone modular/poly-MAC source
+reference-paper	10731474	6	ARV_Q	>10MB	literature/reference corpus
+report	1301060	80	roofline_ara_fhe	>1MB	mixed legacy reports and residues
+research	38069018	88	ara_ntt_branchless_correction	>10MB	historical experiment trees and residues
+research-plan-V0.1.md	26696	1	N/A	NONE	planning document
+research_prompts	3231	1	RVV_MICROARCH_WEB_PROMPT.md	NONE	research prompt record
+results	6183692	81	pre_extension_baseline_2026_07	>1MB	gem5/config result families
+riscv64-toolchain.cmake	1306	1	N/A	NONE	build/toolchain configuration
+runs	380632529	82	development	>100MB	current development output home
+schedule.md	19044	1	N/A	NONE	schedule record
+scripts	0	0	N/A	NONE	empty root script directory
+tools	69705	6	generate_ara_ntt_refactor_v22.py	NONE	current utility/observer tooling
+trace_hart_0.dasm	9877530	1	N/A	>1MB	root trace artifact
+worklog	2715544	192	analysis	>1MB	current audit/index/workflow record

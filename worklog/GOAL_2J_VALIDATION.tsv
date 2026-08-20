@@ -1,0 +1,15 @@
+check	path_or_command	result	notes
+active_source_count	external_repos/ara/apps/fhe_fastks_direct/	PASS	exactly one writable canonical Poly-MAC/FastKS source
+source_dependency	pmul/poly_mac_rvv.c	PASS	shared read-only arithmetic dependency; not a second canonical source
+initial_source_hash_relation	external_repos/ara/apps/fhe_fastks_direct/{main.c,kernel/fastks_direct.c,kernel/fastks_direct.h}	RECORDED	8c2f3eb0...; f26c26ed...; fafe1b18...; runner creation did not alter source
+active_runner	external_repos/ara/apps/fhe_fastks_direct/run_active.sh	PASS	current runner exists and is executable
+runner_check	run_active.sh --check --run-id audit_l2	PASS	L2_BUILD_VALIDATED; make -n resolution passed
+development_output	runs/development/poly_mac/<run-id>/	PASS	separate output root; no historical writes
+plans_separated	worklog/poly_mac/plans/	PASS	active plans no longer reside in research/poly_mac
+current_writer_scan	research/poly_mac/	PASS	CURRENT_DEVELOPMENT_WRITER=0
+historical_result	archives/phase/2026-07-13_to_07-18/poly_mac/STAGE_CONCLUSIONS.md	PASS	single canonical historical conclusion
+frozen_deletions	research/poly_mac/	0	no historical evidence deleted
+algorithm_changes	all scoped source	0	no algorithm modification
+observer_rtl_changes	all observer RTL	0	no observer modification
+new_broken_live_refs	current navigation and active workspace	0	validated local links
+new_machine_absolute_refs	current runner/navigation	0	no hardcoded machine path

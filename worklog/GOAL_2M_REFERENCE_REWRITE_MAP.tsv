@@ -1,0 +1,15 @@
+consumer_file	original_reference	replacement_reference	reference_role	validation
+archives/phase/2026-07-27_to_08-10/roofline_barrett/ARA_FHE_ROOFLINE_V2.md	experiment/families/F01/data/ara_fhe_roofline_v2.csv	unchanged archive-relative reference	ALREADY_PORTABLE	PASS
+archives/phase/2026-07-27_to_08-10/roofline_barrett/ARA_FHE_ROOFLINE_V2.md	experiment/families/F04/figures/ara_fhe_roofline_v2_physical_axi.svg	unchanged archive-relative reference	ALREADY_PORTABLE	PASS
+archives/phase/2026-07-27_to_08-10/roofline_barrett/ARA_FHE_ROOFLINE_V2.md	experiment/families/F04/ROOFLINE_V2_SIGNAL_AND_DATA_AUDIT.md	unchanged archive-relative reference	ALREADY_PORTABLE	PASS
+worklog/DOCUMENT_RELATION_MAP.tsv	report/roofline_ara_fhe/ARA_BARRETT_AE_LAUNCH_CADENCE_V12.md	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F03/ARA_BARRETT_AE_LAUNCH_CADENCE_V12.md	CURRENT_LIVE_REFERENCE	PASS
+worklog/DOCUMENT_RELATION_MAP.tsv	report/roofline_ara_fhe/ARA_BARRETT_V6B_DYNAMIC_DEPENDENCY.md	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F03/ARA_BARRETT_V6B_DYNAMIC_DEPENDENCY.md	CURRENT_LIVE_REFERENCE	PASS
+worklog/DOCUMENT_RELATION_MAP.tsv	report/roofline_ara_fhe/ROOFLINE_V2_SIGNAL_AND_DATA_AUDIT.md	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F04/ROOFLINE_V2_SIGNAL_AND_DATA_AUDIT.md	CURRENT_LIVE_REFERENCE	PASS
+analysis/roofline/run_v2.sh	report/roofline_ara_fhe default data root	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F01	CURRENT_LIVE_REFERENCE	PASS
+analysis/roofline/validate_v2.py	report/roofline_ara_fhe default data root	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F01	CURRENT_LIVE_REFERENCE	PASS
+analysis/roofline/plot_v2.py	report/roofline_ara_fhe default data root	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F01	CURRENT_LIVE_REFERENCE	PASS
+analysis/barrett/raw_dependency/analyze_v8_uid_critical_path.py	report/roofline_ara_fhe default input root	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F03	CURRENT_LIVE_REFERENCE	PASS
+analysis/barrett/cadence/analyze_v12_cadence.py	report/roofline_ara_fhe default input root	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F03	CURRENT_LIVE_REFERENCE	PASS
+analysis/barrett/vlsu_wb/analyze_v6c.py	report/roofline_ara_fhe default input root	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F03	CURRENT_LIVE_REFERENCE	PASS
+analysis/barrett/operand_gating/analyze_v10_gating.py	report/roofline_ara_fhe/data/ara_barrett_dependency_trace_v9.csv	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F03/data/ara_barrett_dependency_trace_v9.csv	CURRENT_LIVE_REFERENCE	PASS
+analysis/barrett/*/README.md	report/roofline_ara_fhe/scripts/*	unchanged historical origin literal	HISTORICAL_LITERAL	PRESERVED

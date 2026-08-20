@@ -1,0 +1,5 @@
+prefix	build_dir	source_dir	configure_evidence	compiler_check	dependency_check	cmake_package_check	current_readers	unique_provenance	deletion_eligibility	result
+openfhe-install	openfhe-development/build	openfhe-development	CMakeCache Release; prefix and rv64gcv recorded	Clang 18.1.3 recorded	OpenFHEConfig and static libs present	PASS	benchmark/Makefile	NO	NO	RETAIN_CURRENT_CANONICAL
+openfhe-install-baseline	openfhe-development/build-baseline	openfhe-development	CMakeCache Release; OPENFHE_DISABLE_EVALMULT_FUSED	Clang 18.1.3 recorded	OpenFHEConfig and static libs present	PASS	benchmark/Makefile	YES	NO	RETAIN_HISTORICAL_DISTINCT
+openfhe-install-clang18	openfhe-development/build-clang18-clean	openfhe-development	CMakeCache Release; rv64gcv recorded	Clang 18.1.3 recorded	OpenFHEConfig and static libs present	PASS	benchmark/Makefile	YES	NO	RETAIN_HISTORICAL_DISTINCT
+openfhe-install-purescalar	openfhe-development/build-purescalar	openfhe-development	CMakeCache Release; rv64gc recorded	Clang 18.1.3 recorded	OpenFHEConfig and static libs present	PASS	no current executable reader found	YES	NO	RETAIN_HISTORICAL_DISTINCT

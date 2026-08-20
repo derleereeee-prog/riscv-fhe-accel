@@ -1,0 +1,29 @@
+entry	current_state	future_disposition	proposed_target	physical_action_in_goal_3A	readiness	requires_goal	reason
+.worktrees	detached worktrees, 24.97GB	DEDICATED_GOAL	.worktrees or per-worktree archive	NONE	NOT_READY	Goal3C/worktree audit
+analysis	canonical analyzers	KEEP_ROOT	analysis/	NONE	READY	current writer/reader closure
+archives	canonical frozen evidence	KEEP_ROOT	archives/	NONE	READY	archive root already canonical
+external_repos	active source checkouts	KEEP_ROOT	external_repos/	NONE	READY	active source protection
+runs	development outputs	KEEP_ROOT	runs/	NONE	READY	current runner output home
+tools	current utility tooling	KEEP_ROOT	tools/	NONE	READY	promoted tooling
+worklog	current audit/index records	KEEP_ROOT	worklog/	NONE	READY	canonical coordination home
+openfhe-development	active dirty checkout	KEEP_ROOT	openfhe-development/	NONE	READY	active source; no move
+gem5-model	standalone model, revision closure incomplete	KEEP_UNTIL_DEPENDENCY_CLOSED	gem5-model/	NONE	NOT_READY	Goal3C
+gem5-results	legacy result pair	DEDICATED_GOAL	archives/gem5-results/	NONE	NOT_READY	Goal3C producer/config binding
+openfhe-install*	four install prefixes	DEDICATED_GOAL	canonical toolchain prefixes	NONE	NOT_READY	Goal3D consumer/compiler closure
+data	frozen evidence tables	KEEP_UNTIL_DEPENDENCY_CLOSED	archives/family evidence	NONE	NOT_READY	Goal3B family binding
+logs	legacy root logs	KEEP_UNTIL_DEPENDENCY_CLOSED	archives/family evidence	NONE	NOT_READY	Goal3B producer binding
+results	gem5/config families	KEEP_UNTIL_DEPENDENCY_CLOSED	archives/gem5-results	NONE	NOT_READY	Goal3C
+m5out	generated gem5 outputs	KEEP_UNTIL_DEPENDENCY_CLOSED	archives/gem5-results	NONE	NOT_READY	Goal3C
+automorph	legacy source/products	DEDICATED_GOAL	references/legacy-source or canonical app home	NONE	NOT_READY	Goal3E source responsibility
+decomp	legacy source/products	DEDICATED_GOAL	references/legacy-source or canonical app home	NONE	NOT_READY	Goal3E source responsibility
+ntt	legacy source/products	DEDICATED_GOAL	references/legacy-source or canonical app home	NONE	NOT_READY	Goal3E source responsibility
+pmul	separate modular/poly-MAC source	DEDICATED_GOAL	references/legacy-source or canonical app home	NONE	NOT_READY	Goal3E; not M1
+benchmark	mixed source/generated	DEDICATED_GOAL	benchmark/ plus archives	NONE	NOT_READY	active/generated split
+hardware_baseline	mixed scripts/reports/logs	DEDICATED_GOAL	tools/analysis/archives	NONE	NOT_READY	active/historical split
+report	legacy reports/residue	KEEP_UNTIL_DEPENDENCY_CLOSED	archives/ or references	NONE	NOT_READY	family-level link closure
+research	frozen evidence residues	KEEP_UNTIL_DEPENDENCY_CLOSED	archives/phase/...	NONE	NOT_READY	per-bundle evidence closure
+ISA_reference	reference corpus	MOVE_TO_REFERENCES	references/isa/	NONE	READY_FOR_GOAL_3E	literature-only move design
+reference-paper	literature corpus	MOVE_TO_REFERENCES	references/papers/	NONE	READY_FOR_GOAL_3E	literature-only move design
+paper	paper draft	MOVE_TO_REFERENCES	references/papers/	NONE	READY_FOR_GOAL_3E	manual authoring decision
+research_prompts	prompt record	MOVE_TO_REFERENCES	references/prompts/	NONE	READY_FOR_GOAL_3E	no active writer
+root documents	mixed plans/ledgers/sidecars	DEDICATED_GOAL	references/notes/ledgers/metadata	NONE	NOT_READY	preserve current navigation and provenance first

@@ -1,0 +1,26 @@
+root	relation	consumer	target	evidence	notes
+benchmark	source	benchmark/Makefile	benchmark/*.cpp	SRCS variable and target rules	current harness sources
+benchmark	supporting-root	benchmark/Makefile	ntt	absolute object variables and include paths	legacy benchmark build dependency
+benchmark	supporting-root	benchmark/Makefile	pmul	absolute object variables and include paths	legacy benchmark build dependency
+benchmark	supporting-root	benchmark/Makefile	automorph	absolute object variables and include paths	legacy benchmark build dependency
+benchmark	supporting-root	benchmark/Makefile	decomp	absolute object variables and include paths	legacy benchmark build dependency
+benchmark	object	benchmark/Makefile	ntt/bin/ntt-rvv.o	NTT_OBJ	NTT support
+benchmark	object	benchmark/Makefile	pmul/bin/barrett-rvv.o	BARRETT-RVV.O	PMUL support
+benchmark	object	benchmark/Makefile	pmul/bin/barrett_scalar_rvv.o	BARRETT_SCALAR_RVV.O	PMUL support
+benchmark	object	benchmark/Makefile	pmul/bin/modadd_rvv.o	MODADD_RVV.O	PMUL support
+benchmark	object	benchmark/Makefile	automorph/bin/automorph_precomp_rvv.o	AUTOMORPH_PRECOMP_RVV.O	Automorph support
+benchmark	object	benchmark/Makefile	automorph/bin/automorph_naive_rvv.o	AUTOMORPH_NAIVE_RVV.O	Automorph support
+benchmark	object	benchmark/Makefile	decomp/bin/switch_crt_basis_rvv.o	SWITCH_CRT_BASIS_RVV.O	Decomp support
+benchmark	object	benchmark/Makefile	decomp/bin/dcrtpoly_approx_switch_rvv_override.o	DCRTPOLY_APPROX_SWITCH_RVV_OVERRIDE.O	Decomp support
+benchmark	object	benchmark/Makefile	decomp/bin/signed_decomp_rvv.o	SIGNED_DECOMP_RVV.O	Decomp support
+benchmark	object	benchmark/Makefile	decomp/bin/signed_decomp_rvv_override.o	SIGNED_DECOMP_RVV_OVERRIDE.O	Decomp support
+ntt	build-recipe	ntt/Makefile	ntt/Makefile	make -n all	5/5 dry-run
+ntt	openfhe-prefix	benchmark/Makefile	tools/openfhe/env.sh	OPENFHE_* variables; run_active.sh	variants remain distinct
+pmul	build-recipe	pmul/Makefile	pmul/Makefile	make -n all	5/5 dry-run
+pmul	openfhe-prefix	benchmark/Makefile	tools/openfhe/env.sh	OPENFHE_* variables; run_active.sh	variants remain distinct
+automorph	build-recipe	automorph/Makefile	automorph/Makefile	make -n all	5/5 dry-run
+automorph	openfhe-prefix	benchmark/Makefile	tools/openfhe/env.sh	OPENFHE_* variables; run_active.sh	variants remain distinct
+decomp	build-recipe	decomp/Makefile	decomp/Makefile	make -n all	5/5 dry-run
+decomp	openfhe-prefix	benchmark/Makefile	tools/openfhe/env.sh	OPENFHE_* variables; run_active.sh	variants remain distinct
+benchmark	build-recipe	benchmark/Makefile	benchmark/Makefile	make -n all	5/5 dry-run
+benchmark	openfhe-prefix	benchmark/Makefile	tools/openfhe/env.sh	OPENFHE_* variables; run_active.sh	variants remain distinct

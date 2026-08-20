@@ -1,0 +1,9 @@
+--- WORKTREE LIST ---
+worktree /home/derleere/NTT-RVV-project/external_repos/ara
+HEAD ab4158aeeb552a5b6f9aebed7fca0e51aa003534
+branch refs/heads/main
+
+worktree /home/derleere/NTT-RVV-project/.worktrees/ara-roofline-v2-baseline
+HEAD ab4158aeeb552a5b6f9aebed7fca0e51aa003534
+detached
+

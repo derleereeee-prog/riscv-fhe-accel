@@ -1,0 +1,3 @@
+version,forward_cycles,alu_util_pct,mfpu_util_pct,vlsu_util_pct,source_wait_lane_cycles,mfpu_source_wait_lane_cycles,fu_busy_wait_lane_cycles,operand_wait_lane_cycles,vrf_active_lane_cycles,pe_backpressure_lane_cycles,vlsu_address_wait_cycles,opv4_vrf_denials,opv4_raw_scoreboard_stall
+K0,382688,53.66564930178109,18.662461326197842,46.769953591437414,252956,69110,0,317974,507092,212468,28681,0,32246
+H4,358854,42.74941898376498,15.908419580107788,46.36676754334632,122148,40448,0,227476,446194,94204,27338,0,10752

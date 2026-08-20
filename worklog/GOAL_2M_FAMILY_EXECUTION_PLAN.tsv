@@ -1,0 +1,7 @@
+family_id	planned_source_scope	archive_target	exclude	transaction_order	validation_gate	status
+F01	logs/roofline_v2_baseline; data/ara_fhe_roofline_v2.csv	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F01/	__pycache__ only	1	148 files; V2 CSV/log/ELF critical hashes; canonical link closure	PASS
+F02	logs/ceilings_v1; V1 CSV; ceiling/mixed-work figures; README/V1 report	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F02/	__pycache__ only	2	100 files; critical hashes and report links	PASS
+F03	Barrett logs/data/graphs/reports and historical scripts	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F03/; scripts under experiment/historical_tooling/scripts/	__pycache__ only	3	1335 files; critical hashes; historical tooling preserved	PASS
+F04	Roofline V2b/V2c/V2d logs/data/figures/reports	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F04/	__pycache__ only	4	390 files; V2b/V2c links and hashes	PASS
+F05	NTT reports/logs and independent probe data	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F05/	__pycache__ only	5	75 files; NTT critical hashes and links	PASS
+F06	scripts/__pycache__/	EXCLUDED_FROM_ARCHIVE	YES; DELETE=NO	6	36 files remain as explicit cache residue	EXCLUDED_NOT_MOVED

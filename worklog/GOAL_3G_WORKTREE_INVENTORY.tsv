@@ -1,0 +1,2 @@
+worktree	root_repo	identity_type	size_bytes	file_count	registered	HEAD	branch_state	gitdir_status	classification	delete_ready	notes
+.worktrees/ara-roofline-v2-baseline	external_repos/ara	REGISTERED_WORKTREE	24971186408	19430	YES (external_repos/ara worktree list)	ab4158aeeb552a5b6f9aebed7fca0e51aa003534	DETACHED; grafted HEAD	valid linked gitdir	PRESERVE_UNTRACKED_UNIQUE_FILES	NO	root-repo worktree list omits it; Ara repository registers it

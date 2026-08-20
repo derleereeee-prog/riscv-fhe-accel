@@ -1,0 +1,9 @@
+variant	step	path	operation	result	timestamp	notes
+current	PREFLIGHT_METADATA_SCAN	openfhe-install/lib/OpenFHE	READ_ONLY	RELOCATION_FAILED_NONRELOCATABLE	2026-08-18T21:09:03	hard-coded old absolute prefix; Goal 3Q §10 prohibits patching installed export
+current	ROLLBACK_DECISION	openfhe-install/	NO_MOVE	PASS	2026-08-18T21:09:03	source prefix retained in place; no staged copy or deletion
+baseline	PREFLIGHT_METADATA_SCAN	openfhe-install-baseline/lib/OpenFHE	READ_ONLY	RELOCATION_FAILED_NONRELOCATABLE	2026-08-18T21:09:03	hard-coded old absolute prefix; Goal 3Q §10 prohibits patching installed export
+baseline	ROLLBACK_DECISION	openfhe-install-baseline/	NO_MOVE	PASS	2026-08-18T21:09:03	source prefix retained in place; no staged copy or deletion
+clang18	PREFLIGHT_METADATA_SCAN	openfhe-install-clang18/lib/OpenFHE	READ_ONLY	RELOCATION_FAILED_NONRELOCATABLE	2026-08-18T21:09:03	hard-coded old absolute prefix; Goal 3Q §10 prohibits patching installed export
+clang18	ROLLBACK_DECISION	openfhe-install-clang18/	NO_MOVE	PASS	2026-08-18T21:09:03	source prefix retained in place; no staged copy or deletion
+purescalar	PREFLIGHT_METADATA_SCAN	openfhe-install-purescalar/lib/OpenFHE	READ_ONLY	RELOCATION_FAILED_NONRELOCATABLE	2026-08-18T21:09:03	hard-coded old absolute prefix; Goal 3Q §10 prohibits patching installed export
+purescalar	ROLLBACK_DECISION	openfhe-install-purescalar/	NO_MOVE	PASS	2026-08-18T21:09:03	source prefix retained in place; no staged copy or deletion

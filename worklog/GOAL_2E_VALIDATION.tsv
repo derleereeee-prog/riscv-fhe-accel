@@ -1,0 +1,16 @@
+check_id	capability	check	expected	observed	result	notes
+MD-TARGET	ModDown A2	target exists	YES	YES	PASS	new app did not exist before promotion
+MD-HASH	ModDown A2	initial kernel hash equals frozen	MATCH	MATCH	PASS	b4b261...
+MD-FROZEN	ModDown A2	frozen source unchanged	UNCHANGED	hash unchanged	PASS	
+MD-RESULT	ModDown A2	historical result unchanged	UNCHANGED	not modified	PASS	
+MD-PROV	ModDown A2	PROVENANCE exists	YES	YES	PASS	
+MAC-TARGET	Modular MAC M1	target exists	YES	YES	PASS	new app did not exist before promotion
+MAC-HASH	Modular MAC M1	initial kernel hash equals frozen	MATCH	MATCH	PASS	3c517b...
+MAC-FROZEN	Modular MAC M1	frozen source unchanged	UNCHANGED	hash unchanged	PASS	
+MAC-RESULT	Modular MAC M1	historical result unchanged	UNCHANGED	not modified	PASS	
+MAC-PROV	Modular MAC M1	PROVENANCE exists	YES	YES	PASS	
+BUILD-MD	ModDown A2	make command expansion	PASS	exit 0	PASS	non-destructive make -n
+BUILD-MAC	Modular MAC M1	make command expansion	PASS	exit 0	PASS	non-destructive make -n
+BAR-REL	Barrett	equivalence warning retained	YES	YES	PASS	
+N1024-REL	NTT N1024	I4 unavailable warning retained	YES	YES	PASS	
+N4096-HASH	NTT N4096	main/kernel/data hash equality	MATCH	MATCH	PASS	

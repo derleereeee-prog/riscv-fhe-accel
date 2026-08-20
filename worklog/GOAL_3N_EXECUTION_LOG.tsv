@@ -1,0 +1,5 @@
+step	root	path	operation	result	timestamp	notes
+PREVENT_MUTATION	ntt	ntt/	AUDIT_ONLY	PASS	2026-08-18T20:23:53	Active/payload classification; no archive target authorized
+PREVENT_MUTATION	pmul	pmul/	AUDIT_ONLY	PASS	2026-08-18T20:23:53	Active/payload classification; no archive target authorized
+PREVENT_MUTATION	automorph	automorph/	AUDIT_ONLY	PASS	2026-08-18T20:23:53	Active/payload classification; no archive target authorized
+PREVENT_MUTATION	benchmark	benchmark/	AUDIT_ONLY	PASS	2026-08-18T20:23:53	Active/payload classification; no archive target authorized

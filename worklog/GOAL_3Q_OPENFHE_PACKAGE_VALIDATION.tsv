@@ -1,0 +1,5 @@
+variant	prefix	check_prefix	config_resolves_pre_move	imported_targets_pre_move	metadata_relocatable	move_authorized	result	notes
+current	openfhe-install	PASS	PASS	PASS	NO	NO	RELOCATION_FAILED_NONRELOCATABLE	OpenFHETargets.cmake _IMPORT_PREFIX and OpenFHEConfig.cmake contain old absolute prefix
+baseline	openfhe-install-baseline	PASS	PASS	PASS	NO	NO	RELOCATION_FAILED_NONRELOCATABLE	OpenFHETargets.cmake _IMPORT_PREFIX and OpenFHEConfig.cmake contain old absolute prefix
+clang18	openfhe-install-clang18	PASS	PASS	PASS	NO	NO	RELOCATION_FAILED_NONRELOCATABLE	OpenFHETargets.cmake _IMPORT_PREFIX and OpenFHEConfig.cmake contain old absolute prefix
+purescalar	openfhe-install-purescalar	PASS	PASS	PASS	NO	NO	RELOCATION_FAILED_NONRELOCATABLE	OpenFHETargets.cmake _IMPORT_PREFIX and OpenFHEConfig.cmake contain old absolute prefix

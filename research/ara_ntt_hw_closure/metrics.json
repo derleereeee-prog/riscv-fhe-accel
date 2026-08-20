@@ -1,0 +1,386 @@
+{
+  "K0": {
+    "summary": {
+      "version": "K0",
+      "forward_cycles": 382688,
+      "alu_util_pct": 53.66564930178109,
+      "mfpu_util_pct": 18.662461326197842,
+      "vlsu_util_pct": 46.769953591437414,
+      "source_wait_lane_cycles": 252956,
+      "mfpu_source_wait_lane_cycles": 69110,
+      "fu_busy_wait_lane_cycles": 0,
+      "operand_wait_lane_cycles": 317974,
+      "vrf_active_lane_cycles": 507092,
+      "pe_backpressure_lane_cycles": 212468,
+      "vlsu_address_wait_cycles": 28681,
+      "opv4_vrf_denials": 0,
+      "opv4_raw_scoreboard_stall": 32246
+    },
+    "markers": {
+      "0": {
+        "begin": 126,
+        "end": 31965
+      },
+      "1": {
+        "begin": 32024,
+        "end": 64704
+      },
+      "2": {
+        "begin": 64716,
+        "end": 97377
+      },
+      "3": {
+        "begin": 97426,
+        "end": 127472
+      },
+      "4": {
+        "begin": 127484,
+        "end": 157531
+      },
+      "5": {
+        "begin": 157543,
+        "end": 187643
+      },
+      "6": {
+        "begin": 187655,
+        "end": 217874
+      },
+      "7": {
+        "begin": 217886,
+        "end": 248344
+      },
+      "8": {
+        "begin": 248356,
+        "end": 279293
+      },
+      "9": {
+        "begin": 279305,
+        "end": 311201
+      },
+      "10": {
+        "begin": 311213,
+        "end": 345028
+      },
+      "11": {
+        "begin": 345040,
+        "end": 382694
+      }
+    },
+    "app_stage": {
+      "0": {
+        "stage": 0,
+        "start": 61143,
+        "end": 92982,
+        "cycles": 31839
+      },
+      "1": {
+        "stage": 1,
+        "start": 93041,
+        "end": 125721,
+        "cycles": 32680
+      },
+      "2": {
+        "stage": 2,
+        "start": 125733,
+        "end": 158394,
+        "cycles": 32661
+      },
+      "3": {
+        "stage": 3,
+        "start": 158443,
+        "end": 188489,
+        "cycles": 30046
+      },
+      "4": {
+        "stage": 4,
+        "start": 188501,
+        "end": 218548,
+        "cycles": 30047
+      },
+      "5": {
+        "stage": 5,
+        "start": 218560,
+        "end": 248660,
+        "cycles": 30100
+      },
+      "6": {
+        "stage": 6,
+        "start": 248672,
+        "end": 278891,
+        "cycles": 30219
+      },
+      "7": {
+        "stage": 7,
+        "start": 278903,
+        "end": 309361,
+        "cycles": 30458
+      },
+      "8": {
+        "stage": 8,
+        "start": 309373,
+        "end": 340310,
+        "cycles": 30937
+      },
+      "9": {
+        "stage": 9,
+        "start": 340322,
+        "end": 372218,
+        "cycles": 31896
+      },
+      "10": {
+        "stage": 10,
+        "start": 372230,
+        "end": 406045,
+        "cycles": 33815
+      },
+      "11": {
+        "stage": 11,
+        "start": 406057,
+        "end": 443711,
+        "cycles": 37654
+      }
+    },
+    "opv4": [
+      {
+        "lane": 0,
+        "cycles": 382844,
+        "eligible_mul": 71419,
+        "eligible_mul_operand_unavailable": 34555,
+        "mul_accept": 36864,
+        "mul_input_block": 0,
+        "vrf_candidates": 52240,
+        "vrf_grants": 52240,
+        "vrf_denials": 0,
+        "vrf_bank_conflict": 4612,
+        "vrf_read_write_conflict": 5889,
+        "raw_scoreboard_stall": 16123,
+        "raw_candidate": 18432,
+        "raw_grant": 18432,
+        "raw_candidate_denied": 0,
+        "raw_queue_no_credit": 0,
+        "pending_load": 10749,
+        "pending_vmul": 0,
+        "pending_vmulhu": 5374,
+        "pending_alu": 0,
+        "pending_mask": 0,
+        "pending_unknown": 0
+      },
+      {
+        "lane": 1,
+        "cycles": 382844,
+        "eligible_mul": 71419,
+        "eligible_mul_operand_unavailable": 34555,
+        "mul_accept": 36864,
+        "mul_input_block": 0,
+        "vrf_candidates": 52240,
+        "vrf_grants": 52240,
+        "vrf_denials": 0,
+        "vrf_bank_conflict": 4612,
+        "vrf_read_write_conflict": 5889,
+        "raw_scoreboard_stall": 16123,
+        "raw_candidate": 18432,
+        "raw_grant": 18432,
+        "raw_candidate_denied": 0,
+        "raw_queue_no_credit": 0,
+        "pending_load": 10749,
+        "pending_vmul": 0,
+        "pending_vmulhu": 5374,
+        "pending_alu": 0,
+        "pending_mask": 0,
+        "pending_unknown": 0
+      }
+    ]
+  },
+  "H4": {
+    "summary": {
+      "version": "H4",
+      "forward_cycles": 358854,
+      "alu_util_pct": 42.74941898376498,
+      "mfpu_util_pct": 15.908419580107788,
+      "vlsu_util_pct": 46.36676754334632,
+      "source_wait_lane_cycles": 122148,
+      "mfpu_source_wait_lane_cycles": 40448,
+      "fu_busy_wait_lane_cycles": 0,
+      "operand_wait_lane_cycles": 227476,
+      "vrf_active_lane_cycles": 446194,
+      "pe_backpressure_lane_cycles": 94204,
+      "vlsu_address_wait_cycles": 27338,
+      "opv4_vrf_denials": 0,
+      "opv4_raw_scoreboard_stall": 10752
+    },
+    "markers": {
+      "0": {
+        "begin": 129,
+        "end": 31987
+      },
+      "1": {
+        "begin": 32034,
+        "end": 64718
+      },
+      "2": {
+        "begin": 64731,
+        "end": 97393
+      },
+      "3": {
+        "begin": 97457,
+        "end": 123074
+      },
+      "4": {
+        "begin": 123116,
+        "end": 148675
+      },
+      "5": {
+        "begin": 148714,
+        "end": 174424
+      },
+      "6": {
+        "begin": 174463,
+        "end": 200466
+      },
+      "7": {
+        "begin": 200505,
+        "end": 227115
+      },
+      "8": {
+        "begin": 227154,
+        "end": 255018
+      },
+      "9": {
+        "begin": 255057,
+        "end": 285430
+      },
+      "10": {
+        "begin": 285469,
+        "end": 319948
+      },
+      "11": {
+        "begin": 319987,
+        "end": 358891
+      }
+    },
+    "app_stage": {
+      "0": {
+        "stage": 0,
+        "start": 61184,
+        "end": 93042,
+        "cycles": 31858
+      },
+      "1": {
+        "stage": 1,
+        "start": 93089,
+        "end": 125773,
+        "cycles": 32684
+      },
+      "2": {
+        "stage": 2,
+        "start": 125786,
+        "end": 158448,
+        "cycles": 32662
+      },
+      "3": {
+        "stage": 3,
+        "start": 158512,
+        "end": 184129,
+        "cycles": 25617
+      },
+      "4": {
+        "stage": 4,
+        "start": 184171,
+        "end": 209730,
+        "cycles": 25559
+      },
+      "5": {
+        "stage": 5,
+        "start": 209769,
+        "end": 235479,
+        "cycles": 25710
+      },
+      "6": {
+        "stage": 6,
+        "start": 235518,
+        "end": 261521,
+        "cycles": 26003
+      },
+      "7": {
+        "stage": 7,
+        "start": 261560,
+        "end": 288170,
+        "cycles": 26610
+      },
+      "8": {
+        "stage": 8,
+        "start": 288209,
+        "end": 316073,
+        "cycles": 27864
+      },
+      "9": {
+        "stage": 9,
+        "start": 316112,
+        "end": 346485,
+        "cycles": 30373
+      },
+      "10": {
+        "stage": 10,
+        "start": 346524,
+        "end": 381003,
+        "cycles": 34479
+      },
+      "11": {
+        "stage": 11,
+        "start": 381042,
+        "end": 419946,
+        "cycles": 38904
+      }
+    },
+    "opv4": [
+      {
+        "lane": 0,
+        "cycles": 359092,
+        "eligible_mul": 57088,
+        "eligible_mul_operand_unavailable": 20224,
+        "mul_accept": 36864,
+        "mul_input_block": 1344,
+        "vrf_candidates": 37456,
+        "vrf_grants": 37456,
+        "vrf_denials": 0,
+        "vrf_bank_conflict": 5958,
+        "vrf_read_write_conflict": 6784,
+        "raw_scoreboard_stall": 5376,
+        "raw_candidate": 14848,
+        "raw_grant": 14400,
+        "raw_candidate_denied": 448,
+        "raw_queue_no_credit": 0,
+        "pending_load": 3584,
+        "pending_vmul": 0,
+        "pending_vmulhu": 1792,
+        "pending_alu": 0,
+        "pending_mask": 0,
+        "pending_unknown": 0
+      },
+      {
+        "lane": 1,
+        "cycles": 359092,
+        "eligible_mul": 57088,
+        "eligible_mul_operand_unavailable": 20224,
+        "mul_accept": 36864,
+        "mul_input_block": 1344,
+        "vrf_candidates": 37456,
+        "vrf_grants": 37456,
+        "vrf_denials": 0,
+        "vrf_bank_conflict": 5958,
+        "vrf_read_write_conflict": 6784,
+        "raw_scoreboard_stall": 5376,
+        "raw_candidate": 14848,
+        "raw_grant": 14400,
+        "raw_candidate_denied": 448,
+        "raw_queue_no_credit": 0,
+        "pending_load": 3584,
+        "pending_vmul": 0,
+        "pending_vmulhu": 1792,
+        "pending_alu": 0,
+        "pending_mask": 0,
+        "pending_unknown": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+entry	exists	file_count	logical_bytes	role	current_writer	current_reader	status	notes
+.agents	YES	0	0	CANONICAL_ACTIVE_ROOT	NONE	agent tooling	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+.claude	YES	1	123	CANONICAL_ACTIVE_ROOT	local user	agent tooling	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+.codex	YES	0	0	CANONICAL_ACTIVE_ROOT	NONE	agent tooling	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+.contam_bak	YES	4	129720	FROZEN_PENDING_PROVENANCE	NONE	review/audit	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+.git	YES	7960	521775840	CANONICAL_ACTIVE_ROOT	git operations	all	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+.gitignore	YES	1	363	CANONICAL_ACTIVE_ROOT	manual/git	all	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+.tools	YES	1	10993608	CANONICAL_ACTIVE_ROOT	local tooling	tools	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+.venv-ara	YES	2352	106334014	GENERATED_CURRENT_REQUIRED	pip/environment setup	Ara scripts	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+ARA_BARRETT_VMINU_CORRECTION_OPTIMIZATION.md	YES	1	10939	FROZEN_PENDING_PROVENANCE	NONE	PROJECT_INDEX/worklog	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+ARA_BARRETT_VMINU_CORRECTION_OPTIMIZATION.md:Zone.Identifier	YES	1	25	FROZEN_PENDING_PROVENANCE	NONE	NONE	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+Ara_Barrett_Operator_Execution_Ledger_V11.xlsx	YES	1	60584	FROZEN_PENDING_PROVENANCE	NONE	worklog/audit	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+Ara_Barrett_Operator_Execution_Ledger_V11.xlsx:Zone.Identifier	YES	1	25	FROZEN_PENDING_PROVENANCE	NONE	NONE	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+CANONICAL_ASSET_MAP.tsv	YES	1	8427	CANONICAL_ACTIVE_ROOT	manual Goal updates	Codex/user	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+CURRENT_PROJECT_MAP.tsv	YES	1	11832	CANONICAL_ACTIVE_ROOT	manual Goal updates	Codex/user	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+HANDOFF_HW_EXTENSION.md	YES	1	11869	FROZEN_PENDING_PROVENANCE	NONE	worklog/user	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+PROJECT_INDEX.md	YES	1	7952	CANONICAL_ACTIVE_ROOT	manual Goal updates	Codex/user	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+PROJECT_REORGANIZATION_PLAN.md	YES	1	10414	FROZEN_PENDING_PROVENANCE	NONE	worklog/user	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+TODOlist.md	YES	1	8985	FROZEN_PENDING_PROVENANCE	manual	worklog/user	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+analysis	YES	20	103754	CANONICAL_ACTIVE_ROOT	analysis authors	current runners/PROJECT_INDEX	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+archives	YES	2650	8700282922	CANONICAL_ACTIVE_ROOT	archive Goals only	indexes/validators	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+automorph	YES	31	1621338	ACTIVE_SOURCE_ROOT	manual/legacy Makefile	benchmark/OpenFHE docs	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+barrett.patch	YES	1	1431	FROZEN_PENDING_PROVENANCE	NONE	Barrett audit	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+benchmark	YES	125	894641977	ACTIVE_SOURCE_ROOT	benchmark scripts/Makefiles	OpenFHE/Ara workflows	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+data	YES	170	139939450	FROZEN_PENDING_PROVENANCE	legacy generators	analysis/worklog	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+decomp	YES	23	6483369	ACTIVE_SOURCE_ROOT	manual/legacy Makefile	benchmark/OpenFHE docs	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+example-ofhe-app	YES	85	28057604	REFERENCE_ROOT	CMake/build users	manual smoke docs	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+external_repos	YES	22352	18128964182	ACTIVE_EXTERNAL_SOURCE	active app developers	active runners/analysis	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+gem5-model	YES	5	21239	CANONICAL_ACTIVE_ROOT	model users	benchmark/pmul/automorph/docs	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+gem5-results	YES	2	95527	FROZEN_PENDING_PROVENANCE	NO_CURRENT_WRITER_FOUND; historical producer unresolved	CANONICAL_ASSET_MAP/docs	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+hardware_baseline	YES	217	574140	FROZEN_PENDING_PROVENANCE	baseline scripts	worklog/benchmark/docs	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+keyswitch_mul_rvv_plan.md	YES	1	24669	FROZEN_PENDING_PROVENANCE	manual	worklog/poly_mac/docs	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+m5out	YES	7	485781	FROZEN_PENDING_PROVENANCE	gem5 runs	docs/results	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+my_review	YES	4	16912	REFERENCE_ROOT	manual	user/Codex	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+ntt	YES	15	1293436	ACTIVE_SOURCE_ROOT	manual/legacy Makefile	benchmark/OpenFHE/docs	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+openfhe-development	YES	3319	513666127	ACTIVE_EXTERNAL_SOURCE	current RVV development	build/install/benchmark	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+openfhe-install	YES	360	56400425	GENERATED_CURRENT_REQUIRED	build/install process	benchmark/decomp/example	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+openfhe-install-baseline	YES	360	56394306	GENERATED_CURRENT_REQUIRED	build/install process	benchmark/decomp/example	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+openfhe-install-clang18	YES	363	56607701	GENERATED_CURRENT_REQUIRED	build/install process	benchmark/decomp/example	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+openfhe-install-purescalar	YES	360	56052957	GENERATED_CURRENT_REQUIRED	build/install process	benchmark/decomp/example	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+paper	YES	1	10255	INTENTIONAL_PRESERVE_IN_PLACE	manual	user/review	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+pmul	YES	36	4544874	ACTIVE_SOURCE_ROOT	manual/legacy Makefile	benchmark/docs	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+references	YES	110	22103828	REFERENCE_ROOT	0	0	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+report	YES	44	761696	FROZEN_PENDING_PROVENANCE	NONE	PROJECT_INDEX/worklog	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+research	YES	87	38041783	FROZEN_PENDING_PROVENANCE	NONE	archives/worklog	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+research-plan-V0.1.md	YES	1	26696	FROZEN_PENDING_PROVENANCE	NONE	worklog/user	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+research_prompts	YES	1	3231	FROZEN_PENDING_PROVENANCE	NONE	worklog/research	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+results	YES	28	1675963	FROZEN_PENDING_PROVENANCE	legacy runners	worklog/docs	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+riscv64-toolchain.cmake	YES	1	1306	CANONICAL_ACTIVE_ROOT	manual/build	OpenFHE/example/benchmark	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+runs	YES	179	570784596	CANONICAL_ACTIVE_ROOT	active runners	analysis/worklog/indexes	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+schedule.md	YES	1	19044	FROZEN_PENDING_PROVENANCE	manual	user/worklog	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+tools	YES	10	75661	CANONICAL_ACTIVE_ROOT	tool maintainers	analysis/workflows	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+trace_hart_0.dasm	YES	1	25701356	FROZEN_PENDING_PROVENANCE	NO_CURRENT_WRITER_FOUND; historical producer unresolved	docs/audit	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N
+worklog	YES	329	7516094	CANONICAL_ACTIVE_ROOT	Goal execution/user	Codex/current tools	EXPLAINED	Goal 3A role reconciled with Goals 3B-3N

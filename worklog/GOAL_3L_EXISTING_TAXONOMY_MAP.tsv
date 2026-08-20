@@ -1,0 +1,5 @@
+phase_root	evidence_found	semantic_class	date_start	date_end	migration_date_semantics	basis	legacy_exception
+archives/phase/2026-07-07_to_07-12	YES	EXPERIMENT_PHASE	2026-07-07	2026-07-12	NO	reports and Goal 2B M011 mapping	LEGACY_MIXED_TAXONOMY
+archives/phase/2026-07-13_to_07-18	YES	EXPERIMENT_PHASE	2026-07-13	2026-07-18	NO	STAGE_CONCLUSIONS and Goal 2B M010 mapping	LEGACY_MIXED_TAXONOMY
+archives/phase/2026-07-27_to_08-10	YES	EXPERIMENT_PHASE	2026-07-27	2026-08-10	NO	Roofline report and Goal 2B M012 mapping	LEGACY_MIXED_TAXONOMY
+archives/phase/2026-08-15	YES	CLOSEOUT_PHASE	2026-08-15	2026-08-15	NO	NTT closeout report and Goal 2B M004-M007 mapping	LEGACY_MIXED_TAXONOMY

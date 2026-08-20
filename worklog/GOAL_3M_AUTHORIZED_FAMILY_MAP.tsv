@@ -1,0 +1,6 @@
+family_id	archive_target	migration_allowed	provenance_status	taxonomy_rule	blocker	preflight	post_status
+G02	archives/phase/2026-05-30_to_2026-05-31/gem5/software_kernels	YES	PROVENANCE_PARTIAL	T2	NONE	PASS	MIGRATED
+G08	archives/phase/2026-07-07_to_07-12/gem5/sensitivity_20260711	YES	PROVENANCE_PARTIAL	T1	PROVENANCE_PARTIAL_METADATA_REQUIRED	PASS	MIGRATED
+G09	archives/phase/2026-07-07_to_07-12/gem5/sensitivity_20260712	YES	ORPHAN_PRESERVE	T1/T5	ORPHAN_BINDING_INCOMPLETE	PASS	MIGRATED
+G10	archives/phase/2026-07-07_to_07-12/gem5/pre_extension	YES	PROVENANCE_PARTIAL	T1	PROVENANCE_PARTIAL_METADATA_REQUIRED	PASS	MIGRATED
+G11	archives/phase/2026-05-21/gem5/automorph	YES	PROVENANCE_CLOSED	T1	NONE	PASS	MIGRATED

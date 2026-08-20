@@ -1,0 +1,608 @@
+# path	case	trial	hw_cycles	status	meta
+report/roofline_ara_fhe/logs/barrett_attribution_v1/baseline/run_1.log	baseline	1	83457	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/baseline/run_2.log	baseline	2	83457	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/baseline/run_3.log	baseline	3	83457	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_1g/run_1.log	copy_1g	1	53763	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_1g/run_2.log	copy_1g	2	53763	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_1g/run_3.log	copy_1g	3	53763	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_2g/run_1.log	copy_2g	1	33822	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_2g/run_2.log	copy_2g	2	33822	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_2g/run_3.log	copy_2g	3	33822	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_4g/run_1.log	copy_4g	1	28866	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_4g/run_2.log	copy_4g	2	28866	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_4g/run_3.log	copy_4g	3	28866	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_8g/run_1.log	copy_8g	1	27524	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_8g/run_2.log	copy_8g	2	27524	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_8g/run_3.log	copy_8g	3	27524	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_asm_1g/run_1.log	copy_asm_1g	1	53763	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_asm_1g/run_2.log	copy_asm_1g	2	53763	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_asm_1g/run_3.log	copy_asm_1g	3	53763	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_asm_4g/run_1.log	copy_asm_4g	1	28892	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_asm_4g/run_2.log	copy_asm_4g	2	28892	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/copy_asm_4g/run_3.log	copy_asm_4g	3	28892	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_inline_asm_1g/run_1.log	full_inline_asm_1g	1	91697	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_inline_asm_1g/run_2.log	full_inline_asm_1g	2	91697	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_inline_asm_1g/run_3.log	full_inline_asm_1g	3	91697	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_inline_asm_4g/run_1.log	full_inline_asm_4g	1	88518	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_inline_asm_4g/run_2.log	full_inline_asm_4g	2	88518	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_inline_asm_4g/run_3.log	full_inline_asm_4g	3	88518	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_intrinsic_1g/run_1.log	full_intrinsic_1g	1	84553	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_intrinsic_1g/run_2.log	full_intrinsic_1g	2	84553	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_intrinsic_1g/run_3.log	full_intrinsic_1g	3	84553	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_intrinsic_2g/run_1.log	full_intrinsic_2g	1	70004	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_intrinsic_2g/run_2.log	full_intrinsic_2g	2	70004	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_intrinsic_2g/run_3.log	full_intrinsic_2g	3	70004	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_intrinsic_4g/run_1.log	full_intrinsic_4g	1	68613	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_intrinsic_4g/run_2.log	full_intrinsic_4g	2	68613	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_intrinsic_4g/run_3.log	full_intrinsic_4g	3	68613	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_intrinsic_8g/run_1.log	full_intrinsic_8g	1	69619	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_intrinsic_8g/run_2.log	full_intrinsic_8g	2	69619	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/full_intrinsic_8g/run_3.log	full_intrinsic_8g	3	69619	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/io_shell_1g/run_1.log	io_shell_1g	1	17925	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/io_shell_1g/run_2.log	io_shell_1g	2	17925	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/io_shell_1g/run_3.log	io_shell_1g	3	17925	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/io_shell_2g/run_1.log	io_shell_2g	1	15886	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/io_shell_2g/run_2.log	io_shell_2g	2	15886	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/io_shell_2g/run_3.log	io_shell_2g	3	15886	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/io_shell_4g/run_1.log	io_shell_4g	1	14241	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/io_shell_4g/run_2.log	io_shell_4g	2	14241	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/io_shell_4g/run_3.log	io_shell_4g	3	14241	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/io_shell_8g/run_1.log	io_shell_8g	1	13810	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/io_shell_8g/run_2.log	io_shell_8g	2	13810	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/io_shell_8g/run_3.log	io_shell_8g	3	13810	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_1s/run_1.log	regonly_1s	1	63526	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_1s/run_2.log	regonly_1s	2	63526	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_1s/run_3.log	regonly_1s	3	63526	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_2s/run_1.log	regonly_2s	1	57134	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_2s/run_2.log	regonly_2s	2	57134	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_2s/run_3.log	regonly_2s	3	57134	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_4s/run_1.log	regonly_4s	1	55234	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_4s/run_2.log	regonly_4s	2	55234	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_4s/run_3.log	regonly_4s	3	55234	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_8s/run_1.log	regonly_8s	1	54053	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_8s/run_2.log	regonly_8s	2	54053	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_8s/run_3.log	regonly_8s	3	54053	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_inline_asm_1s/run_1.log	regonly_inline_asm_1s	1	59942	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_inline_asm_1s/run_2.log	regonly_inline_asm_1s	2	59942	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_inline_asm_1s/run_3.log	regonly_inline_asm_1s	3	59942	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_inline_asm_4s/run_1.log	regonly_inline_asm_4s	1	60091	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_inline_asm_4s/run_2.log	regonly_inline_asm_4s	2	60091	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/regonly_inline_asm_4s/run_3.log	regonly_inline_asm_4s	3	60091	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_correction_1s/run_1.log	stage_correction_1s	1	233488	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_correction_1s/run_2.log	stage_correction_1s	2	233488	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_correction_1s/run_3.log	stage_correction_1s	3	233488	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_correction_4s/run_1.log	stage_correction_4s	1	230457	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_correction_4s/run_2.log	stage_correction_4s	2	230457	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_correction_4s/run_3.log	stage_correction_4s	3	230457	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_estimate_1s/run_1.log	stage_estimate_1s	1	221222	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_estimate_1s/run_2.log	stage_estimate_1s	2	221222	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_estimate_1s/run_3.log	stage_estimate_1s	3	221222	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_estimate_4s/run_1.log	stage_estimate_4s	1	225337	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_estimate_4s/run_2.log	stage_estimate_4s	2	225337	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_estimate_4s/run_3.log	stage_estimate_4s	3	225337	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_initial_sub_1s/run_1.log	stage_initial_sub_1s	1	278569	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_initial_sub_1s/run_2.log	stage_initial_sub_1s	2	278569	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_initial_sub_1s/run_3.log	stage_initial_sub_1s	3	278569	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_initial_sub_4s/run_1.log	stage_initial_sub_4s	1	288831	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_initial_sub_4s/run_2.log	stage_initial_sub_4s	2	288831	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_initial_sub_4s/run_3.log	stage_initial_sub_4s	3	288831	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_product_1s/run_1.log	stage_product_1s	1	81926	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_product_1s/run_2.log	stage_product_1s	2	81926	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_product_1s/run_3.log	stage_product_1s	3	81926	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_product_4s/run_1.log	stage_product_4s	1	86067	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_product_4s/run_2.log	stage_product_4s	2	86067	PASS	
+report/roofline_ara_fhe/logs/barrett_attribution_v1/stage_product_4s/run_3.log	stage_product_4s	3	86067	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/causal/g4_d1_s0/run_1.log	g4_d1_s0	1	73654	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/causal/g4_d1_s0/run_2.log	g4_d1_s0	2	73654	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/causal/g4_d1_s0/run_3.log	g4_d1_s0	3	73654	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/causal/g4_d3_s0/run_1.log	g4_d3_s0	1	72760	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/causal/g4_d3_s0/run_2.log	g4_d3_s0	2	72760	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/causal/g4_d3_s0/run_3.log	g4_d3_s0	3	72760	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/asm_baseline/run_1.log	asm_baseline	1	83445	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/asm_baseline/run_2.log	asm_baseline	2	83445	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/asm_baseline/run_3.log	asm_baseline	3	83445	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/original/run_1.log	original	1	83457	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/original/run_2.log	original	2	83457	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/original/run_3.log	original	3	83457	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v1_best/run_1.log	v1_best	1	68613	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v1_best/run_2.log	v1_best	2	68613	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v1_best/run_3.log	v1_best	3	68613	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v2_const/run_1.log	v2_const	1	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v2_const/run_2.log	v2_const	2	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v2_const/run_3.log	v2_const	3	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v2_io_shell/run_1.log	v2_io_shell	1	15408	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v2_io_shell/run_2.log	v2_io_shell	2	15408	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v2_io_shell/run_3.log	v2_io_shell	3	15408	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v2_reg_g1/run_1.log	v2_reg_g1	1	60439	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v2_reg_g1/run_2.log	v2_reg_g1	2	60439	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v2_reg_g1/run_3.log	v2_reg_g1	3	60439	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v2_reg_g4/run_1.log	v2_reg_g4	1	58398	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v2_reg_g4/run_2.log	v2_reg_g4	2	58398	PASS	
+report/roofline_ara_fhe/logs/barrett_lane_v3/formal/v2_reg_g4/run_3.log	v2_reg_g4	3	58398	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/calibration/load_mul_d${distance}_l${layout}/run_1.log	load_mul_d${distance}_l${layout}	1	4872	PASS	distance=4;layout=0;groups=1536;vl=8;
+report/roofline_ara_fhe/logs/barrett_operand_v4/calibration/load_mul_d0_l0/run_1.log	load_mul_d0_l0	1	4366	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/calibration/load_mul_d1_l0/run_1.log	load_mul_d1_l0	1	3985	PASS	distance=1;layout=0;groups=128;vl=8;
+report/roofline_ara_fhe/logs/barrett_operand_v4/calibration/load_mul_d2_l0/run_1.log	load_mul_d2_l0	1	3726	PASS	distance=2;layout=0;groups=128;vl=8;
+report/roofline_ara_fhe/logs/barrett_operand_v4/calibration/load_mul_d2_l0/run_2_after_global_fix.log	load_mul_d2_l0	2_after_global_fix	3726	PASS	distance=2;layout=0;groups=128;vl=8;
+report/roofline_ara_fhe/logs/barrett_operand_v4/calibration/load_mul_d2_l1/run_1.log	load_mul_d2_l1	1	3726	PASS	distance=2;layout=1;groups=128;vl=8;
+report/roofline_ara_fhe/logs/barrett_operand_v4/calibration/load_mul_d3_l0/run_1.log	load_mul_d3_l0	1	4619	PASS	distance=3;layout=0;groups=128;vl=8;
+report/roofline_ara_fhe/logs/barrett_operand_v4/calibration/load_mul_d4_l0/run_1.log	load_mul_d4_l0	1	4872	PASS	distance=4;layout=0;groups=128;vl=8;
+report/roofline_ara_fhe/logs/barrett_operand_v4/causal/g4_d1_s0/run_1.log	g4_d1_s0	1	73654	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/causal/g4_d1_s0/run_2.log	g4_d1_s0	2	73654	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/causal/g4_d1_s0/run_3.log	g4_d1_s0	3	73654	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/causal/g4_d3_s0/run_1.log	g4_d3_s0	1	72760	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/causal/g4_d3_s0/run_2.log	g4_d3_s0	2	72760	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/causal/g4_d3_s0/run_3.log	g4_d3_s0	3	72760	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/original/run_1.log	original	1	83457	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/original/run_2.log	original	2	83457	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/original/run_3.log	original	3	83457	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/original/run_4_after_global_fix.log	original	4_after_global_fix	83457	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v1_best/run_1.log	v1_best	1	68613	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v1_best/run_2.log	v1_best	2	68613	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v1_best/run_3.log	v1_best	3	68613	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v1_best/run_4_after_global_fix.log	v1_best	4_after_global_fix	68613	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_const/run_1.log	v2_const	1	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_const/run_2.log	v2_const	2	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_const/run_3.log	v2_const	3	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_const/run_4_after_global_fix.log	v2_const	4_after_global_fix	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_io/run_1.log	v2_io	1	15408	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_io/run_2.log	v2_io	2	15408	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_io/run_3.log	v2_io	3	15408	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_io/run_4_after_global_fix.log	v2_io	4_after_global_fix	15408	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_reg_g1/run_1.log	v2_reg_g1	1	60439	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_reg_g1/run_2.log	v2_reg_g1	2	60439	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_reg_g1/run_3.log	v2_reg_g1	3	60439	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_reg_g1/run_4_after_global_fix.log	v2_reg_g1	4_after_global_fix	60439	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_reg_g4/run_1.log	v2_reg_g4	1	58398	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_reg_g4/run_2.log	v2_reg_g4	2	58398	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_reg_g4/run_3.log	v2_reg_g4	3	58398	PASS	
+report/roofline_ara_fhe/logs/barrett_operand_v4/formal/v2_reg_g4/run_4_after_global_fix.log	v2_reg_g4	4_after_global_fix	58398	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/asm_baseline/run_1.log	asm_baseline	1	83445	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/asm_baseline/run_2.log	asm_baseline	2	83445	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/asm_baseline/run_3.log	asm_baseline	3	83445	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/asm_baseline_monitor_n768/run_1.log	asm_baseline_monitor_n768	1	15648	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g1_d0_s0_reg/run_1.log	g1_d0_s0_reg	1	60439	PASS	id=g1_d0_s0_reg;kind=register_only;G=1;D=0;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g1_d0_s0_reg/run_2.log	g1_d0_s0_reg	2	60439	PASS	id=g1_d0_s0_reg;kind=register_only;G=1;D=0;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g1_d0_s0_reg/run_3.log	g1_d0_s0_reg	3	60439	PASS	id=g1_d0_s0_reg;kind=register_only;G=1;D=0;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g1_d0_s0_reg_monitor_n768/run_1.log	g1_d0_s0_reg_monitor_n768	1	11351	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g2_d0_s0/run_1.log	g2_d0_s0	1	76812	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g2_d1_s0/run_1.log	g2_d1_s0	1	72989	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g2_d1_s0/run_2.log	g2_d1_s0	2	72989	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g2_d1_s0/run_3.log	g2_d1_s0	3	72989	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g2_d1_s0_const_hoist/run_1.log	g2_d1_s0_const_hoist	1	70173	PASS	id=g2_d1_s0_const_hoist;kind=0;G=2;D=1;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g2_d1_s0_const_hoist/run_2.log	g2_d1_s0_const_hoist	2	70173	PASS	id=g2_d1_s0_const_hoist;kind=0;G=2;D=1;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g2_d1_s0_const_hoist/run_3.log	g2_d1_s0_const_hoist	3	70173	PASS	id=g2_d1_s0_const_hoist;kind=0;G=2;D=1;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g2_d1_s1/run_1.log	g2_d1_s1	1	74244	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g3_d0_s0/run_1.log	g3_d0_s0	1	75986	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g3_d1_s0/run_1.log	g3_d1_s0	1	73451	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g3_d2_s0/run_1.log	g3_d2_s0	1	72806	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g3_d2_s0/run_2.log	g3_d2_s0	2	72806	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g3_d2_s0/run_3.log	g3_d2_s0	3	72806	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g3_d2_s0_const_hoist/run_1.log	g3_d2_s0_const_hoist	1	69065	PASS	id=g3_d2_s0_const_hoist;kind=0;G=3;D=2;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g3_d2_s0_const_hoist/run_2.log	g3_d2_s0_const_hoist	2	69065	PASS	id=g3_d2_s0_const_hoist;kind=0;G=3;D=2;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g3_d2_s0_const_hoist/run_3.log	g3_d2_s0_const_hoist	3	69065	PASS	id=g3_d2_s0_const_hoist;kind=0;G=3;D=2;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g3_d2_s1/run_1.log	g3_d2_s1	1	73148	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d1_s0/run_1.log	g4_d1_s0	1	73654	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d2_s0/run_1.log	g4_d2_s0	1	73147	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0/run_1.log	g4_d3_s0	1	72760	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0/run_2.log	g4_d3_s0	2	72760	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0/run_3.log	g4_d3_s0	3	72760	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_const_hoist/run_1.log	g4_d3_s0_const_hoist	1	68791	PASS	id=g4_d3_s0_const_hoist;kind=0;G=4;D=3;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_const_hoist/run_2.log	g4_d3_s0_const_hoist	2	68791	PASS	id=g4_d3_s0_const_hoist;kind=0;G=4;D=3;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_const_hoist/run_3.log	g4_d3_s0_const_hoist	3	68791	PASS	id=g4_d3_s0_const_hoist;kind=0;G=4;D=3;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_const_hoist_io/run_1.log	g4_d3_s0_const_hoist_io	1	15408	PASS	id=g4_d3_s0_const_hoist_io;kind=io;G=4;D=3;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_const_hoist_io/run_2.log	g4_d3_s0_const_hoist_io	2	15408	PASS	id=g4_d3_s0_const_hoist_io;kind=io;G=4;D=3;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_const_hoist_io/run_3.log	g4_d3_s0_const_hoist_io	3	15408	PASS	id=g4_d3_s0_const_hoist_io;kind=io;G=4;D=3;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_const_hoist_monitor_n768/run_1.log	g4_d3_s0_const_hoist_monitor_n768	1	12919	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_const_hoist_short/run_1.log	g4_d3_s0_const_hoist_short	1	1642	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_io/run_1.log	g4_d3_s0_io	1	14893	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_io/run_2.log	g4_d3_s0_io	2	14893	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_io/run_3.log	g4_d3_s0_io	3	14893	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_monitor_n768/run_1.log	g4_d3_s0_monitor_n768	1	13664	PASS	id=g4_d3_s0_monitor_n768;kind=0;G=4;D=3;S=0;pattern=staggered;N=768;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_reg/run_1.log	g4_d3_s0_reg	1	58398	PASS	id=g4_d3_s0_reg;kind=register_only;G=4;D=3;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_reg/run_2.log	g4_d3_s0_reg	2	58398	PASS	id=g4_d3_s0_reg;kind=register_only;G=4;D=3;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s0_reg/run_3.log	g4_d3_s0_reg	3	58398	PASS	id=g4_d3_s0_reg;kind=register_only;G=4;D=3;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g4_d3_s1/run_1.log	g4_d3_s1	1	73018	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g5_d0_s0/run_1.log	g5_d0_s0	1	75311	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g5_d1_s0/run_1.log	g5_d1_s0	1	73794	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g5_d2_s0/run_1.log	g5_d2_s0	1	73413	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g5_d3_s0/run_1.log	g5_d3_s0	1	73114	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g5_d4_s0/run_1.log	g5_d4_s0	1	73104	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g5_d4_s0/run_2.log	g5_d4_s0	2	73104	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g5_d4_s0/run_3.log	g5_d4_s0	3	73104	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g5_d4_s0_const_hoist/run_1.log	g5_d4_s0_const_hoist	1	68998	PASS	id=g5_d4_s0_const_hoist;kind=0;G=5;D=4;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g5_d4_s0_const_hoist/run_2.log	g5_d4_s0_const_hoist	2	68998	PASS	id=g5_d4_s0_const_hoist;kind=0;G=5;D=4;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g5_d4_s0_const_hoist/run_3.log	g5_d4_s0_const_hoist	3	68998	PASS	id=g5_d4_s0_const_hoist;kind=0;G=5;D=4;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g6_d0_s0/run_1.log	g6_d0_s0	1	75143	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g6_d1_s0/run_1.log	g6_d1_s0	1	73871	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g6_d2_s0/run_1.log	g6_d2_s0	1	73568	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g6_d3_s0/run_1.log	g6_d3_s0	1	73309	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g6_d4_s0/run_1.log	g6_d4_s0	1	73328	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g6_d5_s0/run_1.log	g6_d5_s0	1	73306	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g6_d5_s0/run_2.log	g6_d5_s0	2	73306	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g6_d5_s0/run_3.log	g6_d5_s0	3	73306	PASS	
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g6_d5_s0_const_hoist/run_1.log	g6_d5_s0_const_hoist	1	69138	PASS	id=g6_d5_s0_const_hoist;kind=0;G=6;D=5;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g6_d5_s0_const_hoist/run_2.log	g6_d5_s0_const_hoist	2	69138	PASS	id=g6_d5_s0_const_hoist;kind=0;G=6;D=5;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_schedule_v2/g6_d5_s0_const_hoist/run_3.log	g6_d5_s0_const_hoist	3	69138	PASS	id=g6_d5_s0_const_hoist;kind=0;G=6;D=5;S=0;pattern=staggered;const_hoist=1;N=4096;
+report/roofline_ara_fhe/logs/barrett_v12/monitor_off.log	barrett_v12	monitor_off	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v12/monitor_on.log	barrett_v12	monitor_on	68791	CHECK_FAILURE	
+report/roofline_ara_fhe/logs/barrett_v12/monitor_on_clean.log	barrett_v12	monitor_on_clean	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v14/baseline/run_1.log	baseline	1	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v14/baseline/run_2.log	baseline	2	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v14/baseline/run_3.log	baseline	3	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v14/s1/monitor_on.log	s1	monitor_on	67511	CHECK_FAILURE	
+report/roofline_ara_fhe/logs/barrett_v14/s1/run_1.log	s1	1	67511	PASS	
+report/roofline_ara_fhe/logs/barrett_v14/s1/run_2.log	s1	2		UNKNOWN_DO_NOT_DELETE	
+report/roofline_ara_fhe/logs/barrett_v14/s1/run_3.log	s1	3	67511	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s2_g3/run_1.log	s2_g3	1	65660	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s2_g3/run_2.log	s2_g3	2	65660	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s2_g3/run_3.log	s2_g3	3	65660	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s2_g4/run_2.log	s2_g4	2	64943	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s2_g4/run_3.log	s2_g4	3	64943	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s2_g4_n64/v12_trace.log	s2_g4_n64	v12_trace	1045	CHECK_FAILURE	
+report/roofline_ara_fhe/logs/barrett_v15/s2_g5/run_1.log	s2_g5	1	64918	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s2_g5/run_2.log	s2_g5	2	64918	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s2_g5/run_3.log	s2_g5	3	64918	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s2_g6/run_1.log	s2_g6	1	64880	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s2_g6/run_2.log	s2_g6	2	64880	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s2_g6/run_3.log	s2_g6	3	64880	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s3_g4/run_2.log	s3_g4	2	59198	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s3_g4/run_3.log	s3_g4	3	59198	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s3_g4_n64/v12_existing_monitor_attempt.log	s3_g4_n64	v12_existing_monitor_attempt	962	PASS	
+report/roofline_ara_fhe/logs/barrett_v15/s3_g4_n64/v12_trace.log	s3_g4_n64	v12_trace	962	CHECK_FAILURE	
+report/roofline_ara_fhe/logs/barrett_v16/s3_g3/run_1.log	s3_g3	1	60066	PASS	
+report/roofline_ara_fhe/logs/barrett_v16/s3_g3/run_2.log	s3_g3	2	60066	PASS	
+report/roofline_ara_fhe/logs/barrett_v16/s3_g3/run_3.log	s3_g3	3	60066	PASS	
+report/roofline_ara_fhe/logs/barrett_v16/s3_g5/run_1.log	s3_g5	1	58703	PASS	
+report/roofline_ara_fhe/logs/barrett_v16/s3_g5/run_2.log	s3_g5	2	58703	PASS	
+report/roofline_ara_fhe/logs/barrett_v16/s3_g5/run_3.log	s3_g5	3	58703	PASS	
+report/roofline_ara_fhe/logs/barrett_v16/s3_g6/run_1.log	s3_g6	1	58356	PASS	
+report/roofline_ara_fhe/logs/barrett_v16/s3_g6/run_2.log	s3_g6	2	58356	PASS	
+report/roofline_ara_fhe/logs/barrett_v16/s3_g6/run_3.log	s3_g6	3	58356	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r1/run_1.log	r1	1	62050	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r1/run_2.log	r1	2	62050	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r1/run_3.log	r1	3	62050	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r1_wave/run_1.log	r1_wave	1	61026	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r1_wave/run_2.log	r1_wave	2	61026	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r1_wave/run_3.log	r1_wave	3	61026	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r2/run_1.log	r2	1	71567	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r2/run_2.log	r2	2	71567	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r2/run_3.log	r2	3	71567	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r2_wave/run_1.log	r2_wave	1	61010	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r2_wave/run_2.log	r2_wave	2	61010	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r2_wave/run_3.log	r2_wave	3	61010	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r3_full/run_1.log	r3_full	1	62156	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r3_full/run_2.log	r3_full	2	62156	PASS	
+report/roofline_ara_fhe/logs/barrett_v17/r3_full/run_3.log	r3_full	3	62156	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/original_fhe_barrett/run_1.log	original_fhe_barrett	1	83457	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/original_fhe_barrett/run_2.log	original_fhe_barrett	2	83457	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/original_fhe_barrett/run_3.log	original_fhe_barrett	3	83457	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v1_best_full_intrinsic_g4/run_1.log	v1_best_full_intrinsic_g4	1	68613	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v1_best_full_intrinsic_g4/run_2.log	v1_best_full_intrinsic_g4	2	68613	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v1_best_full_intrinsic_g4/run_3.log	v1_best_full_intrinsic_g4	3	68613	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2_deterministic_g4_d3_s0_const_hoist/run_1.log	v2_deterministic_g4_d3_s0_const_hoist	1	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2_deterministic_g4_d3_s0_const_hoist/run_2.log	v2_deterministic_g4_d3_s0_const_hoist	2	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2_deterministic_g4_d3_s0_const_hoist/run_3.log	v2_deterministic_g4_d3_s0_const_hoist	3	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2_matched_io_shell/run_1.log	v2_matched_io_shell	1	15408	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2_matched_io_shell/run_2.log	v2_matched_io_shell	2	15408	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2_matched_io_shell/run_3.log	v2_matched_io_shell	3	15408	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2_register_only_g1/run_1.log	v2_register_only_g1	1	60439	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2_register_only_g1/run_2.log	v2_register_only_g1	2	60439	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2_register_only_g1/run_3.log	v2_register_only_g1	3	60439	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2_register_only_g4/run_1.log	v2_register_only_g4	1	58398	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2_register_only_g4/run_2.log	v2_register_only_g4	2	58398	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2_register_only_g4/run_3.log	v2_register_only_g4	3	58398	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2a_fenced_barrett_operator/run_1.log	v2a_fenced_barrett_operator	1	83467	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2a_fenced_barrett_operator/run_2.log	v2a_fenced_barrett_operator	2	83467	PASS	
+report/roofline_ara_fhe/logs/barrett_v5_v2d/v2a_fenced_barrett_operator/run_3.log	v2a_fenced_barrett_operator	3	83467	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a4/v2_deterministic/monitor_off.log	v2_deterministic	monitor_off	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a4/v2_deterministic/monitor_on.log	v2_deterministic	monitor_on	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5/v2_deterministic/monitor_off.log	v2_deterministic	monitor_off	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5/v2_deterministic/monitor_off_final.log	v2_deterministic	monitor_off_final	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5/v2_deterministic/monitor_on.log	v2_deterministic	monitor_on	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5/v2_deterministic/monitor_on_final.log	v2_deterministic	monitor_on_final	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5b/v2_deterministic/monitor_off.log	v2_deterministic	monitor_off	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5b/v2_deterministic/monitor_off_final.log	v2_deterministic	monitor_off_final	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5b/v2_deterministic/monitor_on.log	v2_deterministic	monitor_on	68791	CHECK_FAILURE	
+report/roofline_ara_fhe/logs/barrett_v6a5b/v2_deterministic/monitor_on_final.log	v2_deterministic	monitor_on_final	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5c/v2_deterministic/monitor_off.log	v2_deterministic	monitor_off	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5c/v2_deterministic/monitor_on.log	v2_deterministic	monitor_on	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5c/v2_deterministic/monitor_on_accept_fix.log	v2_deterministic	monitor_on_accept_fix	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5c/v2_deterministic/monitor_on_command_fix.log	v2_deterministic	monitor_on_command_fix	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5d/v2_deterministic/monitor_off.log	v2_deterministic	monitor_off	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5d/v2_deterministic/monitor_off_final.log	v2_deterministic	monitor_off_final	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5d/v2_deterministic/monitor_on.log	v2_deterministic	monitor_on	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5d/v2_deterministic/monitor_on_final.log	v2_deterministic	monitor_on_final	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5e/calibration/monitor_off.log	calibration	monitor_off	1718	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5e/calibration/monitor_on.log	calibration	monitor_on	1718	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5e/v2_deterministic/monitor_off.log	v2_deterministic	monitor_off	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5e/v2_deterministic/monitor_on.log	v2_deterministic	monitor_on	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5f/v2_deterministic/monitor_off.log	v2_deterministic	monitor_off	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5f/v2_deterministic/monitor_on.log	v2_deterministic	monitor_on	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5f/v2_deterministic/monitor_on_invalid_sampling.log	v2_deterministic	monitor_on_invalid_sampling	68791	CHECK_FAILURE	
+report/roofline_ara_fhe/logs/barrett_v6a5f/v2_deterministic/monitor_on_valid_edge_invalid.log	v2_deterministic	monitor_on_valid_edge_invalid	68791	CHECK_FAILURE	
+report/roofline_ara_fhe/logs/barrett_v6a5f1/calibration/monitor_off.log	calibration	monitor_off	309	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5f1/calibration/monitor_off_prewindow_state.log	calibration	monitor_off_prewindow_state	309	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5f1/calibration/monitor_on.log	calibration	monitor_on	309	PASS	
+report/roofline_ara_fhe/logs/barrett_v6a5f1/calibration/monitor_on_prewindow_state.log	calibration	monitor_on_prewindow_state	309	CHECK_FAILURE	
+report/roofline_ara_fhe/logs/barrett_v6b_timeline/monitor_off.log	barrett_v6b_timeline	monitor_off	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6b_timeline/monitor_off_mask.log	barrett_v6b_timeline	monitor_off_mask	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6b_timeline/monitor_off_mask_fix.log	barrett_v6b_timeline	monitor_off_mask_fix	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6b_timeline/monitor_on.log	barrett_v6b_timeline	monitor_on	68791	CHECK_FAILURE	
+report/roofline_ara_fhe/logs/barrett_v6b_timeline/monitor_on_fix.log	barrett_v6b_timeline	monitor_on_fix	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6b_timeline/monitor_on_mask.log	barrett_v6b_timeline	monitor_on_mask	68791	CHECK_FAILURE	
+report/roofline_ara_fhe/logs/barrett_v6b_timeline/monitor_on_mask_fix.log	barrett_v6b_timeline	monitor_on_mask_fix	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6c/full/monitor_off.log	full	monitor_off	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6c/full/monitor_off_fix.log	full	monitor_off_fix	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6c/full/monitor_off_lifetime.log	full	monitor_off_lifetime	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6c/full/monitor_on.log	full	monitor_on	68791	CHECK_FAILURE	
+report/roofline_ara_fhe/logs/barrett_v6c/full/monitor_on_fix.log	full	monitor_on_fix	68791	CHECK_FAILURE	
+report/roofline_ara_fhe/logs/barrett_v6c/full/monitor_on_lifetime.log	full	monitor_on_lifetime	68791	CHECK_FAILURE	
+report/roofline_ara_fhe/logs/barrett_v6c/full/monitor_on_protocol.log	full	monitor_on_protocol	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6d/formal/monitor_off.log	formal	monitor_off	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6d/formal/monitor_off_axi.log	formal	monitor_off_axi	68791	PASS	
+report/roofline_ara_fhe/logs/barrett_v6d/formal/monitor_on.log	formal	monitor_on	68791	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/copy_u64_c1/run_1.log	copy_u64_c1	1	53769	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/copy_u64_c1/run_2.log	copy_u64_c1	2	53769	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/copy_u64_c1/run_3.log	copy_u64_c1	3	53769	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/load_only_u64_c1/run_1.log	load_only_u64_c1	1	13997	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/load_only_u64_c1/run_2.log	load_only_u64_c1	2	13997	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/load_only_u64_c1/run_3.log	load_only_u64_c1	3	13997	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/store_only_u64_c1/run_1.log	store_only_u64_c1	1	12382	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/store_only_u64_c1/run_2.log	store_only_u64_c1	2	12382	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/store_only_u64_c1/run_3.log	store_only_u64_c1	3	12382	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vadd_u64_c1/run_1.log	vadd_u64_c1	1	65601	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vadd_u64_c1/run_2.log	vadd_u64_c1	2	65601	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vadd_u64_c1/run_3.log	vadd_u64_c1	3	65601	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vadd_u64_c2/run_1.log	vadd_u64_c2	1	81968	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vadd_u64_c2/run_2.log	vadd_u64_c2	2	81968	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vadd_u64_c2/run_3.log	vadd_u64_c2	3	81968	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vadd_u64_c4/run_1.log	vadd_u64_c4	1	65603	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vadd_u64_c4/run_2.log	vadd_u64_c4	2	65603	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vadd_u64_c4/run_3.log	vadd_u64_c4	3	65603	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vadd_u64_c8/run_1.log	vadd_u64_c8	1	69734	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vadd_u64_c8/run_2.log	vadd_u64_c8	2	69734	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vadd_u64_c8/run_3.log	vadd_u64_c8	3	69734	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmul_u64_c1/run_1.log	vmul_u64_c1	1	98351	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmul_u64_c1/run_2.log	vmul_u64_c1	2	98351	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmul_u64_c1/run_3.log	vmul_u64_c1	3	98351	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmul_u64_c2/run_1.log	vmul_u64_c2	1	81975	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmul_u64_c2/run_2.log	vmul_u64_c2	2	81975	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmul_u64_c2/run_3.log	vmul_u64_c2	3	81975	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmul_u64_c4/run_1.log	vmul_u64_c4	1	65604	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmul_u64_c4/run_2.log	vmul_u64_c4	2	65604	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmul_u64_c4/run_3.log	vmul_u64_c4	3	65604	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmul_u64_c8/run_1.log	vmul_u64_c8	1	65645	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmul_u64_c8/run_2.log	vmul_u64_c8	2	65645	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmul_u64_c8/run_3.log	vmul_u64_c8	3	65645	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmulhu_u64_c1/run_1.log	vmulhu_u64_c1	1	98353	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmulhu_u64_c1/run_2.log	vmulhu_u64_c1	2	98353	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmulhu_u64_c1/run_3.log	vmulhu_u64_c1	3	98353	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmulhu_u64_c2/run_1.log	vmulhu_u64_c2	1	81969	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmulhu_u64_c2/run_2.log	vmulhu_u64_c2	2	81969	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmulhu_u64_c2/run_3.log	vmulhu_u64_c2	3	81969	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmulhu_u64_c4/run_1.log	vmulhu_u64_c4	1	65605	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmulhu_u64_c4/run_2.log	vmulhu_u64_c4	2	65605	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmulhu_u64_c4/run_3.log	vmulhu_u64_c4	3	65605	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmulhu_u64_c8/run_1.log	vmulhu_u64_c8	1	65646	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmulhu_u64_c8/run_2.log	vmulhu_u64_c8	2	65646	PASS	
+report/roofline_ara_fhe/logs/ceilings_v1/vmulhu_u64_c8/run_3.log	vmulhu_u64_c8	3	65646	PASS	
+report/roofline_ara_fhe/logs/ntt_openfhe_n1024_fixed/run_phase_timing.log	ntt_openfhe_n1024_fixed	phase_timing	220924	PASS	
+report/roofline_ara_fhe/logs/ntt_openfhe_n1024_fixed/run_scalar_kl_timing.log	ntt_openfhe_n1024_fixed	scalar_kl_timing	0	PASS	
+report/roofline_ara_fhe/logs/ntt_openfhe_n1024_fixed/run_scalar_timing.log	ntt_openfhe_n1024_fixed	scalar_timing		CHECK_FAILURE	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/automorphism_stream/run_1.log	automorphism_stream	1	26633	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/automorphism_stream/run_2.log	automorphism_stream	2	26633	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/automorphism_stream/run_3.log	automorphism_stream	3	26633	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/automorphism_stream/run_monitor_off.log	automorphism_stream	monitor_off	26633	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/automorphism_stream_linux/run_1.log	automorphism_stream_linux	1	26632	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/automorphism_stream_linux/run_2.log	automorphism_stream_linux	2	26632	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/automorphism_stream_linux/run_3.log	automorphism_stream_linux	3	26632	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/automorphism_stream_linux/run_monitor_off.log	automorphism_stream_linux	monitor_off	26632	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/barrett_core_u64/run_1.log	barrett_core_u64	1		CHECK_FAILURE	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/barrett_core_verified/run_1.log	barrett_core_verified	1	83452	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/barrett_core_verified/run_2.log	barrett_core_verified	2	83452	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/barrett_core_verified/run_3.log	barrett_core_verified	3	83452	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/barrett_core_verified/run_monitor_off.log	barrett_core_verified	monitor_off	83452	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/barrett_core_warm_u64/run_1.log	barrett_core_warm_u64	1	83467	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/barrett_core_warm_u64/run_2.log	barrett_core_warm_u64	2	83467	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/barrett_core_warm_u64/run_3.log	barrett_core_warm_u64	3	83467	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/barrett_core_warm_u64/run_monitor_off.log	barrett_core_warm_u64	monitor_off	83467	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/fastks_inner_accumulate_u64/run_1.log	fastks_inner_accumulate_u64	1	24002	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/fastks_inner_accumulate_u64/run_2.log	fastks_inner_accumulate_u64	2	24002	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/fastks_inner_accumulate_u64/run_3.log	fastks_inner_accumulate_u64	3	24002	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/fastks_inner_accumulate_u64/run_monitor_off.log	fastks_inner_accumulate_u64	monitor_off	24002	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/fastks_modular_chain_u64/run_1.log	fastks_modular_chain_u64	1	74979	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/fastks_modular_chain_u64/run_2.log	fastks_modular_chain_u64	2	74979	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/fastks_modular_chain_u64/run_3.log	fastks_modular_chain_u64	3	74979	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/fastks_modular_chain_u64/run_monitor_off.log	fastks_modular_chain_u64	monitor_off	74979	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_load_u64/run_1.log	indexed_load_u64	1	63009	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_load_u64/run_2.log	indexed_load_u64	2	63009	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_load_u64/run_3.log	indexed_load_u64	3	63009	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_load_u64_linux/run_1.log	indexed_load_u64_linux	1	63009	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_load_u64_linux/run_2.log	indexed_load_u64_linux	2	63009	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_load_u64_linux/run_3.log	indexed_load_u64_linux	3	63009	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_load_u64_linux/run_monitor_off.log	indexed_load_u64_linux	monitor_off	63009	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_store_u64/run_1.log	indexed_store_u64	1	50687	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_store_u64/run_2.log	indexed_store_u64	2	50687	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_store_u64/run_3.log	indexed_store_u64	3	50687	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_store_u64/run_monitor_off.log	indexed_store_u64	monitor_off	50687	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_store_u64_linux/run_1.log	indexed_store_u64_linux	1	50689	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_store_u64_linux/run_2.log	indexed_store_u64_linux	2	50689	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_store_u64_linux/run_3.log	indexed_store_u64_linux	3	50689	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/indexed_store_u64_linux/run_monitor_off.log	indexed_store_u64_linux	monitor_off	50689	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/moddown_step_u64/run_1.log	moddown_step_u64	1	47706	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/moddown_step_u64/run_2.log	moddown_step_u64	2	47706	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/moddown_step_u64/run_3.log	moddown_step_u64	3	47706	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/moddown_step_u64/run_monitor_off.log	moddown_step_u64	monitor_off	47706	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/moddown_step_warm_u64/run_1.log	moddown_step_warm_u64	1	47699	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/moddown_step_warm_u64/run_2.log	moddown_step_warm_u64	2	47699	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/moddown_step_warm_u64/run_3.log	moddown_step_warm_u64	3	47699	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/moddown_step_warm_u64/run_monitor_off.log	moddown_step_warm_u64	monitor_off	47699	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/modular_mac_u64/run_1.log	modular_mac_u64	1	27892	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/modular_mac_u64/run_2.log	modular_mac_u64	2	27892	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/modular_mac_u64/run_3.log	modular_mac_u64	3	27892	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/modular_mac_u64/run_monitor_off.log	modular_mac_u64	monitor_off	27892	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/modular_mac_warm_u64/run_1.log	modular_mac_warm_u64	1	24751	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/modular_mac_warm_u64/run_2.log	modular_mac_warm_u64	2	24751	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/modular_mac_warm_u64/run_3.log	modular_mac_warm_u64	3	24751	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/modular_mac_warm_u64/run_monitor_off.log	modular_mac_warm_u64	monitor_off	24751	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/ntt_butterfly_u64/run_1.log	ntt_butterfly_u64	1	10444	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/ntt_butterfly_u64/run_2.log	ntt_butterfly_u64	2	10444	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/ntt_butterfly_u64/run_3.log	ntt_butterfly_u64	3	10444	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/ntt_butterfly_u64/run_monitor_off.log	ntt_butterfly_u64	monitor_off	10444	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/ntt_butterfly_warm_u64/run_1.log	ntt_butterfly_warm_u64	1	10433	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/ntt_butterfly_warm_u64/run_2.log	ntt_butterfly_warm_u64	2	10433	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/ntt_butterfly_warm_u64/run_3.log	ntt_butterfly_warm_u64	3	10433	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/ntt_butterfly_warm_u64/run_monitor_off.log	ntt_butterfly_warm_u64	monitor_off	10433	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/stream_copy_warm_u64/run_1.log	stream_copy_warm_u64	1	53762	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/stream_copy_warm_u64/run_2.log	stream_copy_warm_u64	2	53762	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/stream_copy_warm_u64/run_3.log	stream_copy_warm_u64	3	53762	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/stream_copy_warm_u64/run_monitor_off.log	stream_copy_warm_u64	monitor_off	53762	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/stream_load_warm_u64/run_1.log	stream_load_warm_u64	1	13936	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/stream_load_warm_u64/run_2.log	stream_load_warm_u64	2	13936	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/stream_load_warm_u64/run_3.log	stream_load_warm_u64	3	13936	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/stream_load_warm_u64/run_monitor_off.log	stream_load_warm_u64	monitor_off	13936	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/stream_store_warm_u64/run_1.log	stream_store_warm_u64	1	12369	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/stream_store_warm_u64/run_2.log	stream_store_warm_u64	2	12369	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/stream_store_warm_u64/run_3.log	stream_store_warm_u64	3	12369	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/stream_store_warm_u64/run_monitor_off.log	stream_store_warm_u64	monitor_off	12369	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/vrgather_u64/run_1.log	vrgather_u64	1	15811	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/vrgather_u64/run_2.log	vrgather_u64	2	15811	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/vrgather_u64/run_3.log	vrgather_u64	3	15811	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/vrgather_u64/run_monitor_off.log	vrgather_u64	monitor_off	15811	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/vrgather_u64_linux/run_1.log	vrgather_u64_linux	1	15811	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/vrgather_u64_linux/run_2.log	vrgather_u64_linux	2	15811	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/vrgather_u64_linux/run_3.log	vrgather_u64_linux	3	15811	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_baseline/vrgather_u64_linux/run_monitor_off.log	vrgather_u64_linux	monitor_off	15811	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_physical/copy_u64/run_2_fenced.log	copy_u64	2_fenced	53772	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_physical/copy_u64/run_3_monitor_off.log	copy_u64	3_monitor_off	53772	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_physical/copy_u64_c1/run_1.log	copy_u64_c1	1	53769	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_physical/indexed_load_u64/run_1.log	indexed_load_u64	1		UNKNOWN_DO_NOT_DELETE	
+report/roofline_ara_fhe/logs/roofline_v2_physical/indexed_load_u64/run_2_fixed.log	indexed_load_u64	2_fixed		UNKNOWN_DO_NOT_DELETE	
+report/roofline_ara_fhe/logs/roofline_v2_physical/indexed_load_u64/run_3_checked.log	indexed_load_u64	3_checked	63009	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_physical/load_only_u64/run_2_fenced.log	load_only_u64	2_fenced	13964	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_physical/load_only_u64/run_3_monitor_off.log	load_only_u64	3_monitor_off	13964	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_physical/load_only_u64_c1/run_1.log	load_only_u64_c1	1	13997	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_physical/store_only_u64/run_2_fenced.log	store_only_u64	2_fenced	12373	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_physical/store_only_u64/run_3_monitor_off.log	store_only_u64	3_monitor_off	12373	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_physical/store_only_u64_c1/run_1.log	store_only_u64_c1	1	12382	PASS	
+report/roofline_ara_fhe/logs/roofline_v2_physical/vrgather_u64/run_1.log	vrgather_u64	1	1015747	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_io_final/run_1.log	barrett_io_final	1	90127	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_io_final/run_2.log	barrett_io_final	2	90127	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_io_final/run_3.log	barrett_io_final	3	90127	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_io_final/run_monitor_off.log	barrett_io_final	monitor_off	90127	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s1/run_1.log	barrett_reg_s1	1	16461	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s1_final/run_1.log	barrett_reg_s1_final	1	16414	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s1_final/run_2.log	barrett_reg_s1_final	2	16414	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s1_final/run_3.log	barrett_reg_s1_final	3	16414	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s1_final/run_monitor_off.log	barrett_reg_s1_final	monitor_off	16414	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s2_final/run_1.log	barrett_reg_s2_final	1	15264	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s2_final/run_2.log	barrett_reg_s2_final	2	15264	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s2_final/run_3.log	barrett_reg_s2_final	3	15264	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s2_final/run_monitor_off.log	barrett_reg_s2_final	monitor_off	15264	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s4_final/run_1.log	barrett_reg_s4_final	1	15268	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s4_final/run_2.log	barrett_reg_s4_final	2	15268	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s4_final/run_3.log	barrett_reg_s4_final	3	15268	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s4_final/run_monitor_off.log	barrett_reg_s4_final	monitor_off	15268	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s8_final/run_1.log	barrett_reg_s8_final	1	15269	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s8_final/run_2.log	barrett_reg_s8_final	2	15269	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s8_final/run_3.log	barrett_reg_s8_final	3	15269	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/barrett_reg_s8_final/run_monitor_off.log	barrett_reg_s8_final	monitor_off	15269	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_io_final/run_1.log	mac_io_final	1	27147	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_io_final/run_2.log	mac_io_final	2	27147	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_io_final/run_3.log	mac_io_final	3	27147	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_io_final/run_monitor_off.log	mac_io_final	monitor_off	27147	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s1_final/run_1.log	mac_reg_s1_final	1	18596	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s1_final/run_2.log	mac_reg_s1_final	2	18596	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s1_final/run_3.log	mac_reg_s1_final	3	18596	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s1_final/run_monitor_off.log	mac_reg_s1_final	monitor_off	18596	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s2_final/run_1.log	mac_reg_s2_final	1	18658	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s2_final/run_2.log	mac_reg_s2_final	2	18658	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s2_final/run_3.log	mac_reg_s2_final	3	18658	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s2_final/run_monitor_off.log	mac_reg_s2_final	monitor_off	18658	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s4_final/run_1.log	mac_reg_s4_final	1	18661	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s4_final/run_2.log	mac_reg_s4_final	2	18661	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s4_final/run_3.log	mac_reg_s4_final	3	18661	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s4_final/run_monitor_off.log	mac_reg_s4_final	monitor_off	18661	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s8_final/run_1.log	mac_reg_s8_final	1	18662	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s8_final/run_2.log	mac_reg_s8_final	2	18662	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s8_final/run_3.log	mac_reg_s8_final	3	18662	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/mac_reg_s8_final/run_monitor_off.log	mac_reg_s8_final	monitor_off	18662	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_io_final/run_1.log	moddown_io_final	1	39458	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_io_final/run_2.log	moddown_io_final	2	39458	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_io_final/run_3.log	moddown_io_final	3	39458	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_io_final/run_monitor_off.log	moddown_io_final	monitor_off	39458	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s1_final/run_1.log	moddown_reg_s1_final	1	20502	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s1_final/run_2.log	moddown_reg_s1_final	2	20502	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s1_final/run_3.log	moddown_reg_s1_final	3	20502	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s1_final/run_monitor_off.log	moddown_reg_s1_final	monitor_off	20502	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s2_final/run_1.log	moddown_reg_s2_final	1	20119	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s2_final/run_2.log	moddown_reg_s2_final	2	20119	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s2_final/run_3.log	moddown_reg_s2_final	3	20119	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s2_final/run_monitor_off.log	moddown_reg_s2_final	monitor_off	20119	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s4_final/run_1.log	moddown_reg_s4_final	1	20118	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s4_final/run_2.log	moddown_reg_s4_final	2	20118	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s4_final/run_3.log	moddown_reg_s4_final	3	20118	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s4_final/run_monitor_off.log	moddown_reg_s4_final	monitor_off	20118	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s8_final/run_1.log	moddown_reg_s8_final	1	20117	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s8_final/run_2.log	moddown_reg_s8_final	2	20117	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s8_final/run_3.log	moddown_reg_s8_final	3	20117	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/moddown_reg_s8_final/run_monitor_off.log	moddown_reg_s8_final	monitor_off	20117	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_io_final/run_1.log	ntt_io_final	1	15900	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_io_final/run_2.log	ntt_io_final	2	15900	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_io_final/run_3.log	ntt_io_final	3	15900	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_io_final/run_monitor_off.log	ntt_io_final	monitor_off	15900	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s1_final/run_1.log	ntt_reg_s1_final	1	13347	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s1_final/run_2.log	ntt_reg_s1_final	2	13347	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s1_final/run_3.log	ntt_reg_s1_final	3	13347	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s1_final/run_monitor_off.log	ntt_reg_s1_final	monitor_off	13347	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s2_final/run_1.log	ntt_reg_s2_final	1	12717	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s2_final/run_2.log	ntt_reg_s2_final	2	12717	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s2_final/run_3.log	ntt_reg_s2_final	3	12717	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s2_final/run_monitor_off.log	ntt_reg_s2_final	monitor_off	12717	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s4_final/run_1.log	ntt_reg_s4_final	1	12712	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s4_final/run_2.log	ntt_reg_s4_final	2	12712	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s4_final/run_3.log	ntt_reg_s4_final	3	12712	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s4_final/run_monitor_off.log	ntt_reg_s4_final	monitor_off	12712	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s8_final/run_1.log	ntt_reg_s8_final	1	12711	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s8_final/run_2.log	ntt_reg_s8_final	2	12711	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s8_final/run_3.log	ntt_reg_s8_final	3	12711	PASS	
+report/roofline_ara_fhe/logs/roofline_v2b/ntt_reg_s8_final/run_monitor_off.log	ntt_reg_s8_final	monitor_off	12711	PASS	
+research/ara_barrett_vminu_correction/runs/full_baseline/run_1.log	full_baseline	1	83457	PASS	variant=baseline;app=fhe_barrett;defines=;
+research/ara_barrett_vminu_correction/runs/full_baseline/run_2.log	full_baseline	2	83457	PASS	variant=baseline;app=fhe_barrett;defines=;
+research/ara_barrett_vminu_correction/runs/full_baseline/run_3.log	full_baseline	3	83457	PASS	variant=baseline;app=fhe_barrett;defines=;
+research/ara_barrett_vminu_correction/runs/full_vminu/run_1.log	full_vminu	1	68610	PASS	variant=vminu;app=fhe_barrett;defines=-DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/full_vminu/run_2.log	full_vminu	2	68610	PASS	variant=vminu;app=fhe_barrett;defines=-DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/full_vminu/run_3.log	full_vminu	3	68610	PASS	variant=vminu;app=fhe_barrett;defines=-DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/regonly_baseline_1s/run_1.log	regonly_baseline_1s	1	63526	PASS	variant=baseline;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=1;
+research/ara_barrett_vminu_correction/runs/regonly_baseline_1s/run_2.log	regonly_baseline_1s	2	63526	PASS	variant=baseline;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=1;
+research/ara_barrett_vminu_correction/runs/regonly_baseline_1s/run_3.log	regonly_baseline_1s	3	63526	PASS	variant=baseline;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=1;
+research/ara_barrett_vminu_correction/runs/regonly_baseline_2s/run_1.log	regonly_baseline_2s	1	57134	PASS	variant=baseline;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=2;
+research/ara_barrett_vminu_correction/runs/regonly_baseline_2s/run_2.log	regonly_baseline_2s	2	57134	PASS	variant=baseline;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=2;
+research/ara_barrett_vminu_correction/runs/regonly_baseline_2s/run_3.log	regonly_baseline_2s	3	57134	PASS	variant=baseline;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=2;
+research/ara_barrett_vminu_correction/runs/regonly_baseline_4s/run_1.log	regonly_baseline_4s	1	55234	PASS	variant=baseline;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=4;
+research/ara_barrett_vminu_correction/runs/regonly_baseline_4s/run_2.log	regonly_baseline_4s	2	55234	PASS	variant=baseline;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=4;
+research/ara_barrett_vminu_correction/runs/regonly_baseline_4s/run_3.log	regonly_baseline_4s	3	55234	PASS	variant=baseline;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=4;
+research/ara_barrett_vminu_correction/runs/regonly_baseline_8s/run_1.log	regonly_baseline_8s	1	54053	PASS	variant=baseline;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=8;
+research/ara_barrett_vminu_correction/runs/regonly_baseline_8s/run_2.log	regonly_baseline_8s	2	54053	PASS	variant=baseline;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=8;
+research/ara_barrett_vminu_correction/runs/regonly_baseline_8s/run_3.log	regonly_baseline_8s	3	54053	PASS	variant=baseline;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=8;
+research/ara_barrett_vminu_correction/runs/regonly_vminu_1s/run_1.log	regonly_vminu_1s	1	47136	PASS	variant=vminu;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=1 -DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/regonly_vminu_1s/run_2.log	regonly_vminu_1s	2	47136	PASS	variant=vminu;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=1 -DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/regonly_vminu_1s/run_3.log	regonly_vminu_1s	3	47136	PASS	variant=vminu;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=1 -DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/regonly_vminu_2s/run_1.log	regonly_vminu_2s	1	48928	PASS	variant=vminu;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=2 -DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/regonly_vminu_2s/run_2.log	regonly_vminu_2s	2	48928	PASS	variant=vminu;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=2 -DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/regonly_vminu_2s/run_3.log	regonly_vminu_2s	3	48928	PASS	variant=vminu;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=2 -DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/regonly_vminu_4s/run_1.log	regonly_vminu_4s	1	48948	PASS	variant=vminu;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=4 -DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/regonly_vminu_4s/run_2.log	regonly_vminu_4s	2	48948	PASS	variant=vminu;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=4 -DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/regonly_vminu_4s/run_3.log	regonly_vminu_4s	3	48948	PASS	variant=vminu;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=4 -DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/regonly_vminu_8s/run_1.log	regonly_vminu_8s	1	48990	PASS	variant=vminu;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=8 -DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/regonly_vminu_8s/run_2.log	regonly_vminu_8s	2	48990	PASS	variant=vminu;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=8 -DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/regonly_vminu_8s/run_3.log	regonly_vminu_8s	3	48990	PASS	variant=vminu;app=fhe_barrett_regonly;defines=-DREG_STAGE=0 -DREG_STREAMS=8 -DBARRETT_CORRECTION_VMINU;
+research/ara_barrett_vminu_correction/runs/v13_baseline/monitor_off.log	v13_baseline	monitor_off	83457	PASS	version=baseline;elf_source=full_baseline/app.elf;
+research/ara_barrett_vminu_correction/runs/v13_baseline/monitor_on.log	v13_baseline	monitor_on	83457	PASS	version=baseline;elf_source=full_baseline/app.elf;
+research/ara_barrett_vminu_correction/runs/v13_baseline/v12_off.log	v13_baseline	v12_off	83457	PASS	version=baseline;elf_source=full_baseline/app.elf;
+research/ara_barrett_vminu_correction/runs/v13_baseline/v12_on.log	v13_baseline	v12_on	83457	PASS	version=baseline;elf_source=full_baseline/app.elf;
+research/ara_barrett_vminu_correction/runs/v13_candidate_s/monitor_off.log	v13_candidate_s	monitor_off	68610	PASS	version=candidate_s;elf_source=full_vminu/app.elf;
+research/ara_barrett_vminu_correction/runs/v13_candidate_s/monitor_on.log	v13_candidate_s	monitor_on	68610	PASS	version=candidate_s;elf_source=full_vminu/app.elf;
+research/ara_barrett_vminu_correction/runs/v13_candidate_s/v12_off.log	v13_candidate_s	v12_off	68610	PASS	version=candidate_s;elf_source=full_vminu/app.elf;
+research/ara_barrett_vminu_correction/runs/v13_candidate_s/v12_on.log	v13_candidate_s	v12_on	68610	PASS	version=candidate_s;elf_source=full_vminu/app.elf;

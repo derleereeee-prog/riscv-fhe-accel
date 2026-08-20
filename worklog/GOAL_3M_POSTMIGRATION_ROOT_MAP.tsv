@@ -1,0 +1,4 @@
+root	file_count	logical_bytes	remaining_family_ids	ownership	status
+gem5-results	2	95527	G01	frozen historical evidence	RETAINED_NONEMPTY
+m5out	7	485781	G03	frozen historical evidence	RETAINED_NONEMPTY
+results	28	1675963	G04,G05,G06,G07	frozen historical evidence	RETAINED_NONEMPTY

@@ -1,0 +1,7 @@
+item	canonical_location	role	output_root	validation	status	notes
+FastKS direct source	external_repos/ara/apps/fhe_fastks_direct/	WRITABLE_CANONICAL_SOURCE	runs/development/poly_mac/<run-id>/	source hash and make -n via runner	PASS	only writable Poly-MAC/FastKS source
+FastKS current runner	external_repos/ara/apps/fhe_fastks_direct/run_active.sh	CURRENT_DEVELOPMENT_RUNNER	runs/development/poly_mac/<run-id>/	--check PASS; --build/--run supported	PASS	HISTORICAL_REPLAY=NO
+Poly-MAC plans	worklog/poly_mac/plans/	CURRENT_DEVELOPMENT_PLAN	N/A	links resolve	PASS	separated from frozen evidence
+G2 Barrett tail active task	worklog/poly_mac/g2_barrett_tail/	CURRENT_DEVELOPMENT_SUBTASK	N/A	ownership classified	PASS	no Goal2J algorithm/RTL changes
+Poly-MAC synthetic direct app	external_repos/ara/apps/fhe_poly_mac_direct/	FROZEN_EXPERIMENT_HARNESS	N/A	provenance remains historical	FROZEN	not a second writable canonical source
+Barrett arithmetic dependency	pmul/poly_mac_rvv.c	SHARED_READ_ONLY_DEPENDENCY	N/A	included by FastKS direct kernel	READ_ONLY_DEPENDENCY	not a second Poly-MAC/FastKS canonical source

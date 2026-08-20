@@ -1,0 +1,7 @@
+rule_id	condition	allowed_target	required_metadata	physical_migration_allowed	fallback
+T1	verified single-date evidence	archives/phase/YYYY-MM-DD/<capability>/	direct timestamp plus provenance note	YES when reader/writer closed	no invented endpoint
+T2	verified bounded phase	archives/phase/YYYY-MM-DD_to_YYYY-MM-DD/<capability>/	direct evidence for both endpoints	YES when boundary closed	new phase root may be proposed
+T3	cross-phase bundle	split only with reliable per-file binding; otherwise preserve in place	cross-phase manifest and split rationale	NO unless safe split proven	PRESERVE_IN_PLACE_CROSS_PHASE
+T4	partial provenance, closed boundary	T1/T2 target with explicit missing fields	reader=0 writer=0 and provenance gaps recorded	YES only after metadata closure	archive does not imply complete provenance
+T5	orphan with known integrity	T1/T2 target if date/boundary known	binding incomplete explicitly recorded	YES only if boundary/integrity known	otherwise preserve in place
+T6	migration date or experiment date unknown	NONE_PRESERVE_IN_PLACE	never infer phase from migration timestamp	NO	retain until evidence date is bounded

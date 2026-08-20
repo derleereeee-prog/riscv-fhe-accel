@@ -1,0 +1,13 @@
+step	path	operation	result	timestamp	notes
+IO_ROUTING	pmul/Makefile	EDIT_OR_CREATE	PASS	2026-08-18T18:55:38	No algorithm/model/RTL/OpenFHE source change
+IO_ROUTING	automorph/Makefile	EDIT_OR_CREATE	PASS	2026-08-18T18:55:38	No algorithm/model/RTL/OpenFHE source change
+IO_ROUTING	benchmark/Makefile	EDIT_OR_CREATE	PASS	2026-08-18T18:55:38	No algorithm/model/RTL/OpenFHE source change
+IO_ROUTING	tools/gem5/run_gem5.sh	EDIT_OR_CREATE	PASS	2026-08-18T18:55:38	No algorithm/model/RTL/OpenFHE source change
+IO_ROUTING	benchmark/run_active.sh	EDIT_OR_CREATE	PASS	2026-08-18T18:55:38	No algorithm/model/RTL/OpenFHE source change
+DRY_RUN	ntt/Makefile	make -n all	PASS	2026-08-18T18:55:38	
+DRY_RUN	pmul/Makefile	make -n all	PASS	2026-08-18T18:55:38	
+DRY_RUN	automorph/Makefile	make -n all	PASS	2026-08-18T18:55:38	
+DRY_RUN	decomp/Makefile	make -n all	PASS	2026-08-18T18:55:38	
+DRY_RUN	benchmark/Makefile	make -n all	PASS	2026-08-18T18:55:38	
+RUNNER_CHECK	benchmark/run_active.sh	--check	PASS	2026-08-18T18:55:38	
+WRITER_SCAN	pmul/ automorph/ benchmark/ run_* targets	make -n all run targets	PASS	2026-08-18T18:50:00+08:00	0 local m5out writers

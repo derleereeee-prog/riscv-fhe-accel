@@ -1,0 +1,19 @@
+bundle_id	consumer	old_reference	new_reference	reference_role	rewrite_required	portable	validation
+B2G-MD	PROJECT_INDEX.md	research/ara_moddown_full_branchless_v2/source/	archives/phase/2026-08-15/moddown_a2/experiment/source/	CURRENT_LIVE_REFERENCE	YES	YES	target exists
+B2G-MD	PROJECT_INDEX.md	research/ara_moddown_full_branchless_v2/RESULTS.md	archives/phase/2026-08-15/moddown_a2/experiment/RESULTS.md	CURRENT_LIVE_REFERENCE	YES	YES	target exists
+B2G-MAC	PROJECT_INDEX.md	research/ara_modular_mac_full_branchless_v1/source/	archives/phase/2026-08-15/modular_mac_m1/experiment/source/	CURRENT_LIVE_REFERENCE	YES	YES	target exists
+B2G-MAC	PROJECT_INDEX.md	research/ara_modular_mac_full_branchless_v1/RESULTS.md	archives/phase/2026-08-15/modular_mac_m1/experiment/RESULTS.md	CURRENT_LIVE_REFERENCE	YES	YES	target exists
+B2G-MD	worklog/ACTIVE_CAPABILITY_MAP.tsv	research/ara_moddown_full_branchless_v2/RESULTS.md	archives/phase/2026-08-15/moddown_a2/experiment/RESULTS.md	CURRENT_LIVE_REFERENCE	YES	YES	target exists
+B2G-MAC	worklog/ACTIVE_CAPABILITY_MAP.tsv	research/ara_modular_mac_full_branchless_v1/RESULTS.md	archives/phase/2026-08-15/modular_mac_m1/experiment/RESULTS.md	CURRENT_LIVE_REFERENCE	YES	YES	target exists
+B2G-ILP	worklog/SCRIPT_CAPABILITY_MAP.tsv	research/ara_ntt_cross_butterfly_ilp/	archives/phase/2026-08-15/ntt_ilp/experiment/	CURRENT_LIVE_REFERENCE	YES	YES	target exists
+B2G-DEP	worklog/SCRIPT_CAPABILITY_MAP.tsv	research/ara_ntt_dependency_closure/	archives/phase/2026-08-15/ntt_dependency/experiment/	CURRENT_LIVE_REFERENCE	YES	YES	target exists
+B2G-MD	worklog/SCRIPT_CAPABILITY_MAP.tsv	research/ara_moddown_full_branchless_v2/	archives/phase/2026-08-15/moddown_a2/experiment/	CURRENT_LIVE_REFERENCE	YES	YES	target exists
+B2G-MAC	worklog/SCRIPT_CAPABILITY_MAP.tsv	research/ara_modular_mac_full_branchless_v1/	archives/phase/2026-08-15/modular_mac_m1/experiment/	CURRENT_LIVE_REFERENCE	YES	YES	target exists
+B2G-ILP	archives/phase/2026-08-15/ntt_ilp/RESULTS.md	../../../../research/ara_ntt_cross_butterfly_ilp/	experiment/	CURRENT_LIVE_REFERENCE	YES	YES	markdown links resolve
+B2G-DEP	archives/phase/2026-08-15/ntt_dependency/FINAL_REPORT.md	../../../../research/ara_ntt_dependency_closure/	experiment/	CURRENT_LIVE_REFERENCE	YES	YES	markdown links resolve
+B2G-BAR	analysis/barrett/candidate_s/analyze_v13.py	research/ara_barrett_vminu_correction/runs	NOT_REWRITTEN	CURRENT_LIVE_REFERENCE	NO	NO	BLOCKED: promoted analyzer hardcodes old root; no mutation authorized
+B2G-MD	worklog/DOCUMENT_RELATION_MAP.tsv	research/ara_moddown_full_branchless_v2/RESULTS.md	archives/phase/2026-08-15/moddown_a2/experiment/RESULTS.md	CURRENT_NAVIGATION	YES	YES	current relation entry resolves
+B2G-MAC	worklog/DOCUMENT_RELATION_MAP.tsv	research/ara_modular_mac_full_branchless_v1/RESULTS.md	archives/phase/2026-08-15/modular_mac_m1/experiment/RESULTS.md	CURRENT_NAVIGATION	YES	YES	current relation entry resolves
+B2G-MD	worklog/DOCUMENT_RELATION_MAP.tsv	research/ara_moddown_full_branchless_v2/README.md	archives/phase/2026-08-15/moddown_a2/experiment/README.md	CURRENT_NAVIGATION	YES	YES	current relation entry resolves
+B2G-MAC	worklog/DOCUMENT_RELATION_MAP.tsv	research/ara_modular_mac_full_branchless_v1/README.md	archives/phase/2026-08-15/modular_mac_m1/experiment/README.md	CURRENT_NAVIGATION	YES	YES	current relation entry resolves
+B2G-DEP	worklog/DOCUMENT_RELATION_MAP.tsv	research/ara_ntt_dependency_closure/observer/ARCHIVE.md	archives/phase/2026-08-15/ntt_dependency/experiment/observer/ARCHIVE.md	CURRENT_NAVIGATION	YES	YES	current relation entry resolves

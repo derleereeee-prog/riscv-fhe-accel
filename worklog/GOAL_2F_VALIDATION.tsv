@@ -1,0 +1,16 @@
+check_id	capability	check	expected	observed	result	notes
+T-HASH-01	Barrett RAW	promoted copy hash	d9b89fd...	d9b89fd...	PASS	initial copy hash matches historical
+T-HASH-02	Barrett cadence	promoted copy hash	8b3a894...	8b3a894...	PASS	initial copy hash matches historical
+T-HASH-03	Barrett VLSU/WB	promoted copy hash	040aef3...	040aef3...	PASS	initial copy hash matches historical
+T-HASH-04	Barrett gating	promoted copy hash	7621f58...	7621f58...	PASS	initial copy hash matches historical
+T-HASH-05	Candidate S	promoted copy hash	3ac432a...	3ac432a...	PASS	initial copy hash matches historical
+T-HASH-06	NTT dependency	promoted copy hash	76f8fa1...	76f8fa1...	PASS	initial copy hash matches historical
+T-HASH-07	NTT HW closure	promoted copy hash	017c900...	017c900...	PASS	initial copy hash matches historical
+CLI-01	canonical analyzers	help/import resolution	PASS	V8/V12/V6c/V10 help succeeds	PASS	V13 trace-bound probe not used as replay
+CLI-02	NTT reducers	import/CLI resolution	PASS	copies exist and hashes match	PASS	read-only validation
+RUN-01	ModDown	run_active.sh --check	PASS	PASS	PASS	no output mutation
+RUN-02	Modular MAC	run_active.sh --check	PASS	PASS	PASS	no output mutation
+RUN-03	ModDown/MAC	make -n resolution	PASS	exit 0	PASS	L2 static build resolution; no compile/replay
+OBS-01	observer RTL	file modifications	0	0	PASS	RTL remains in external_repos/ara/hardware/tb
+SAFE-01	historical tools	deletion/move	0	0	PASS	all historical scripts retained
+SAFE-02	new machine absolute tool paths	count	0	0	PASS	canonical wrappers resolve roots dynamically

@@ -1,0 +1,4 @@
+path	deletion_authorized	precondition	result	files_deleted	bytes_reclaimed	timestamp
+scripts/	YES	empty; reader=0; writer=0	PASS	0	0	2026-08-18T20:34:03
+example-ofhe-app/build/	NO	rebuild closure incomplete	KEPT	0	0	2026-08-18T20:34:03
+example-ofhe-app/build-scalar/	NO	rebuild closure incomplete	KEPT	0	0	2026-08-18T20:34:03

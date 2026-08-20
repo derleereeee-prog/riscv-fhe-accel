@@ -1,0 +1,7 @@
+check	command	result	evidence	notes
+ntt_make_n_all	make -C ntt -n all	PASS	/tmp/goal3n_ntt.log	no build performed
+pmul_make_n_all	make -C pmul -n all	PASS	/tmp/goal3n_pmul.log	no build performed
+automorph_make_n_all	make -C automorph -n all	PASS	/tmp/goal3n_automorph.log	no build performed
+decomp_make_n_all	make -C decomp -n all	PASS	/tmp/goal3n_decomp.log	no build performed
+benchmark_make_n_all	make -C benchmark -n all	PASS	/tmp/goal3n_benchmark.log	no build performed
+benchmark_runner_check	benchmark/run_active.sh --check	PASS	/tmp/goal3n_runner.log	no benchmark executed

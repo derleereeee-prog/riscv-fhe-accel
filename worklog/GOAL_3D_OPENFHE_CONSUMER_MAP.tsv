@@ -1,0 +1,8 @@
+consumer_file	prefix	access	classification	reference_form	current_action	evidence
+benchmark/Makefile	openfhe-install	compile/link	CURRENT	$(HOME)/NTT-RVV-project/openfhe-install	retain; canonical wrapper added	active benchmark make rules
+benchmark/Makefile	openfhe-install-baseline	compile/link	CURRENT	$(HOME)/NTT-RVV-project/openfhe-install-baseline	retain; historical variant remains explicit	active benchmark make rules
+benchmark/Makefile	openfhe-install-clang18	compile/link	CURRENT	$(HOME)/NTT-RVV-project/openfhe-install-clang18	retain; scalar target remains explicit	active benchmark make rules
+report/legacy_software/REPORT_2026-06-06_BASELINE_FIX.md	openfhe-install-clang18	historical citation	HISTORICAL	literal path	no rewrite	historical baseline narrative
+worklog/analysis/2026-05-21_to_2026-06-17_audit.md	openfhe-install-purescalar	historical citation	HISTORICAL	literal path	no rewrite	reproduction-critical audit statement
+CANONICAL_ASSET_MAP.tsv	openfhe-install-baseline	metadata	HISTORICAL	metadata path	no rewrite	provenance map
+PROJECT_INDEX.md	openfhe-install	current navigation	CURRENT	canonical name	updated with tools/openfhe convention	current index

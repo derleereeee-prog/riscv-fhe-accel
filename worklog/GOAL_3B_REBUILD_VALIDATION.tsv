@@ -1,0 +1,8 @@
+item_id	validation_type	command_or_check	result	artifacts	notes
+R01	dependency_resolution	python3 -m venv TEMP; pip install numpy==2.5.1	PASS	TEMP/bin/python imports numpy 2.5.1	Temporary environment outside repository; no source or evidence touched
+R01	workflow_contract	current Ara scripts and docs resolve .venv-ara/bin/python	PASS_WITH_RECREATE_PRECONDITION	hardware_baseline scripts and NTT observer scripts	Existing environment is a path contract; recreate before active use after deletion
+R02	dependency_resolution	python3 -m venv TEMP; pip install exact 11-package freeze	PASS	TEMP/bin/python imports numpy 2.5.1, matplotlib 3.11.1, dateutil 2.9.0.post0	Temporary environment outside repository
+R02	representative_workflow	TEMP/bin/python analysis/roofline/validate_v2.py --data-root archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F01 --output-root TEMP/output	PASS	13 formal rows validated	Current read-only workflow passed
+R02	representative_workflow	TEMP/bin/python analysis/roofline/plot_v2.py --data-root archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F01 --output-root TEMP/output	PASS	roofline_v2_points.tsv	Current output contract passed outside repository
+C01	cache_safety	find research/ara_barrett_vminu_correction -type f ! -path '*/__pycache__/*'	PASS	zero non-cache files	only one .pyc
+C02	cache_safety	find report/roofline_ara_fhe/scripts -type f ! -path '*/__pycache__/*'	PASS	zero non-cache files	only 36 .pyc

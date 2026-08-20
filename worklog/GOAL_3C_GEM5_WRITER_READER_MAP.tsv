@@ -1,0 +1,13 @@
+path_or_family	current_writer	current_reader	writer_kind	reader_kind	output_contract	status	blocker
+gem5-model/	tools/gem5/run_gem5.sh; legacy Makefiles	all gem5 families	CURRENT_AND_LEGACY	HISTORICAL_AND_CURRENT	new wrapper -> runs/development/gem5/<run-id>; legacy defaults -> local m5out	EXPLICIT	legacy Makefiles not yet migrated
+gem5-results/	NONE_FOUND	historical reports/worklog maps	NONE	HISTORICAL	read-only logs	EXPLICIT	none
+logs/gem5_*.log	NONE_FOUND	hardware_baseline reports; worklog	NONE	HISTORICAL	read-only logs	EXPLICIT	none
+m5out/	automorph/Makefile; benchmark/Makefile; pmul/Makefile	config/stats readers; reports	CURRENT_LEGACY	HISTORICAL	default gem5 -d omitted	BLOCKED	must adopt tools/gem5/run_gem5.sh before migration
+results/cfg*	NONE_FOUND	worklog/reports	NONE	HISTORICAL	static config/stats	EXPLICIT	producer unknown
+results/gem5_sensitivity_20260711/	NONE_FOUND	GEM5_ARA_GAP reports; worklog	NONE	HISTORICAL	versioned result dirs	EXPLICIT	none
+results/gem5_sensitivity_20260712/	NONE_FOUND	NTT/gem5 reports; worklog	NONE	HISTORICAL	versioned result dirs	EXPLICIT	none
+results/pre_extension_baseline_2026_07/	NONE_FOUND	PRE_EXTENSION reports; worklog	NONE	HISTORICAL	dated baseline family	EXPLICIT	none
+automorph/m5out/	automorph/Makefile	automorph/REPORT.md	CURRENT_LEGACY	HISTORICAL	local default m5out	BLOCKED	legacy writer
+benchmark/m5out/	benchmark/Makefile	benchmark reports	CURRENT_LEGACY	HISTORICAL	local default m5out	BLOCKED	legacy writer
+pmul/m5out/	pmul/Makefile	pmul reports	CURRENT_LEGACY	HISTORICAL	local default m5out	BLOCKED	legacy writer
+example-ofhe-app/m5out/	CMake/build process	example docs	CURRENT_BUILD	HISTORICAL	local build m5out	EXPLICIT	mixed source/build

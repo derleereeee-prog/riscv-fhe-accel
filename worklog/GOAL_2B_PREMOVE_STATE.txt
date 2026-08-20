@@ -1,0 +1,21 @@
+# Goal 2B pre-move state
+
+Captured before creating target directories or copying any authorized report.
+
+Commands:
+- `git status --short`
+- `git diff --stat`
+- `git diff | sha256sum`
+
+The worktree was already dirty before Goal 2B. The full status listing and diff summary were captured in the execution session; the authoritative baseline values are:
+
+- `git diff --stat` files: 22
+- `git diff --stat` insertions: 159720
+- `git diff --stat` deletions: 593217
+- `git diff` line count: 753405
+- `git diff` SHA256: `447c6f8d34990cbc46de88e6a057dc6b6fc68ec57556f82f0c4b0b1a2a06ae53`
+
+Pre-existing dirty paths include source/kernel files, `external_repos/ara`, `report/hardware_baseline/BASELINE_COMPARISON_TABLE.md`, `research/poly_mac/INDEX.md`, `research/poly_mac/SCHEDULE.md`, `research/poly_mac/STAGE_CONCLUSIONS.md`, and many untracked research/report/worklog trees. Goal 2B will not reset, clean, or overwrite them. The three listed modified consumer files are intentionally part of the later approved rewrite set; their pre-migration hashes are frozen in `GOAL_2B_PREMOVE_MANIFEST.tsv`.
+
+This file is a Goal 2B metadata snapshot, not historical evidence.
+

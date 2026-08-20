@@ -1,0 +1,14 @@
+check	command_or_evidence	result	notes
+top_level_inventory	du/find report/roofline_ara_fhe	PASS	7,420,730,164 bytes; 2,084 files; no physical move.
+ownership_coverage	GOAL_2L_ROOFLINE_OWNERSHIP_MAP.tsv	PASS	All top-level subtrees assigned; cache explicitly separated.
+current_tool_entry	analysis/roofline/README.md	PASS	Explicit current workflow and input/output contract.
+portable_validation	analysis/roofline/validate_v2.py --data-root report/roofline_ara_fhe --output-root runs/development/roofline/goal2l_validation	PASS	13 formal V2 rows validated.
+portable_output	analysis/roofline/plot_v2.py with explicit output root	PASS	Wrote runs/development/roofline/goal2l_validation/roofline_v2_points.tsv.
+writer_audit	rg/static inspection plus GOAL_2L_ROOFLINE_WRITER_MAP.tsv	PASS	Only explicit frozen-input defaults remain in canonical Barrett analyzers; all outputs route to development roots; legacy writers are historical.
+barrett_successors	analysis/barrett/{raw_dependency,cadence,vlsu_wb,operand_gating,candidate_s}/README.md	PASS	V8/V12/V6c/V10/Candidate S roles retained; no duplicate promotion.
+reference_validation	Markdown links in analysis/roofline and current indexes	PASS	No new broken live links introduced.
+absolute_link_scan	rg '/home/derleere/NTT-RVV-project' in new current tooling	PASS	No new machine-absolute live references.
+protected_tree_audit	git/status and scoped diff review	PASS	No Barrett algorithm, Ara RTL, observer RTL, or historical evidence changes.
+physical_archive_migration	find/mv/rsync under report/roofline_ara_fhe	PASS	0; Goal 2L performs no historical move.
+historical_deletion	delete/rm under report/roofline_ara_fhe	PASS	0; no data/log/figure/script deletion.
+rebuildable_proof	ownership map producer/input/command fields	PASS	Only current portable validation/table outputs marked rebuildable; large evidence remains frozen.

@@ -1,0 +1,2 @@
+worktree	head	commit_reachability	branch_or_tag	modified_tracked	deleted_tracked	staged	untracked_total	untracked_source_like	ignored_generated	status	blocker
+.worktrees/ara-roofline-v2-baseline	ab4158aeeb552a5b6f9aebed7fca0e51aa003534	REACHABLE_CURRENT_HISTORY (same HEAD as external_repos/ara main; object type commit)	DETACHED; origin/main points same commit	2	0	0	12299	5957	not fully enumerated separately	DIRTY_PRESERVE	modified tracked RTL/Makefile plus thousands of untracked source/build files

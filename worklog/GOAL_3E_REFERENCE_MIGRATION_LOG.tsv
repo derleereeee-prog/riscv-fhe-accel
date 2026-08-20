@@ -1,0 +1,4 @@
+step	root	operation	files_before	bytes_before	files_after	bytes_after	hash_validation	link_rewrite	result	notes
+1	ISA_reference	copy/hash/remove	104	11372354	104	11372354	MATCH	NONE	PASS	nested git metadata preserved as part of reference corpus
+2	reference-paper	copy/hash/remove	6	10731474	6	10731474	MATCH	NONE	PASS	no current writer or executable path coupling
+3	paper	migration withheld	1	10255	-	-	N/A	NONE	PRESERVED	current-writer status not proven

@@ -1,0 +1,6 @@
+bundle_id	old_root	old_root_exists	new_root	new_root_exists	original_file_count	new_file_count	moved_components	excluded_components	critical_hash_match	approved_rewrites	actual_rewrites	new_broken_refs	stale_live_old_refs	status
+B2G-MD	research/ara_moddown_full_branchless_v2	NO	archives/phase/2026-08-15/moddown_a2/experiment	YES	19	19	YES	none	YES	6	6	0	0	PASS
+B2G-MAC	research/ara_modular_mac_full_branchless_v1	NO	archives/phase/2026-08-15/modular_mac_m1/experiment	YES	19	19	YES	none	YES	6	6	0	0	PASS
+B2G-ILP	research/ara_ntt_cross_butterfly_ilp	NO	archives/phase/2026-08-15/ntt_ilp/experiment	YES	41	41	YES	I4 source unavailable (preserved classification)	YES	2	2	0	0	PASS
+B2G-DEP	research/ara_ntt_dependency_closure	NO	archives/phase/2026-08-15/ntt_dependency/experiment	YES	9	9	YES	none	YES	3	3	0	0	PASS
+B2G-BAR	research/ara_barrett_vminu_correction	YES (excluded __pycache__ only)	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment	YES	110	109	YES	__pycache__/ retained at old root	YES	7	7	0	0	PASS

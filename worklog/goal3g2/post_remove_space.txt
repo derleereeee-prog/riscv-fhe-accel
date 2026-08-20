@@ -1,0 +1,4 @@
+2026-08-18T18:44:16+08:00
+29714750468	/home/derleere/NTT-RVV-project
+Filesystem         1B-blocks         Used    Available Use% Mounted on
+/dev/sdd       1081101176832 127297019904 898811801600  13% /

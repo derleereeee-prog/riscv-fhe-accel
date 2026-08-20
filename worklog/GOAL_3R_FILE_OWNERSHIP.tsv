@@ -1,0 +1,18 @@
+filename	classification	owner	final_location	current_reader	provenance	disposition	notes
+.gitignore	ROOT_GIT_CONFIG	repository root	./	Git/project entry	Git root config	KEEP_ROOT	UNKNOWN=0
+ARA_BARRETT_VMINU_CORRECTION_OPTIMIZATION.md	FROZEN_PENDING_PROVENANCE	frozen root evidence	./	no current executable reader	exact Candidate S/report binding not closed	KEEP_ROOT_WITH_EXPLICIT_REASON	UNKNOWN=0
+ARA_BARRETT_VMINU_CORRECTION_OPTIMIZATION.md:Zone.Identifier	FROZEN_PENDING_PROVENANCE	frozen root evidence	./	no current executable reader	sidecar remains with unbound report	KEEP_ROOT_WITH_EXPLICIT_REASON	UNKNOWN=0
+Ara_Barrett_Operator_Execution_Ledger_V11.xlsx	FROZEN_PENDING_PROVENANCE	frozen root evidence	./	no current executable reader	workbook-to-report binding not closed	KEEP_ROOT_WITH_EXPLICIT_REASON	UNKNOWN=0
+Ara_Barrett_Operator_Execution_Ledger_V11.xlsx:Zone.Identifier	FROZEN_PENDING_PROVENANCE	frozen root evidence	./	no current executable reader	sidecar remains with unbound workbook	KEEP_ROOT_WITH_EXPLICIT_REASON	UNKNOWN=0
+CANONICAL_ASSET_MAP.tsv	PROJECT_METADATA	worklog	worklog/CANONICAL_ASSET_MAP.tsv	current metadata	explicit work-management/toolchain/patch ownership	MOVE	UNKNOWN=0
+CURRENT_PROJECT_MAP.tsv	PROJECT_METADATA	worklog	worklog/CURRENT_PROJECT_MAP.tsv	current metadata	explicit work-management/toolchain/patch ownership	MOVE	UNKNOWN=0
+HANDOFF_HW_EXTENSION.md	WORKLOG_PLAN_OR_HANDOFF	worklog	worklog/HANDOFF_HW_EXTENSION.md	historical/provenance only	explicit work-management/toolchain/patch ownership	MOVE	UNKNOWN=0
+PROJECT_INDEX.md	REPOSITORY_ENTRYPOINT	repository root	./	Git/project entry	canonical repository landing page	KEEP_ROOT	UNKNOWN=0
+PROJECT_REORGANIZATION_PLAN.md	PROJECT_METADATA	worklog	worklog/PROJECT_REORGANIZATION_PLAN.md	current metadata	explicit work-management/toolchain/patch ownership	MOVE	UNKNOWN=0
+TODOlist.md	WORKLOG_PLAN_OR_HANDOFF	worklog	worklog/TODOlist.md	historical/provenance only	explicit work-management/toolchain/patch ownership	MOVE	UNKNOWN=0
+barrett.patch	HISTORICAL_PATCH	worklog	worklog/barrett.patch	historical/provenance only	explicit work-management/toolchain/patch ownership	MOVE	UNKNOWN=0
+keyswitch_mul_rvv_plan.md	WORKLOG_PLAN_OR_HANDOFF	worklog	worklog/keyswitch_mul_rvv_plan.md	historical/provenance only	explicit work-management/toolchain/patch ownership	MOVE	UNKNOWN=0
+research-plan-V0.1.md	WORKLOG_PLAN_OR_HANDOFF	worklog	worklog/research-plan-V0.1.md	historical/provenance only	explicit work-management/toolchain/patch ownership	MOVE	UNKNOWN=0
+riscv64-toolchain.cmake	TOOLCHAIN_CONFIG	tools/toolchains	tools/toolchains/riscv64-toolchain.cmake	historical/provenance only	explicit work-management/toolchain/patch ownership	MOVE	UNKNOWN=0
+schedule.md	WORKLOG_PLAN_OR_HANDOFF	worklog	worklog/schedule.md	current metadata	explicit work-management/toolchain/patch ownership	MOVE	UNKNOWN=0
+trace_hart_0.dasm	FROZEN_PENDING_PROVENANCE	frozen root evidence	./	no current executable reader	multiple possible Verilator producers; exact ELF/run unbound	PRESERVE_IN_PLACE	UNKNOWN=0

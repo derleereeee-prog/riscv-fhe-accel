@@ -1,0 +1,5 @@
+blocker_id\tcapability\toriginal_issue\tevidence_collected\tresolution\tremaining_limitation\tstatus\tblocks_which_migration
+B003\tBarrett\tsource-to-ELF provenance incomplete\tAra commit, source hash, Candidate S ELF/dump hashes, V13 metadata, results\timmutable artifact binding recorded\tV13 exact compile log and clean source snapshot absent\tPARTIALLY_CLOSED\tM001/M002/M003
+B005\tBarrett\trunner cwd/environment/path contract unclear\trun_ab.sh inspected; explicit root/apps/simulator/toolchain variables documented\trunner contract documented; no replay claim\tdefaults include host-specific toolchain paths and runner deletes output tree\tPARTIALLY_CLOSED\tM002/M003
+B010\tModDown\tno canonical reproducible runner\tA2 source, build.log, worktree, ELF/dump hashes, three run logs, exact flags\treproduction recipe created\tno replay validation; simulator/config environment not frozen\tOPEN_SCOPED\tM008
+B010\tModular MAC\tno canonical reproducible runner\tM1 source, build.log, worktree, ELF/dump hashes, three run logs, exact flags\treproduction recipe created\tno replay validation; simulator/config environment not frozen\tOPEN_SCOPED\tM009

@@ -1,0 +1,11 @@
+check	command	result	evidence	notes
+ntt_make_n_all	make -C standalone/kernels/ntt -n all	PASS	worklog/goal3p_make_ntt.log	no build performed
+pmul_make_n_all	make -C standalone/kernels/pmul -n all	PASS	worklog/goal3p_make_pmul.log	no build performed
+automorph_make_n_all	make -C standalone/kernels/automorph -n all	PASS	worklog/goal3p_make_automorph.log	no build performed
+decomp_make_n_all	make -C standalone/kernels/decomp -n all	PASS	worklog/goal3p_make_decomp.log	no build performed
+benchmark_make_n_all	make -C standalone/benchmark -n all	PASS	worklog/goal3p_make_benchmark.log	no build performed
+benchmark_runner_check	standalone/benchmark/run_active.sh --check	PASS	worklog/goal3p_runner_check.log	no benchmark executed
+openfhe_current	tools/openfhe/check_prefix.sh openfhe-install	PASS	worklog/goal3p_openfhe_current.log	prefix identity unchanged
+openfhe_baseline	tools/openfhe/check_prefix.sh openfhe-install-baseline	PASS	worklog/goal3p_openfhe_baseline.log	prefix identity unchanged
+openfhe_clang18	tools/openfhe/check_prefix.sh openfhe-install-clang18	PASS	worklog/goal3p_openfhe_clang18.log	prefix identity unchanged
+openfhe_purescalar	tools/openfhe/check_prefix.sh openfhe-install-purescalar	PASS	worklog/goal3p_openfhe_purescalar.log	prefix identity unchanged

@@ -1,0 +1,19 @@
+step	family_or_path	operation	result	timestamp	notes
+RECHECK	G01	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G02	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G03	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G04	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G05	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G06	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G07	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G08	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G09	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G10	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G11	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G12	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G13	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G14	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G15	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G16	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+RECHECK	G17	writer/reader/provenance/taxonomy audit	PASS	2026-08-18T19:28:06	no simulation; no move
+M5OUT_CLOSURE	root and nested m5out	ownership recheck	PASS	2026-08-18T19:28:06	current writers=0; retained

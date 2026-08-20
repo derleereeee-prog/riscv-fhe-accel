@@ -1,0 +1,5 @@
+workflow_id	workflow	current_entry	input_root	output_root	status	current_writer_to_frozen	replacement	validation
+W2L-V2	formal V2 CSV validation	analysis/roofline/validate_v2.py	report/roofline_ara_fhe/ (explicit read-only)	runs/development/roofline/<run-id>/	CURRENT_CANONICAL	NO	analysis/roofline/validate_v2.py	validated 13 formal rows
+W2L-PLOT	portable V2 point rendering	analysis/roofline/plot_v2.py	report/roofline_ara_fhe/ (explicit read-only)	runs/development/roofline/<run-id>/	CURRENT_CANONICAL	NO	analysis/roofline/plot_v2.py	wrote portable TSV in validation run
+W2L-RUN	combined validation/plot wrapper	analysis/roofline/run_v2.sh	report/roofline_ara_fhe/ (explicit read-only)	runs/development/roofline/<run-id>/	CURRENT_WORKFLOW	NO	analysis/roofline/run_v2.sh	wrapper contract documented; no benchmark replay
+W2L-BARRETT	Barrett identity analysis	analysis/barrett/raw_dependency/; cadence/; vlsu_wb/; operand_gating/; candidate_s/	frozen Roofline traces or explicit run roots	canonical analysis outputs	CURRENT_CANONICAL	NO	Goal 2F canonical analyzers	roles and origins documented in each README

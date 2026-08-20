@@ -21,7 +21,35 @@ gem5-results/
 # Python 缓存
 **/__pycache__/
 **/*.pyc
+.venv-ara/
 
 # 临时文件
 *.log
 *.tmp
+
+# ============================================================
+# Local project outputs / large evidence
+# ============================================================
+archives/
+runs/
+data/
+.contam_bak/
+.tools/
+
+# OpenFHE local install prefixes
+openfhe-install-baseline/
+openfhe-install-purescalar/
+
+# Large/generated benchmark data
+*.bin
+*.elf
+*.dump
+*.fst
+*.o.spike
+*.pid
+
+# Unbound local historical trace
+trace_hart_0.dasm
+
+# External reference checkout; documentation remains tracked
+references/isa/riscv-vector-primer/

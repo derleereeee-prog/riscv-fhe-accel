@@ -1,0 +1,12 @@
+consumer_file	old_path	classification	current_live_reference	result	notes
+worklog/GOAL_3C_GEM5_RESULT_FAMILY_MAP.tsv	G15/G16 old m5out path	MIGRATION_METADATA	NO	PASS	historical manifest/provenance only
+worklog/GOAL_3J_ARCHIVE_ELIGIBILITY.tsv	G15/G16 old m5out path	MIGRATION_METADATA	NO	PASS	historical manifest/provenance only
+worklog/GOAL_3J_FAMILY_INTEGRITY.tsv	G15/G16 old m5out path	MIGRATION_METADATA	NO	PASS	historical manifest/provenance only
+worklog/GOAL_3J_GEM5_FAMILY_RECHECK.tsv	G15/G16 old m5out path	MIGRATION_METADATA	NO	PASS	historical manifest/provenance only
+worklog/GOAL_3J_M5OUT_CLOSURE.tsv	G15/G16 old m5out path	MIGRATION_METADATA	NO	PASS	historical manifest/provenance only
+worklog/GOAL_3J_PREMOVE_MANIFEST.tsv	G15/G16 old m5out path	MIGRATION_METADATA	NO	PASS	historical manifest/provenance only
+worklog/GOAL_3K_DELETION_MANIFEST.tsv	G15/G16 old m5out path	MIGRATION_METADATA	NO	PASS	historical manifest/provenance only
+worklog/GOAL_3K_EXECUTION_LOG.tsv	G15/G16 old m5out path	MIGRATION_METADATA	NO	PASS	historical manifest/provenance only
+worklog/GOAL_3K_GEM5_CLEANUP_MAP.tsv	G15/G16 old m5out path	MIGRATION_METADATA	NO	PASS	historical manifest/provenance only
+worklog/GOAL_3K_POSTCLEANUP_ROOT_MAP.tsv	G15/G16 old m5out path	MIGRATION_METADATA	NO	PASS	historical manifest/provenance only
+worklog/rebuild/2026-05-21_to_2026-06-17/phase_related_non_git_filesystem_manifest_2026-08-15.tsv	G15/G16 old m5out path	MIGRATION_METADATA	NO	PASS	historical manifest/provenance only

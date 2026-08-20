@@ -1,0 +1,5 @@
+metric	before	after	delta	unit	result
+worktree_logical_bytes	24971186408	0	24971186408	bytes	PASS
+project_logical_bytes	54686037922	29714750468	24971287454	bytes	PASS
+filesystem_available_bytes	873783816192	898811801600	25027985408	bytes	PASS
+worktree_files_removed	all files under registered worktree	path absent	all worktree files	files	PASS

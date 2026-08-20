@@ -1,0 +1,71 @@
+current_path	level	composition_or_role	classification	canonical_or_status	proposed_target	why_unresolved	blocks_migration
+.gitignore	1	Git ignore policy	UNKNOWN_DO_NOT_TOUCH	root policy file	KEEP	modifying ignore rules changes asset visibility	YES
+archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/ARA_BARRETT_VMINU_CORRECTION_OPTIMIZATION.md	archives	Candidate S correction microbenchmark/design report	ARCHIVE	MOVED_GOAL3S	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/	Candidate S plan names this exact report; its vsub+vminu reasoning and microbenchmark support the archived Candidate S result	NO
+archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/ARA_BARRETT_VMINU_CORRECTION_OPTIMIZATION.md:Zone.Identifier	archives	sidecar for Candidate S correction report	ARCHIVE_SIDECAR	MOVED_GOAL3S	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/	Sidecar followed its parent byte-identically	NO
+archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F03/Ara_Barrett_Operator_Execution_Ledger_V11.xlsx	archives	V11 Barrett operator execution ledger	ARCHIVE	MOVED_GOAL3S	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F03/	Workbook matches F03 V11 frozen V2 deterministic evidence: commit/config/N/cycles and V11 data names	NO
+archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F03/Ara_Barrett_Operator_Execution_Ledger_V11.xlsx:Zone.Identifier	archives	sidecar for V11 execution ledger	ARCHIVE_SIDECAR	MOVED_GOAL3S	archives/phase/2026-07-27_to_08-10/roofline_barrett/experiment/families/F03/	Sidecar followed its parent byte-identically	NO
+worklog/HANDOFF_HW_EXTENSION.md	worklog	hardware extension handoff record	WORKLOG_PLAN_OR_HANDOFF	MOVED_GOAL3R	worklog/HANDOFF_HW_EXTENSION.md	Goal 3R assigned the handoff record to worklog	NO
+worklog/TODOlist.md	worklog	project TODO and work-management document	WORKLOG_PLAN_OR_HANDOFF	MOVED_GOAL3R	worklog/TODOlist.md	Goal 3R assigned the work-management document to worklog	NO
+worklog/barrett.patch	worklog	historical Barrett patch artifact	HISTORICAL_PATCH	MOVED_GOAL3R	worklog/barrett.patch	Goal 3R preserved the exact patch under worklog; commit binding remains incomplete	NO
+worklog/keyswitch_mul_rvv_plan.md	worklog	keyswitch RVV planning record	WORKLOG_PLAN_OR_HANDOFF	MOVED_GOAL3R	worklog/keyswitch_mul_rvv_plan.md	Goal 3R assigned the planning record to worklog	NO
+worklog/research-plan-V0.1.md	worklog	historical research plan	WORKLOG_PLAN_OR_HANDOFF	MOVED_GOAL3R	worklog/research-plan-V0.1.md	Goal 3R assigned the planning record to worklog	NO
+tools/toolchains/riscv64-toolchain.cmake	tools	portable RISC-V toolchain configuration	TOOLCHAIN_CONFIG	MOVED_GOAL3R	tools/toolchains/riscv64-toolchain.cmake	Goal 3R found no live source consumer at the former root path and moved the config under tools	NO
+worklog/schedule.md	worklog	project schedule and work-management document	WORKLOG_PLAN_OR_HANDOFF	MOVED_GOAL3R	worklog/schedule.md	Goal 3R assigned the work-management document to worklog; live index link rewritten	NO
+trace_hart_0.dasm	1	raw trace disassembly	FROZEN_PENDING_PROVENANCE	PRESERVE_IN_PLACE_UNBOUND_TRACE	KEEP_ROOT	Goal 3S found no exact SHA-256 duplicate and only generic Verilator trace producers; producer ELF/run-id/CWD binding remains absent	NO
+worklog/PROJECT_REORGANIZATION_PLAN.md	worklog	project reorganization design	PROJECT_METADATA	MOVED_GOAL3R	worklog/PROJECT_REORGANIZATION_PLAN.md	Goal 3R moved current reorganization metadata under its worklog owner	NO
+worklog/CURRENT_PROJECT_MAP.tsv	worklog	current project map	PROJECT_METADATA	MOVED_GOAL3R	worklog/CURRENT_PROJECT_MAP.tsv	Goal 3R moved current navigation metadata under its worklog owner	NO
+worklog/CANONICAL_ASSET_MAP.tsv	worklog	canonical capability map	PROJECT_METADATA	MOVED_GOAL3R	worklog/CANONICAL_ASSET_MAP.tsv	Goal 3R moved current navigation metadata under its worklog owner	NO
+.	0	project root and mixed historical workspace	UNKNOWN_DO_NOT_TOUCH	map root only; no physical change	KEEP	mixed ownership and untracked assets	YES for global migration
+.git	1	version-control metadata	EXTERNAL	repository metadata	KEEP	ownership handled by Git	NO
+.agents	1	agent metadata	UNKNOWN_DO_NOT_TOUCH	not part of project capability map	KEEP	contents/ownership not audited	NO
+.claude	1	assistant configuration	UNKNOWN_DO_NOT_TOUCH	not a project capability	KEEP	contents/ownership not audited	NO
+.codex	1	assistant configuration	UNKNOWN_DO_NOT_TOUCH	not a project capability	KEEP	contents/ownership not audited	NO
+.contam_bak	1	contamination backup	ARCHIVE	backup/evidence only	archives/historical/contam_bak	provenance and restore policy not audited	YES if touched
+.tools	1	tool wrapper/cache	EXTERNAL	tool environment	KEEP	ownership outside experiment sources	NO
+.venv-ara	1	Ara Python environment	EXTERNAL	runtime environment	KEEP	exact Python 3.12 + numpy 2.5.1; active scripts require existing path	NO
+.venv-roofline	0	Roofline Python environment (deleted after Goal 3B rebuild validation)	GENERATED_REBUILDABLE	runtime environment	REBUILD_ON_DEMAND	exact Python 3.12 + 11-package recipe and validation recorded in Goal 3B maps	NO
+.worktrees	1	detached historical worktrees	EXTERNAL	`.worktrees/ara-roofline-v2-baseline` is build evidence dependency	KEEP	worktree commit/state not fully audited	YES for source moves
+ISA_reference	1	RISC-V ISA papers and notes	ARCHIVE	reference material	references/isa	migrated by Goal 3E; historical old-path metadata remains elsewhere	NO
+automorph	1	standalone Automorphism RVV source, benchmarks, outputs	ACTIVE	canonical standalone automorph source/bench	 src/kernels/automorph	current vs backup source variants need provenance	YES for move
+benchmark	1	OpenFHE/gem5 benchmark drivers, data, outputs	ACTIVE	benchmark runners and workload data	analysis/benchmarks	many scripts refer to relative paths	YES for move
+data	1	observer/analysis CSV products	GENERATED	canonical data products remain in place for now	generated/analysis-data	producer-to-report binding is mixed	YES for move
+decomp	1	CRT basis, signed decomposition, keyswitch overrides	ACTIVE	canonical standalone decomp source	 src/kernels/decomp	OpenFHE override ABI and object provenance	YES for move
+example-ofhe-app	1	example OpenFHE application/build/output	ARCHIVE	example app evidence	archives/examples/example-ofhe-app	build/source coupling not audited	NO
+external_repos	1	Ara and RISC-V Vector Processor checkouts	EXTERNAL	Ara `external_repos/ara` is hardware/app source; RVP is separate reference	KEEP	upstream ownership and dirty state	YES for move
+gem5-model	1	gem5 configuration/model Python	ACTIVE	canonical gem5 model entrypoints	analysis/gem5/model	imports and output paths need audit	YES for move
+gem5-results	1	gem5 run logs	GENERATED	generated result evidence	generated/gem5	run metadata incomplete	NO
+hardware_baseline	1	Ara2 bring-up docs/scripts/logs	ARCHIVE	07-07 baseline evidence	archives/phase/2026-07-07_to_2026-07-12/hardware_baseline	historical move entries contain unsafe paths	NO; move only later
+logs	1	root gem5/Ara logs	GENERATED	generated run evidence	generated/logs	many logs lack direct source binding	NO
+m5out	1	gem5 output directory	GENERATED	generated gem5 output	generated/gem5/m5out	configuration provenance varies	NO
+my_review	1	user review/notes	UNKNOWN_DO_NOT_TOUCH	not mapped to canonical capability	archives/review	contents/ownership not audited	YES if moving
+ntt	1	standalone NTT RVV source, Makefile, bin/m5out	ACTIVE	standalone NTT source/benchmark	 src/kernels/ntt	may differ from Ara OpenFHE NTT source	YES for move
+openfhe-development	1	OpenFHE source checkout plus multiple builds	EXTERNAL	OpenFHE source canonical checkout	KEEP	source/build branches and uncommitted changes	YES for source moves
+openfhe-install	1	OpenFHE installation prefix	GENERATED	installation product; not source	generated/openfhe-install	prefix provenance not fully audited	NO
+openfhe-install-baseline	1	baseline OpenFHE installation prefix	GENERATED	baseline installation product	generated/openfhe-install/baseline	consumer mapping incomplete	NO
+openfhe-install-clang18	1	clang18 OpenFHE installation prefix	GENERATED	clang18 installation product	generated/openfhe-install/clang18	consumer mapping incomplete	NO
+openfhe-install-purescalar	1	pure-scalar OpenFHE installation prefix	GENERATED	pure-scalar installation product	generated/openfhe-install/purescalar	consumer mapping incomplete	NO
+paper	1	paper drafts and figures	ARCHIVE	research communication artifacts	archives/paper	version/source provenance mixed	NO
+pmul	1	Barrett, ModAdd, Poly-MAC RVV source and benchmarks	ACTIVE	standalone software kernel source	 src/kernels/barrett-mac	Ara Candidate S is elsewhere; two canonical layers must not be conflated	YES for move
+reference-paper	1	external/reference papers	EXTERNAL	reference corpus	references/papers	migrated by Goal 3E; ownership/licensing preserved	NO
+report	1	phase reports, group reports, Roofline/Barrett reports	ARCHIVE	canonical evidence reports by phase; not current source	reports	links and date boundaries require full rewrite	YES for move
+research	1	phase research snapshots and current candidates	UNKNOWN_DO_NOT_TOUCH	mixed active candidates and historical snapshots	experiments and archives	classification only resolves at second level; missing complete subtree ownership graph	YES for move
+research_prompts	1	prompt/task notes	ARCHIVE	planning evidence	archives/prompts	not all prompts linked to runs	NO
+results	1	gem5/Ara configuration result trees	GENERATED	generated benchmark outputs	generated/experiment-results	result provenance and duplicate names need audit	NO
+scripts	1	root analysis/build/helper scripts	ACTIVE	canonical scripts unresolved by capability	analysis/scripts	ownership and imports mixed	YES for move
+tools	1	observer/source generation tools	ACTIVE	canonical observer generation tools	analysis/tools	generated outputs and source templates mixed	YES for move
+worklog	1	chronological audits, manifests, rebuild notes	ACTIVE	current engineering map and evidence index	worklog	old matrices may be unsafe instructions	NO; design files only
+root files	1	patches, plans, TODOs, handoffs, toolchain files	UNKNOWN_DO_NOT_TOUCH	individually classify before any move	archives/root-docs or KEEP	some are active instructions, others historical	YES
+external_repos/ara/apps	2	Ara FHE-like app source, Makefiles, configs	EXTERNAL	canonical Ara app source	KEEP	dirty checkout and many experimental app variants; source ownership is upstream	YES
+external_repos/ara/hardware/src	2	Ara RTL lanes, VLSU, VRF, sequencer	EXTERNAL	canonical Ara RTL reference	KEEP	current dirty state versus frozen experiment commits; source ownership is upstream	YES
+external_repos/ara/hardware/tb	2	Ara testbench and observer RTL	EXTERNAL	canonical observer source family	KEEP	observer variants have different validity contracts; source ownership is upstream	YES
+external_repos/ara/hardware/build*	2	Verilator/generated hardware builds	GENERATED	generated simulator products	generated/verilator	many build trees and provenance variants	NO
+openfhe-development/src	2	OpenFHE C++ source and RVV integration edits	EXTERNAL	canonical OpenFHE source checkout	KEEP	branch/commit state not frozen for all edits; source ownership is upstream	YES
+openfhe-development/build*	2	OpenFHE build trees	GENERATED	generated build products	generated/openfhe-builds	build flags and source commit vary	NO
+archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment	2	Candidate S Barrett reports/source outputs	ARCHIVE	canonical Barrett Candidate S evidence	 archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment	current source remains external; equivalence unproven	NO
+research/ara_ntt_final_closeout	2	N=4096 H4/BEST closeout	ACTIVE	canonical NTT H4/BEST evidence	 experiments/active/ntt/n4096_closeout	move requires link/path updates	YES
+research/ara_moddown_full_branchless_v2	2	ModDown A2 full branchless	ACTIVE	canonical ModDown A2 evidence	 experiments/active/moddown/a2	move requires A1 dependency closure	YES
+research/ara_modular_mac_full_branchless_v1	2	Modular MAC M1 full branchless	ACTIVE	canonical MAC M1 evidence	 experiments/active/mac/m1	move requires M0 baseline links	YES
+research/ara_ntt_cross_butterfly_ilp	2	N=1024 I4 schedule search	ARCHIVE	08-15 NTT ILP evidence	 archives/phase/2026-08-15/ntt_ilp	completed evidence, not current NTT source	NO
+research/ara_ntt_dependency_closure	2	NTT operand/RAW observer closure	ARCHIVE	08-15 dependency evidence	 archives/phase/2026-08-15/ntt_dependency	observer-only artifacts must retain exact paths	NO
+research/ara_moddown_ae_branchless_v1	2	ModDown A1 baseline/correction evidence	ARCHIVE	A1 predecessor baseline for A2	 archives/phase/2026-08-15/moddown_a1	A2 depends on A1 evidence	NO
+research/poly_mac	2	Poly-MAC/FastKS phase evidence and candidates	ARCHIVE	07-13～07-18 evidence	 archives/phase/2026-07-13_to_2026-07-18/poly_mac	candidate status varies by report	NO

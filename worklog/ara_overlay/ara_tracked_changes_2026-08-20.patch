@@ -1,0 +1,1709 @@
+diff --git a/Bender.yml b/Bender.yml
+index c92feea..2cc62d3 100644
+--- a/Bender.yml
++++ b/Bender.yml
+@@ -43,6 +43,7 @@ sources:
+     - hardware/src/lane/operand_requester.sv
+     - hardware/src/lane/simd_alu.sv
+     - hardware/src/lane/simd_div.sv
++    - ../../worklog/poly_mac/g2_barrett_tail/rtl/g2_tail.sv
+     - hardware/src/lane/simd_mul.sv
+     - hardware/src/lane/vector_regfile.sv
+     - hardware/src/lane/power_gating_generic.sv
+diff --git a/hardware/Makefile b/hardware/Makefile
+index 5b8ad66..dcb2f2c 100644
+--- a/hardware/Makefile
++++ b/hardware/Makefile
+@@ -77,6 +77,60 @@ ifeq ($(vcd_dump), 1)
+   bender_defs += --define VCD_DUMP=1 --define VCD_PATH=$(vcd_path)
+ endif
+ 
++# V3 is a bind-only, read-only lane monitor.  It is deliberately independent
++# from tracing so MONITOR=0/1 equivalence can be tested without FST activity.
++ifeq ($(lane_monitor_v3), 1)
++  bender_defs += --define ARA_LANE_MONITOR_V3=1
++endif
++
++# V4 extends the read-only V3 approach with operand provenance.  It is a
++# bind-only observer and is deliberately a separate build switch.
++ifeq ($(operand_monitor_v4), 1)
++  bender_defs += --define ARA_OPERAND_MONITOR_V4=1
++endif
++
++# Roofline V2 physical-traffic monitor: testbench-only AXI handshakes in the
++# exact hardware-cycle window.  It is independent of functional Ara RTL.
++ifeq ($(roofline_v2_monitor), 1)
++  bender_defs += --define ARA_ROOFLINE_V2_MONITOR=1
++endif
++
++# V4 dynamic event trace: bind-only dispatch/FU lifecycle records.  This is
++# intentionally separate from the aggregate V3/V4 monitors.
++ifeq ($(dynamic_trace_v4), 1)
++  bender_defs += --define ARA_DYNAMIC_TRACE_V4=1
++endif
++
++# V5 generation/alias observer: bind-only Ara ID lifecycle shadow.
++ifeq ($(dynamic_trace_v5), 1)
++  bender_defs += --define ARA_DYNAMIC_TRACE_V5=1
++endif
++
++# V2 authoritative architectural-identity observer.  It binds to the main
++# ara_sequencer, not to a lane-local PE handshake.
++ifeq ($(dynamic_trace_v2), 1)
++  bender_defs += --define ARA_DYNAMIC_TRACE_V2=1
++endif
++
++# V2.1 L1 allocation-sanity observer.  This uses only the sequencer's
++# global running 0->1 / 1->0 edges; it is intentionally independent of V2.
++ifeq ($(dynamic_trace_v21), 1)
++  bender_defs += --define ARA_DYNAMIC_TRACE_V21=1
++endif
++
++# NTT HW-closure V1: read-only bind monitors for frozen K0/H4.  They expose
++# FU occupancy, operand readiness, VLSU address handshakes, and the already
++# compiled rdcycle stage markers.  No monitor signal feeds functional Ara RTL.
++ifeq ($(ntt_hw_closure_v1), 1)
++  bender_defs += --define ARA_NTT_HW_CLOSURE_V1=1
++endif
++ifeq ($(ntt_hw_profile), h4)
++  bender_defs += --define ARA_NTT_HW_H4=1
++endif
++ifeq ($(ntt_dependency_closure_v1), 1)
++  bender_defs += --define ARA_NTT_DEPENDENCY_CLOSURE_V1=1
++endif
++
+ # Check if the specified QuestaSim version exists
+ ifeq (, $(shell which $(questa_cmd)))
+   # Spaces are needed for indentation here!
+diff --git a/hardware/include/ara_pkg.sv b/hardware/include/ara_pkg.sv
+index 3b269e7..c4a438c 100644
+--- a/hardware/include/ara_pkg.sv
++++ b/hardware/include/ara_pkg.sv
+@@ -138,6 +138,10 @@ package ara_pkg;
+     VREDSUM, VREDAND, VREDOR, VREDXOR, VREDMINU, VREDMIN, VREDMAXU, VREDMAX, VWREDSUMU, VWREDSUM,
+     // Mul/Mul-Add
+     VMUL, VMULH, VMULHU, VMULHSU, VMACC, VNMSAC, VMADD, VNMSUB,
++    // Prototype: configure q-state for Barrett tail.
++    VBARRETT_CFG,
++    // Prototype: Barrett tail after software-provided intermediates.
++    VBARRETT_TAIL,
+     // Fixed point multiplication
+     VSMUL,
+     // Div
+diff --git a/hardware/src/ara_dispatcher.sv b/hardware/src/ara_dispatcher.sv
+index e5f9e06..028ff9f 100644
+--- a/hardware/src/ara_dispatcher.sv
++++ b/hardware/src/ara_dispatcher.sv
+@@ -2884,6 +2884,36 @@ module ara_dispatcher import ara_pkg::*; import rvv_pkg::*; #(
+             endcase
+           end
+ 
++          // G2 prototype. funct7=0 is tail (rd/rs1/rs2 -> vd/vs1/vs2).
++          // funct7=1 configures the MFPU q-state from scalar rs1.
++          7'b0001011: begin
++            acc_resp_o.resp_valid = 1'b1;
++            if (instr.rtype.funct3 == 3'b000 && csr_vtype_q.vsew == EW64) begin
++              ara_req.vm = 1'b1;
++              if (instr.rtype.funct7 == 7'b0000000) begin
++                ara_req.vs1     = instr.rtype.rs1;
++                ara_req.use_vs1 = 1'b1;
++                ara_req.vs2     = instr.rtype.rs2;
++                ara_req.use_vs2 = 1'b1;
++                ara_req.vd      = instr.rtype.rd;
++                ara_req.use_vd  = 1'b1;
++                ara_req.op      = ara_pkg::VBARRETT_TAIL;
++                ara_req_valid   = 1'b1;
++              end else if (instr.rtype.funct7 == 7'b0000001) begin
++                ara_req.scalar_op     = acc_req_i.rs1;
++                ara_req.use_scalar_op = 1'b1;
++                ara_req.vd            = instr.rtype.rd;
++                ara_req.use_vd        = 1'b1;
++                ara_req.op            = ara_pkg::VBARRETT_CFG;
++                ara_req_valid         = 1'b1;
++              end else begin
++                illegal_insn = 1'b1;
++              end
++            end else begin
++              illegal_insn = 1'b1;
++            end
++          end
++
+           ////////////////////
+           //  Vector Loads  //
+           ////////////////////
+diff --git a/hardware/src/cva6_accel_first_pass_decoder.sv b/hardware/src/cva6_accel_first_pass_decoder.sv
+index 768d428..d2a537e 100644
+--- a/hardware/src/cva6_accel_first_pass_decoder.sv
++++ b/hardware/src/cva6_accel_first_pass_decoder.sv
+@@ -80,6 +80,18 @@ module cva6_accel_first_pass_decoder import rvv_pkg::*; import ariane_pkg::*; #(
+         endcase
+       end
+ 
++      // G2 Prototype: funct7=0 carries two vector-register indices; funct7=1
++      // carries scalar rs1 for q-state configuration.
++      7'b0001011: begin
++        if (instr_scalar.rtype.funct3 == 3'b000 &&
++            instr_scalar.rtype.funct7 inside {7'b0000000, 7'b0000001}) begin
++          is_accel_o = 1'b1;
++          is_rs1     = 1'b1;
++          is_rs2     = instr_scalar.rtype.funct7 == 7'b0000000;
++          is_rd      = 1'b1;
++        end
++      end
++
+       // Memory vector operations
+       riscv::OpcodeLoadFp,
+       riscv::OpcodeStoreFp: begin
+diff --git a/hardware/src/lane/simd_mul.sv b/hardware/src/lane/simd_mul.sv
+index 34de563..ffd197f 100644
+--- a/hardware/src/lane/simd_mul.sv
++++ b/hardware/src/lane/simd_mul.sv
+@@ -15,6 +15,8 @@ module simd_mul import ara_pkg::*; import rvv_pkg::*; #(
+     // SIMD-multiplier parameters
+     parameter  int    unsigned NumPipeRegs  = 0,
+     parameter  vew_e           ElementWidth = EW64,
++    // Default q retained only as a reset/fallback value for the prototype.
++    parameter logic [63:0]     G2PrototypeQ  = 64'h0003FFFFFFFFFFFF,
+     // Dependant parameters. DO NOT CHANGE!
+     localparam int    unsigned DataWidth    = $bits(elen_t),
+     localparam int    unsigned StrbWidth    = DataWidth/8,
+@@ -31,6 +33,7 @@ module simd_mul import ara_pkg::*; import rvv_pkg::*; #(
+     output strb_t      mask_o,
+     output vxsat_t     vxsat_o,
+     input  vxrm_t      vxrm_i,
++    input  logic [63:0] g2_q_i,
+     input  logic       valid_i,
+     output logic       ready_o,
+     input  logic       ready_i,
+@@ -137,6 +140,23 @@ module simd_mul import ara_pkg::*; import rvv_pkg::*; #(
+   mul_result_t mul_res;
+ 
+   logic signed_a, signed_b;
++  logic [63:0] g2_tail_result;
++
++  // Prototype A uses the tail as a standalone arithmetic operation:
++  // opa=qest (vs1), opb=lo_ab (vs2), and q comes from the MFPU q-state.
++  // intermediate generation and q-state are intentionally not here yet.
++  if (ElementWidth == EW64) begin : gen_g2_tail
++    g2_tail #(.Width(64)) i_g2_tail (
++      .valid_i  (valid_o),
++      .lo_ab_i  (opb.w64[0]),
++      .qest_i   (opa.w64[0]),
++      .q_i      (g2_q_i),
++      .valid_o  (),
++      .result_o (g2_tail_result)
++    );
++  end else begin : gen_no_g2_tail
++    assign g2_tail_result = '0;
++  end
+ 
+   // Sign select MUX
+   assign signed_a = op inside {VMULH, VSMUL};
+@@ -191,6 +211,8 @@ module simd_mul import ara_pkg::*; import rvv_pkg::*; #(
+         VNMSUB: begin
+           for (int l = 0; l < 1; l++) result_o[64*l +: 64] = -mul_res.w128[l][63:0] + opc.w64[l];
+         end
++        VBARRETT_CFG: result_o = '0;
++        VBARRETT_TAIL: result_o = g2_tail_result;
+         default: result_o = '0;
+       endcase
+     end
+diff --git a/hardware/src/lane/vmfpu.sv b/hardware/src/lane/vmfpu.sv
+index c125986..ee32c84 100644
+--- a/hardware/src/lane/vmfpu.sv
++++ b/hardware/src/lane/vmfpu.sv
+@@ -306,6 +306,8 @@ module vmfpu import ara_pkg::*; import rvv_pkg::*; import fpnew_pkg::*;
+   logic  [3:0] vmul_simd_in_ready;
+   logic  [3:0] vmul_simd_out_valid;
+   logic  [3:0] vmul_simd_out_ready;
++  logic        g2_cfg_issue;
++  logic [63:0] g2_q_state_q;
+   // We let the mask percolate throughout the pipeline to have the mask unit synchronized with the
+   // operand queues
+   // Another choice would be to delay the mask grant when the vmul_result is committed
+@@ -426,6 +428,7 @@ module vmfpu import ara_pkg::*; import rvv_pkg::*; import fpnew_pkg::*;
+     .op_i       (vmul_simd_op_q_gated[EW64]    ),
+     .vxsat_o    (mfpu_vxsat[EW64]              ),
+     .vxrm_i     (mfpu_vxrm_i                   ),
++    .g2_q_i     (g2_q_state_q                  ),
+     .result_o   (vmul_simd_result[EW64]        ),
+     .mask_o     (vmul_simd_mask[EW64]          ),
+     .valid_i    (vmul_simd_in_valid_q[EW64]    ),
+@@ -448,6 +451,7 @@ module vmfpu import ara_pkg::*; import rvv_pkg::*; import fpnew_pkg::*;
+     .op_i       (vmul_simd_op_q_gated[EW32]    ),
+     .vxsat_o    (mfpu_vxsat[EW32]              ),
+     .vxrm_i     (mfpu_vxrm_i                   ),
++    .g2_q_i     (g2_q_state_q                  ),
+     .result_o   (vmul_simd_result[EW32]        ),
+     .mask_o     (vmul_simd_mask[EW32]          ),
+     .valid_i    (vmul_simd_in_valid_q[EW32]    ),
+@@ -471,6 +475,7 @@ module vmfpu import ara_pkg::*; import rvv_pkg::*; import fpnew_pkg::*;
+     .result_o   (vmul_simd_result[EW16]        ),
+     .vxsat_o    (mfpu_vxsat[EW16]              ),
+     .vxrm_i     (mfpu_vxrm_i                   ),
++    .g2_q_i     (g2_q_state_q                  ),
+     .mask_o     (vmul_simd_mask[EW16]          ),
+     .valid_i    (vmul_simd_in_valid_q[EW16]    ),
+     .ready_o    (vmul_simd_in_ready[EW16]      ),
+@@ -492,6 +497,7 @@ module vmfpu import ara_pkg::*; import rvv_pkg::*; import fpnew_pkg::*;
+     .op_i       (vmul_simd_op_q_gated[EW8]     ),
+     .vxsat_o    (mfpu_vxsat[EW8]               ),
+     .vxrm_i     (mfpu_vxrm_i                   ),
++    .g2_q_i     (g2_q_state_q                  ),
+     .result_o   (vmul_simd_result[EW8]         ),
+     .mask_o     (vmul_simd_mask[EW8]           ),
+     .valid_i    (vmul_simd_in_valid_q[EW8]     ),
+@@ -1394,6 +1400,7 @@ module vmfpu import ara_pkg::*; import rvv_pkg::*; import fpnew_pkg::*;
+ 
+     // Inputs to the units are not valid by default
+     vmul_in_valid = 1'b0;
++    g2_cfg_issue  = 1'b0;
+     vdiv_in_valid = 1'b0;
+     vfpu_in_valid = 1'b0;
+ 
+@@ -1529,6 +1536,7 @@ module vmfpu import ara_pkg::*; import rvv_pkg::*; import fpnew_pkg::*;
+               (vinsn_issue_fpu && vfpu_in_ready)) begin
+             // Acknowledge the operands of this instruction
+             mfpu_operand_ready_o = operands_ready;
++            if (vinsn_issue_q.op == VBARRETT_CFG) g2_cfg_issue = 1'b1;
+ 
+             // Update the element issue counter and the related issue_be signal for the divider
+             begin
+@@ -2373,6 +2381,7 @@ module vmfpu import ara_pkg::*; import rvv_pkg::*; import fpnew_pkg::*;
+       osum_issue_cnt_q        <= '0;
+       mfpu_vxsat_q            <= '0;
+       clkgate_en_q            <= 1'b0;
++      g2_q_state_q            <= 64'h0003FFFFFFFFFFFF;
+     end else begin
+       issue_cnt_q             <= issue_cnt_d;
+       to_process_cnt_q        <= to_process_cnt_d;
+@@ -2397,6 +2406,7 @@ module vmfpu import ara_pkg::*; import rvv_pkg::*; import fpnew_pkg::*;
+       osum_issue_cnt_q        <= osum_issue_cnt_d;
+       mfpu_vxsat_q            <= mfpu_vxsat_d;
+       clkgate_en_q            <= clkgate_en_d;
++      if (g2_cfg_issue) g2_q_state_q <= scalar_op[63:0];
+     end
+   end
+ 
+diff --git a/hardware/tb/ara_tb_verilator.sv b/hardware/tb/ara_tb_verilator.sv
+index 81f70ad..e34611c 100644
+--- a/hardware/tb/ara_tb_verilator.sv
++++ b/hardware/tb/ara_tb_verilator.sv
+@@ -37,6 +37,524 @@ module ara_tb_verilator #(
+     .exit_o(exit_o)
+   );
+ 
++`ifdef ARA_ROOFLINE_V2_MONITOR
++  // Roofline V2: physical VLSU-side AXI traffic.  These are bus handshakes,
++  // not source-level logical bytes.  Read payload bytes are full AXI R beats;
++  // write payload bytes are accepted W-channel byte strobes.  The window is
++  // exactly the DUT counter window printed as [hw-cycles].
++  longint unsigned roofv2_cycles;
++  longint unsigned roofv2_ar, roofv2_aw, roofv2_r_beats, roofv2_w_beats;
++  longint unsigned roofv2_read_bus_bytes, roofv2_write_strobe_bytes;
++
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      roofv2_cycles <= 0;
++      roofv2_ar <= 0; roofv2_aw <= 0; roofv2_r_beats <= 0; roofv2_w_beats <= 0;
++      roofv2_read_bus_bytes <= 0; roofv2_write_strobe_bytes <= 0;
++    end else if (dut.runtime_cnt_en_q) begin
++      roofv2_cycles <= roofv2_cycles + 1;
++      if (dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_req.ar_valid &&
++          dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_resp.ar_ready)
++        roofv2_ar <= roofv2_ar + 1;
++      if (dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_req.aw_valid &&
++          dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_resp.aw_ready)
++        roofv2_aw <= roofv2_aw + 1;
++      if (dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_resp.r_valid &&
++          dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_req.r_ready) begin
++        roofv2_r_beats <= roofv2_r_beats + 1;
++        roofv2_read_bus_bytes <= roofv2_read_bus_bytes + AxiWideDataWidth/8;
++      end
++      if (dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_req.w_valid &&
++          dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_resp.w_ready) begin
++        roofv2_w_beats <= roofv2_w_beats + 1;
++        roofv2_write_strobe_bytes <= roofv2_write_strobe_bytes +
++                                     $countones(dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_req.w.strb);
++      end
++    end
++  end
++`endif
++
++// Kept disabled until the next cleanup patch removes this accidental
++// in-module insertion.  The live observer is included after the testbench
++// module below, where bind declarations are legal.
++`ifdef ARA_NTT_HW_CLOSURE_V1_DISABLED
++// NTT HW-closure V1 is deliberately sink-only.  It never exposes an output to
++// Ara and is compiled only into a dedicated Verilator observation build.
++//
++// The lane monitor writes a run-length encoded state stream.  Offline tooling
++// joins it with the rdcycle markers below to obtain exact stage intervals
++// without changing the frozen NTT binary or its timing window.
++module ara_ntt_hw_lane_v1 import ara_pkg::*; #(
++    parameter int unsigned LaneIdWidth = 1
++  ) (
++    input logic clk_i, rst_ni, window_i,
++    input logic [LaneIdWidth-1:0] lane_id_i,
++    input logic alu_busy_i, alu_src_ready_i, mfpu_busy_i, mfpu_src_ready_i,
++    input logic mfpu_pipe_ready_i, alu_frontend_wait_i, mfpu_frontend_wait_i,
++    input logic operand_wait_i, vrf_active_i, pe_backpressure_i
++  );
++  longint unsigned cycle_q;
++  logic seen_q;
++  logic [10:0] state_q;
++  logic [10:0] state_d;
++
++  always_comb begin
++    state_d = {
++      alu_busy_i,
++      mfpu_busy_i,
++      alu_busy_i && !alu_src_ready_i,
++      mfpu_busy_i && !mfpu_src_ready_i,
++      mfpu_busy_i && mfpu_src_ready_i && !mfpu_pipe_ready_i,
++      alu_frontend_wait_i,
++      mfpu_frontend_wait_i,
++      operand_wait_i,
++      vrf_active_i,
++      pe_backpressure_i,
++      alu_busy_i || mfpu_busy_i
++    };
++  end
++
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      cycle_q <= 0;
++      seen_q <= 0;
++      state_q <= '0;
++    end else if (window_i) begin
++      if (!seen_q || state_d != state_q) begin
++        $display("ARA_HWC_LANE_STATE lane=%0d cycle=%0d alu_busy=%0d mfpu_busy=%0d alu_src_wait=%0d mfpu_src_wait=%0d mfpu_fu_wait=%0d alu_fe_wait=%0d mfpu_fe_wait=%0d operand_wait=%0d vrf_active=%0d pe_backpressure=%0d any_compute_busy=%0d",
++          lane_id_i, cycle_q, state_d[10], state_d[9], state_d[8], state_d[7],
++          state_d[6], state_d[5], state_d[4], state_d[3], state_d[2],
++          state_d[1], state_d[0]);
++        state_q <= state_d;
++        seen_q <= 1;
++      end
++      cycle_q <= cycle_q + 1;
++    end
++  end
++
++  final $display("ARA_HWC_LANE_SUMMARY lane=%0d cycles=%0d", lane_id_i, cycle_q);
++endmodule
++
++bind lane ara_ntt_hw_lane_v1 #(
++  .LaneIdWidth($bits(lane_id_i))
++) i_ara_ntt_hw_lane_v1 (
++  .clk_i(clk_i), .rst_ni(rst_ni),
++  .window_i($root.ara_tb_verilator.dut.runtime_cnt_en_q), .lane_id_i(lane_id_i),
++  .alu_busy_i(i_vfus.i_valu.vinsn_issue_valid),
++  .alu_src_ready_i((!i_vfus.i_valu.vinsn_issue_q.use_vs1 || alu_operand_valid[0]) &&
++                   (!i_vfus.i_valu.vinsn_issue_q.use_vs2 || alu_operand_valid[1])),
++  .mfpu_busy_i(i_vfus.i_vmfpu.vinsn_issue_q_valid),
++  .mfpu_src_ready_i(i_vfus.i_vmfpu.operands_valid),
++  .mfpu_pipe_ready_i(i_vfus.i_vmfpu.vmul_simd_in_ready[EW64]),
++  .alu_frontend_wait_i(vfu_operation_valid && vfu_operation.vfu == VFU_Alu && !alu_ready),
++  .mfpu_frontend_wait_i(vfu_operation_valid && vfu_operation.vfu == VFU_MFpu && !mfpu_ready),
++  .operand_wait_i(|(operand_request_valid & ~operand_request_ready)),
++  .vrf_active_i(|vrf_req), .pe_backpressure_i(pe_req_valid_i && !pe_req_ready_o)
++);
++
++module ara_ntt_hw_vlsu_v1 import ara_pkg::*; (
++    input logic clk_i, rst_ni, window_i,
++    input logic load_busy_i, store_busy_i,
++    input logic load_req_valid_i, load_req_ready_i,
++    input logic store_req_valid_i, store_req_ready_i,
++    input logic ar_valid_i, ar_ready_i, r_valid_i, r_ready_i,
++    input logic aw_valid_i, aw_ready_i, w_valid_i, w_ready_i
++  );
++  longint unsigned cycle_q;
++  logic seen_q;
++  logic [11:0] state_q, state_d;
++  always_comb begin
++    state_d = {
++      load_busy_i || store_busy_i,
++      load_busy_i,
++      store_busy_i,
++      load_req_valid_i && !load_req_ready_i,
++      store_req_valid_i && !store_req_ready_i,
++      ar_valid_i && !ar_ready_i,
++      r_valid_i && !r_ready_i,
++      aw_valid_i && !aw_ready_i,
++      w_valid_i && !w_ready_i,
++      ar_valid_i && ar_ready_i,
++      r_valid_i && r_ready_i,
++      w_valid_i && w_ready_i
++    };
++  end
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      cycle_q <= 0; seen_q <= 0; state_q <= '0;
++    end else if (window_i) begin
++      if (!seen_q || state_d != state_q) begin
++        $display("ARA_HWC_VLSU_STATE cycle=%0d vlsu_busy=%0d load_busy=%0d store_busy=%0d load_fe_wait=%0d store_fe_wait=%0d ar_wait=%0d r_wait=%0d aw_wait=%0d w_wait=%0d ar_accept=%0d r_accept=%0d w_accept=%0d",
++          cycle_q, state_d[11], state_d[10], state_d[9], state_d[8], state_d[7],
++          state_d[6], state_d[5], state_d[4], state_d[3], state_d[2], state_d[1], state_d[0]);
++        state_q <= state_d; seen_q <= 1;
++      end
++      cycle_q <= cycle_q + 1;
++    end
++  end
++  final $display("ARA_HWC_VLSU_SUMMARY cycles=%0d", cycle_q);
++endmodule
++
++bind vlsu ara_ntt_hw_vlsu_v1 i_ara_ntt_hw_vlsu_v1 (
++  .clk_i(clk_i), .rst_ni(rst_ni),
++  .window_i($root.ara_tb_verilator.dut.runtime_cnt_en_q),
++  .load_busy_i(i_vldu.vinsn_issue_valid), .store_busy_i(i_vstu.vinsn_issue_valid),
++  .load_req_valid_i(pe_req_valid_i && pe_req_i.vfu == VFU_LoadUnit),
++  .load_req_ready_i(pe_req_ready_o[OffsetLoad]),
++  .store_req_valid_i(pe_req_valid_i && pe_req_i.vfu == VFU_StoreUnit),
++  .store_req_ready_i(pe_req_ready_o[OffsetStore]),
++  .ar_valid_i(axi_req.ar_valid), .ar_ready_i(axi_resp_i.ar_ready),
++  .r_valid_i(axi_resp_i.r_valid), .r_ready_i(axi_req.r_ready),
++  .aw_valid_i(axi_req.aw_valid), .aw_ready_i(axi_resp_i.aw_ready),
++  .w_valid_i(axi_req.w_valid), .w_ready_i(axi_resp_i.w_ready)
++);
++
++// These PC values are the six rdcycle instruction sites emitted in the frozen
++// K0 and H4 binaries.  They mark stage starts/ends, not the transform's
++// arithmetic.  Recognising both layouts keeps this observer binary-independent.
++module ara_ntt_hw_stage_marker_v1 (
++    input logic clk_i, rst_ni, window_i, valid_i, ack_i,
++    input logic [63:0] pc_i
++  );
++  longint unsigned cycle_q;
++  logic [3:0] stage_q;
++  function automatic logic one_of(input logic [63:0] pc, input logic [63:0] a,
++                                  input logic [63:0] b);
++    one_of = (pc == a) || (pc == b);
++  endfunction
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      cycle_q <= 0;
++      stage_q <= 0;
++    end else begin
++      if (window_i) cycle_q <= cycle_q + 1;
++      if (valid_i && ack_i) begin
++        if (one_of(pc_i, 64'h00000000800004f6, 64'h00000000800004fc)) begin
++          stage_q <= 0;
++          $display("ARA_HWC_STAGE_BEGIN stage=0 cycle=%0d", cycle_q);
++        end else if (one_of(pc_i, 64'h000000008000059e, 64'h00000000800005a4)) begin
++          $display("ARA_HWC_STAGE_END stage=0 cycle=%0d", cycle_q);
++          stage_q <= 1;
++        end else if (one_of(pc_i, 64'h000000008000061e, 64'h0000000080000624)) begin
++          if (stage_q < 3) $display("ARA_HWC_STAGE_BEGIN stage=%0d cycle=%0d", stage_q, cycle_q);
++        end else if (one_of(pc_i, 64'h0000000080000600, 64'h0000000080000606)) begin
++          if (stage_q < 3) begin
++            $display("ARA_HWC_STAGE_END stage=%0d cycle=%0d", stage_q, cycle_q);
++            stage_q <= stage_q + 1;
++          end
++        end else if (one_of(pc_i, 64'h00000000800006e4, 64'h000000008000070a)) begin
++          if (stage_q >= 3 && stage_q < 12)
++            $display("ARA_HWC_STAGE_BEGIN stage=%0d cycle=%0d", stage_q, cycle_q);
++        end else if (one_of(pc_i, 64'h00000000800006c4, 64'h00000000800006dc)) begin
++          if (stage_q >= 3 && stage_q < 12) begin
++            $display("ARA_HWC_STAGE_END stage=%0d cycle=%0d", stage_q, cycle_q);
++            stage_q <= stage_q + 1;
++          end
++        end
++      end
++    end
++  end
++endmodule
++
++bind issue_read_operands ara_ntt_hw_stage_marker_v1 i_ara_ntt_hw_stage_marker_v1 (
++  .clk_i(clk_i), .rst_ni(rst_ni),
++  .window_i($root.ara_tb_verilator.dut.runtime_cnt_en_q),
++  .valid_i(issue_instr_valid_i[0]), .ack_i(issue_ack_o[0]), .pc_i(issue_instr_i[0].pc)
++);
++`endif
++
++`ifdef VCD_DUMP
++  // V2 Barrett monitor: testbench-only, read-only hierarchy probes.  It uses
++  // exactly the runtime_cnt_en_q window that feeds [hw-cycles].  These are
++  // transaction/occupancy counters; overlapping conditions are deliberately
++  // printed separately and must not be summed as a stall decomposition.
++  longint unsigned v2_cycles;
++  longint unsigned v2_dispatched, v2_issue_blocked;
++  longint unsigned v2_load_dispatch, v2_store_dispatch, v2_mul_dispatch;
++  longint unsigned v2_alu_dispatch, v2_mask_dispatch, v2_vset_dispatch;
++  longint unsigned v2_load_req, v2_load_accept, v2_load_blocked;
++  longint unsigned v2_store_req, v2_store_accept, v2_store_blocked;
++  longint unsigned v2_r_valid, v2_r_blocked;
++  longint unsigned v2_load_wb_req, v2_load_wb_blocked;
++  longint unsigned v2_alu_completed, v2_mfpu_completed;
++
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      v2_cycles <= 0;
++      v2_dispatched <= 0; v2_issue_blocked <= 0;
++      v2_load_dispatch <= 0; v2_store_dispatch <= 0; v2_mul_dispatch <= 0;
++      v2_alu_dispatch <= 0; v2_mask_dispatch <= 0; v2_vset_dispatch <= 0;
++      v2_load_req <= 0; v2_load_accept <= 0; v2_load_blocked <= 0;
++      v2_store_req <= 0; v2_store_accept <= 0; v2_store_blocked <= 0;
++      v2_r_valid <= 0; v2_r_blocked <= 0;
++      v2_load_wb_req <= 0; v2_load_wb_blocked <= 0;
++      v2_alu_completed <= 0; v2_mfpu_completed <= 0;
++    end else if (dut.runtime_cnt_en_q) begin
++      v2_cycles <= v2_cycles + 1;
++      if (dut.i_ara_soc.i_system.i_ara.i_sequencer.accepted_insn) begin
++        v2_dispatched <= v2_dispatched + 1;
++        unique case (dut.i_ara_soc.i_system.i_ara.i_sequencer.ara_req_i.op)
++          ara_pkg::VLE, ara_pkg::VLSE, ara_pkg::VLXE: v2_load_dispatch <= v2_load_dispatch + 1;
++          ara_pkg::VSE, ara_pkg::VSSE, ara_pkg::VSXE: v2_store_dispatch <= v2_store_dispatch + 1;
++          ara_pkg::VMUL, ara_pkg::VMULH, ara_pkg::VMULHU, ara_pkg::VMULHSU:
++            v2_mul_dispatch <= v2_mul_dispatch + 1;
++          ara_pkg::VMSLEU: v2_mask_dispatch <= v2_mask_dispatch + 1;
++          ara_pkg::VMVXS: v2_vset_dispatch <= v2_vset_dispatch + 1;
++          default: v2_alu_dispatch <= v2_alu_dispatch + 1;
++        endcase
++      end
++      if (dut.i_ara_soc.i_system.i_ara.i_sequencer.accepted_insn_stalled)
++        v2_issue_blocked <= v2_issue_blocked + 1;
++
++      if (dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_req.ar_valid) begin
++        v2_load_req <= v2_load_req + 1;
++        if (dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_resp.ar_ready)
++          v2_load_accept <= v2_load_accept + 1;
++        else v2_load_blocked <= v2_load_blocked + 1;
++      end
++      if (dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_req.aw_valid) begin
++        v2_store_req <= v2_store_req + 1;
++        if (dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_resp.aw_ready)
++          v2_store_accept <= v2_store_accept + 1;
++        else v2_store_blocked <= v2_store_blocked + 1;
++      end
++      if (dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_resp.r_valid) begin
++        v2_r_valid <= v2_r_valid + 1;
++        if (!dut.i_ara_soc.i_system.i_ara.i_vlsu.axi_req.r_ready)
++          v2_r_blocked <= v2_r_blocked + 1;
++      end
++
++      // These are top-level Ara signals and remain accessible with Verilator's
++      // hierarchical partitioning.  Per-lane internals require a bind monitor;
++      // they are intentionally not guessed here.
++      v2_load_wb_req <= v2_load_wb_req + $countones(dut.i_ara_soc.i_system.i_ara.ldu_result_req);
++      if (|(dut.i_ara_soc.i_system.i_ara.ldu_result_req &
++            ~dut.i_ara_soc.i_system.i_ara.ldu_result_gnt))
++        v2_load_wb_blocked <= v2_load_wb_blocked + 1;
++      v2_alu_completed <= v2_alu_completed + $countones(dut.i_ara_soc.i_system.i_ara.alu_vinsn_done);
++      v2_mfpu_completed <= v2_mfpu_completed + $countones(dut.i_ara_soc.i_system.i_ara.mfpu_vinsn_done);
++    end
++  end
++`endif
++
++// Kept disabled solely because SystemVerilog forbids a module declaration
++// inside ara_tb_verilator.  The active, identical V4 bind is declared after
++// the testbench below.
++`ifdef ARA_OPERAND_MONITOR_V4_INNER_DISABLED
++// V4 is an observational provenance monitor.  It is bound inside each lane so
++// it can see the real requester scoreboard/candidate/grant boundaries.  It
++// only reads signals and has no outputs connected to Ara functional logic.
++module ara_operand_monitor_v4 import ara_pkg::*; #(
++    parameter int unsigned LaneIdWidth = 1,
++    parameter int unsigned IdWidth = 1,
++    parameter int unsigned NrVInsn = 1,
++    parameter int unsigned NrBanks = 1,
++    parameter int unsigned NrOps = 1,
++    parameter int unsigned NrMasters = 1
++  ) (
++    input logic clk_i, input logic rst_ni, input logic window_i,
++    input logic [LaneIdWidth-1:0] lane_id_i,
++    input logic dispatch_valid_i, input logic dispatch_ready_i,
++    input logic [IdWidth-1:0] dispatch_id_i, input ara_op_e dispatch_op_i,
++    input vfu_e dispatch_vfu_i,
++    input logic [2:0] q_cmd_valid_i, input logic [2:0] q_cmd_accept_i,
++    input logic [2:0][4:0] q_cmd_vs_i,
++    input logic [2:0][IdWidth-1:0] q_cmd_id_i,
++    input logic [2:0][NrVInsn-1:0] q_cmd_hazard_i,
++    input logic [2:0] q_requesting_i, input logic [2:0] q_scoreboard_stall_i,
++    input logic [2:0] q_queue_ready_i, input logic [2:0] q_data_valid_i,
++    input logic [2:0][NrBanks-1:0] q_candidate_i,
++    input logic [2:0][NrBanks-1:0] q_grant_i,
++    input logic [2:0][NrVInsn-1:0] q_meta_hazard_i,
++    input logic mul_active_i, input logic [IdWidth-1:0] mul_id_i,
++    input logic mul_use_vs1_i, input logic mul_use_vs2_i,
++    input logic mul_use_vd_i, input logic mul_use_scalar_i, input logic mul_swap_i,
++    input logic mul_pipe_ready_i, input logic mul_pipe_valid_i,
++    input logic [NrBanks-1:0][NrOps-1:0] all_candidate_i,
++    input logic [NrBanks-1:0][NrMasters-1:0] all_grant_i,
++    input logic [NrBanks-1:0][4:0] external_candidate_i
++  );
++  typedef enum logic [2:0] {
++    PC_UNKNOWN, PC_LOAD, PC_VMUL, PC_VMULHU, PC_ALU, PC_MASK, PC_OTHER
++  } producer_class_e;
++
++  producer_class_e producer_class_q [0:NrVInsn-1];
++  logic [4:0] source_reg_q [0:2][0:NrVInsn-1];
++  logic [NrVInsn-1:0] source_hazard_q [0:2][0:NrVInsn-1];
++
++  longint unsigned cycles, eligible_mul_cycles, eligible_mul_operand_unavailable_cycles;
++  longint unsigned src_needed [0:2], src_available [0:2], src_unavailable [0:2];
++  longint unsigned first_producer_pending [0:2], first_no_vrf_candidate [0:2];
++  longint unsigned first_vrf_denied [0:2], first_transport_pending [0:2], first_fu_not_ready [0:2];
++  longint unsigned pending_load, pending_vmul, pending_vmulhu, pending_alu, pending_mask, pending_unknown;
++  longint unsigned raw_scoreboard_stall, raw_candidate, raw_grant, raw_candidate_denied, raw_queue_no_credit;
++  longint unsigned vrf_candidates, vrf_grants, vrf_denials, vrf_bank_conflict_cycles;
++  longint unsigned vrf_read_write_conflict_cycles, mul_accept, mul_input_block;
++  longint unsigned missing_by_reg [0:2][0:31];
++
++  logic [2:0] source_needed;
++  always_comb begin
++    source_needed = '0;
++    source_needed[0] = mul_use_vs1_i && !mul_use_scalar_i;
++    source_needed[1] = mul_swap_i ? mul_use_vd_i : mul_use_vs2_i;
++    source_needed[2] = mul_swap_i ? mul_use_vs2_i : mul_use_vd_i;
++  end
++
++  function automatic producer_class_e class_from_dispatch(input ara_op_e op, input vfu_e vfu);
++    if (vfu == VFU_LoadUnit) class_from_dispatch = PC_LOAD;
++    else if (op == VMUL) class_from_dispatch = PC_VMUL;
++    else if (op == VMULHU) class_from_dispatch = PC_VMULHU;
++    else if (vfu == VFU_Alu) class_from_dispatch = PC_ALU;
++    else if (vfu == VFU_MaskUnit) class_from_dispatch = PC_MASK;
++    else class_from_dispatch = PC_OTHER;
++  endfunction
++
++  function automatic producer_class_e class_from_hazard(input logic [NrVInsn-1:0] hazard);
++    producer_class_e result;
++    result = PC_UNKNOWN;
++    for (int unsigned tag = 0; tag < NrVInsn; tag++)
++      if (hazard[tag]) result = producer_class_q[tag];
++    return result;
++  endfunction
++
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      cycles <= 0; eligible_mul_cycles <= 0; eligible_mul_operand_unavailable_cycles <= 0;
++      pending_load <= 0; pending_vmul <= 0; pending_vmulhu <= 0; pending_alu <= 0; pending_mask <= 0; pending_unknown <= 0;
++      raw_scoreboard_stall <= 0; raw_candidate <= 0; raw_grant <= 0; raw_candidate_denied <= 0; raw_queue_no_credit <= 0;
++      vrf_candidates <= 0; vrf_grants <= 0; vrf_denials <= 0; vrf_bank_conflict_cycles <= 0; vrf_read_write_conflict_cycles <= 0;
++      mul_accept <= 0; mul_input_block <= 0;
++      for (int s = 0; s < 3; s++) begin
++        src_needed[s] <= 0; src_available[s] <= 0; src_unavailable[s] <= 0;
++        first_producer_pending[s] <= 0; first_no_vrf_candidate[s] <= 0;
++        first_vrf_denied[s] <= 0; first_transport_pending[s] <= 0; first_fu_not_ready[s] <= 0;
++        for (int r = 0; r < 32; r++) missing_by_reg[s][r] <= 0;
++        for (int id = 0; id < NrVInsn; id++) begin
++          source_reg_q[s][id] <= '0;
++          source_hazard_q[s][id] <= '0;
++        end
++      end
++      for (int id = 0; id < NrVInsn; id++) producer_class_q[id] <= PC_UNKNOWN;
++    end else begin
++      if (dispatch_valid_i && dispatch_ready_i)
++        producer_class_q[dispatch_id_i] <= class_from_dispatch(dispatch_op_i, dispatch_vfu_i);
++      for (int s = 0; s < 3; s++) begin
++        if (q_cmd_valid_i[s] && q_cmd_accept_i[s]) begin
++          source_reg_q[s][q_cmd_id_i[s]] <= q_cmd_vs_i[s];
++          source_hazard_q[s][q_cmd_id_i[s]] <= q_cmd_hazard_i[s];
++        end
++      end
++      if (window_i) begin
++        cycles <= cycles + 1;
++        for (int b = 0; b < NrBanks; b++) begin
++          vrf_candidates <= vrf_candidates + $countones(all_candidate_i[b]);
++          vrf_grants <= vrf_grants + $countones(all_grant_i[b]);
++          vrf_denials <= vrf_denials + ($countones(all_candidate_i[b]) -
++            $countones(all_grant_i[b][NrOps-1:0]));
++          if ($countones(all_candidate_i[b]) > 1) vrf_bank_conflict_cycles <= vrf_bank_conflict_cycles + 1;
++          if ((|all_candidate_i[b]) && (|external_candidate_i[b]))
++            vrf_read_write_conflict_cycles <= vrf_read_write_conflict_cycles + 1;
++        end
++        if (mul_pipe_valid_i && mul_pipe_ready_i) mul_accept <= mul_accept + 1;
++        if (mul_pipe_valid_i && !mul_pipe_ready_i) mul_input_block <= mul_input_block + 1;
++        if (mul_active_i) begin
++          logic any_unavailable;
++          any_unavailable = 1'b0;
++          eligible_mul_cycles <= eligible_mul_cycles + 1;
++          for (int s = 0; s < 3; s++) begin
++            producer_class_e pending_class;
++            if (source_needed[s]) begin
++              src_needed[s] <= src_needed[s] + 1;
++              if (q_data_valid_i[s]) begin
++                src_available[s] <= src_available[s] + 1;
++                if (!mul_pipe_ready_i) first_fu_not_ready[s] <= first_fu_not_ready[s] + 1;
++              end else begin
++                any_unavailable = 1'b1;
++                src_unavailable[s] <= src_unavailable[s] + 1;
++                missing_by_reg[s][source_reg_q[s][mul_id_i]] <= missing_by_reg[s][source_reg_q[s][mul_id_i]] + 1;
++                raw_scoreboard_stall <= raw_scoreboard_stall + q_scoreboard_stall_i[s];
++                raw_candidate <= raw_candidate + (|q_candidate_i[s]);
++                raw_grant <= raw_grant + (|q_grant_i[s]);
++                raw_candidate_denied <= raw_candidate_denied + ((|q_candidate_i[s]) && !(|q_grant_i[s]));
++                raw_queue_no_credit <= raw_queue_no_credit + (q_requesting_i[s] && !q_queue_ready_i[s]);
++                // First-failure classification is intentionally ordered exactly
++                // along scoreboard -> candidate -> grant -> transport -> FU.
++                if (q_scoreboard_stall_i[s]) begin
++                  first_producer_pending[s] <= first_producer_pending[s] + 1;
++                  pending_class = class_from_hazard(q_meta_hazard_i[s]);
++                  case (pending_class)
++                    PC_LOAD: pending_load <= pending_load + 1;
++                    PC_VMUL: pending_vmul <= pending_vmul + 1;
++                    PC_VMULHU: pending_vmulhu <= pending_vmulhu + 1;
++                    PC_ALU: pending_alu <= pending_alu + 1;
++                    PC_MASK: pending_mask <= pending_mask + 1;
++                    default: pending_unknown <= pending_unknown + 1;
++                  endcase
++                end else if (!(|q_candidate_i[s])) begin
++                  first_no_vrf_candidate[s] <= first_no_vrf_candidate[s] + 1;
++                end else if (!(|q_grant_i[s])) begin
++                  first_vrf_denied[s] <= first_vrf_denied[s] + 1;
++                end else begin
++                  first_transport_pending[s] <= first_transport_pending[s] + 1;
++                end
++              end
++            end
++          end
++          if (any_unavailable) eligible_mul_operand_unavailable_cycles <= eligible_mul_operand_unavailable_cycles + 1;
++        end
++      end
++    end
++  end
++
++  final begin
++    $display("ARA_OPV4 lane=%0d cycles=%0d eligible_mul=%0d eligible_mul_operand_unavailable=%0d mul_accept=%0d mul_input_block=%0d vrf_candidates=%0d vrf_grants=%0d vrf_denials=%0d vrf_bank_conflict=%0d vrf_read_write_conflict=%0d raw_scoreboard_stall=%0d raw_candidate=%0d raw_grant=%0d raw_candidate_denied=%0d raw_queue_no_credit=%0d pending_load=%0d pending_vmul=%0d pending_vmulhu=%0d pending_alu=%0d pending_mask=%0d pending_unknown=%0d",
++      lane_id_i, cycles, eligible_mul_cycles, eligible_mul_operand_unavailable_cycles,
++      mul_accept, mul_input_block, vrf_candidates, vrf_grants, vrf_denials,
++      vrf_bank_conflict_cycles, vrf_read_write_conflict_cycles, raw_scoreboard_stall,
++      raw_candidate, raw_grant, raw_candidate_denied, raw_queue_no_credit,
++      pending_load, pending_vmul, pending_vmulhu, pending_alu, pending_mask, pending_unknown);
++    for (int s = 0; s < 3; s++) begin
++      $display("ARA_OPV4_SRC lane=%0d source=%0d needed=%0d available=%0d unavailable=%0d producer_pending=%0d no_vrf_candidate=%0d vrf_denied=%0d transport_pending=%0d fu_not_ready=%0d",
++        lane_id_i, s, src_needed[s], src_available[s], src_unavailable[s],
++        first_producer_pending[s], first_no_vrf_candidate[s], first_vrf_denied[s],
++        first_transport_pending[s], first_fu_not_ready[s]);
++      for (int r = 0; r < 32; r++)
++        if (missing_by_reg[s][r] != 0)
++          $display("ARA_OPV4_REG lane=%0d source=%0d reg=%0d unavailable=%0d", lane_id_i, s, r, missing_by_reg[s][r]);
++    end
++  end
++endmodule
++
++bind lane ara_operand_monitor_v4 #(
++  .LaneIdWidth($bits(lane_id_i)), .IdWidth($bits(pe_req_i.id)), .NrVInsn($bits(pe_vinsn_running_i)),
++  .NrBanks($bits(vrf_req)), .NrOps($bits(i_operand_requester.lane_operand_req[0])),
++  .NrMasters($bits(i_operand_requester.operand_gnt[0]))
++) i_ara_operand_monitor_v4 (
++  .clk_i(clk_i), .rst_ni(rst_ni), .window_i($root.ara_tb_verilator.dut.runtime_cnt_en_q), .lane_id_i(lane_id_i),
++  .dispatch_valid_i(pe_req_valid_i), .dispatch_ready_i(pe_req_ready_o), .dispatch_id_i(pe_req_i.id),
++  .dispatch_op_i(pe_req_i.op), .dispatch_vfu_i(pe_req_i.vfu),
++  .q_cmd_valid_i({operand_request_valid[MulFPUC], operand_request_valid[MulFPUB], operand_request_valid[MulFPUA]}),
++  .q_cmd_accept_i({operand_request_ready[MulFPUC], operand_request_ready[MulFPUB], operand_request_ready[MulFPUA]}),
++  .q_cmd_vs_i({operand_request[MulFPUC].vs, operand_request[MulFPUB].vs, operand_request[MulFPUA].vs}),
++  .q_cmd_id_i({operand_request[MulFPUC].id, operand_request[MulFPUB].id, operand_request[MulFPUA].id}),
++  .q_cmd_hazard_i({operand_request[MulFPUC].hazard, operand_request[MulFPUB].hazard, operand_request[MulFPUA].hazard}),
++  .q_requesting_i({i_operand_requester.gen_operand_requester[MulFPUC].state_q, i_operand_requester.gen_operand_requester[MulFPUB].state_q, i_operand_requester.gen_operand_requester[MulFPUA].state_q}),
++  .q_scoreboard_stall_i({i_operand_requester.gen_operand_requester[MulFPUC].stall, i_operand_requester.gen_operand_requester[MulFPUB].stall, i_operand_requester.gen_operand_requester[MulFPUA].stall}),
++  .q_queue_ready_i({operand_queue_ready[MulFPUC], operand_queue_ready[MulFPUB], operand_queue_ready[MulFPUA]}),
++  .q_data_valid_i({mfpu_operand_valid[2], mfpu_operand_valid[1], mfpu_operand_valid[0]}),
++  .q_candidate_i({i_operand_requester.lane_operand_req_transposed[MulFPUC], i_operand_requester.lane_operand_req_transposed[MulFPUB], i_operand_requester.lane_operand_req_transposed[MulFPUA]}),
++  .q_grant_i({i_operand_requester.gen_operand_requester[MulFPUC].operand_requester_gnt, i_operand_requester.gen_operand_requester[MulFPUB].operand_requester_gnt, i_operand_requester.gen_operand_requester[MulFPUA].operand_requester_gnt}),
++  .q_meta_hazard_i({i_operand_requester.gen_operand_requester[MulFPUC].requester_metadata_q.hazard, i_operand_requester.gen_operand_requester[MulFPUB].requester_metadata_q.hazard, i_operand_requester.gen_operand_requester[MulFPUA].requester_metadata_q.hazard}),
++  .mul_active_i(i_vfus.i_vmfpu.vinsn_issue_mul && i_vfus.i_vmfpu.vinsn_issue_q_valid && (i_vfus.i_vmfpu.issue_cnt_q != '0) && !i_vfus.i_vmfpu.latency_stall),
++  .mul_id_i(i_vfus.i_vmfpu.vinsn_issue_q.id), .mul_use_vs1_i(i_vfus.i_vmfpu.vinsn_issue_q.use_vs1),
++  .mul_use_vs2_i(i_vfus.i_vmfpu.vinsn_issue_q.use_vs2), .mul_use_vd_i(i_vfus.i_vmfpu.vinsn_issue_q.use_vd_op),
++  .mul_use_scalar_i(i_vfus.i_vmfpu.vinsn_issue_q.use_scalar_op), .mul_swap_i(i_vfus.i_vmfpu.vinsn_issue_q.swap_vs2_vd_op),
++  .mul_pipe_ready_i(i_vfus.i_vmfpu.vmul_simd_in_ready[EW64]), .mul_pipe_valid_i(i_vfus.i_vmfpu.vmul_simd_in_valid_q[EW64]),
++  .all_candidate_i(i_operand_requester.lane_operand_req), .all_grant_i(i_operand_requester.operand_gnt),
++  .external_candidate_i(i_operand_requester.ext_operand_req)
++);
++`endif
++
+   /*********
+    *  EOC  *
+    *********/
+@@ -48,6 +566,20 @@ module ara_tb_verilator #(
+       end else begin
+         // Print vector HW runtime
+         $display("[hw-cycles]: %d", int'(dut.runtime_buf_q));
++`ifdef ARA_ROOFLINE_V2_MONITOR
++        $display("ARA_ROOFV2 cycles=%0d ar=%0d aw=%0d r_beats=%0d w_beats=%0d read_bus_bytes=%0d write_strobe_bytes=%0d",
++                 roofv2_cycles, roofv2_ar, roofv2_aw, roofv2_r_beats,
++                 roofv2_w_beats, roofv2_read_bus_bytes, roofv2_write_strobe_bytes);
++`endif
++`ifdef VCD_DUMP
++        $display("ARA_EVT_V2 cycles=%0d dispatched=%0d issue_blocked=%0d load_dispatch=%0d store_dispatch=%0d mul_dispatch=%0d alu_dispatch=%0d mask_dispatch=%0d vset_dispatch=%0d load_req=%0d load_accept=%0d load_blocked=%0d store_req=%0d store_accept=%0d store_blocked=%0d r_valid=%0d r_blocked=%0d load_wb_req=%0d load_wb_blocked=%0d alu_completed=%0d mfpu_completed=%0d",
++                 v2_cycles, v2_dispatched, v2_issue_blocked, v2_load_dispatch,
++                 v2_store_dispatch, v2_mul_dispatch, v2_alu_dispatch, v2_mask_dispatch,
++                 v2_vset_dispatch, v2_load_req, v2_load_accept, v2_load_blocked,
++                 v2_store_req, v2_store_accept, v2_store_blocked, v2_r_valid,
++                 v2_r_blocked, v2_load_wb_req, v2_load_wb_blocked,
++                 v2_alu_completed, v2_mfpu_completed);
++`endif
+         $info("Core Test ", $sformatf("*** SUCCESS *** (tohost = %0d)", (exit_o >> 1)));
+       end
+ 
+@@ -56,3 +588,855 @@ module ara_tb_verilator #(
+   end
+ 
+ endmodule : ara_tb_verilator
++
++`ifdef ARA_LANE_MONITOR_V3
++// Bound to each lane.  It is a sink-only observer: no monitor signal is ever
++// read by Ara logic.  Counters are restricted to the testbench timing window.
++module ara_lane_monitor_v3 import ara_pkg::*; #(
++    parameter int unsigned LaneIdWidth = 1,
++    parameter int unsigned NrVInsn = 1,
++    parameter int unsigned NrOpQueues = 1,
++    parameter int unsigned NrBanks = 1
++  ) (
++    input logic clk_i,
++    input logic rst_ni,
++    input logic window_i,
++    input logic [LaneIdWidth-1:0] lane_id_i,
++    input logic pe_req_valid_i,
++    input logic pe_req_ready_i,
++    input logic [NrVInsn-1:0] pe_vinsn_running_i,
++    input logic [NrVInsn-1:0] alu_vinsn_done_i,
++    input logic [NrVInsn-1:0] mfpu_vinsn_done_i,
++    input logic [NrOpQueues-1:0] operand_request_valid_i,
++    input logic [NrOpQueues-1:0] operand_request_ready_i,
++    input logic [NrOpQueues-1:0] operand_issued_i,
++    input logic [NrBanks-1:0] vrf_req_i,
++    input logic [NrBanks-1:0] vrf_wen_i,
++    input logic [1:0] alu_operand_valid_i,
++    input logic [1:0] alu_operand_ready_i,
++    input logic [2:0] mfpu_operand_valid_i,
++    input logic [2:0] mfpu_operand_ready_i,
++    input ara_op_e mul_op_i,
++    input logic mul_issue_i,
++    input logic mul_operands_valid_i,
++    input logic mul_pipe_valid_i,
++    input logic mul_pipe_ready_i,
++    input logic mul_out_valid_i,
++    input logic mul_out_ready_i,
++    input logic alu_result_req_i,
++    input logic alu_result_gnt_i,
++    input logic mfpu_result_req_i,
++    input logic mfpu_result_gnt_i,
++    input logic ldu_result_req_i,
++    input logic ldu_result_gnt_i,
++    input logic masku_result_req_i,
++    input logic masku_result_gnt_i
++  );
++  longint unsigned cycles, active_cycles, instr_received, instr_completed;
++  longint unsigned operand_requests, operand_grants, operand_not_ready_events;
++  longint unsigned vrf_read_requests, vrf_read_grants, vrf_write_requests, vrf_write_grants;
++  longint unsigned mul_ops_accepted, vmul_ops_accepted, vmulhu_ops_accepted;
++  longint unsigned mul_input_block_cycles, mul_idle_no_input_cycles, mul_output_block_cycles;
++  longint unsigned alu_operand_accepts, alu_input_block_events, alu_wb_events, alu_wb_block_cycles;
++  longint unsigned mfpu_wb_events, mfpu_wb_block_cycles, load_wb_events, load_wb_block_cycles;
++  longint unsigned mask_wb_events, mask_wb_block_cycles;
++
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      cycles <= 0; active_cycles <= 0; instr_received <= 0; instr_completed <= 0;
++      operand_requests <= 0; operand_grants <= 0; operand_not_ready_events <= 0;
++      vrf_read_requests <= 0; vrf_read_grants <= 0; vrf_write_requests <= 0; vrf_write_grants <= 0;
++      mul_ops_accepted <= 0; vmul_ops_accepted <= 0; vmulhu_ops_accepted <= 0;
++      mul_input_block_cycles <= 0; mul_idle_no_input_cycles <= 0; mul_output_block_cycles <= 0;
++      alu_operand_accepts <= 0; alu_input_block_events <= 0; alu_wb_events <= 0; alu_wb_block_cycles <= 0;
++      mfpu_wb_events <= 0; mfpu_wb_block_cycles <= 0; load_wb_events <= 0; load_wb_block_cycles <= 0;
++      mask_wb_events <= 0; mask_wb_block_cycles <= 0;
++    end else if (window_i) begin
++      cycles <= cycles + 1;
++      active_cycles <= active_cycles + (|pe_vinsn_running_i);
++      instr_received <= instr_received + (pe_req_valid_i & pe_req_ready_i);
++      instr_completed <= instr_completed + $countones(alu_vinsn_done_i | mfpu_vinsn_done_i);
++      operand_requests <= operand_requests + $countones(operand_request_valid_i);
++      operand_grants <= operand_grants + $countones(operand_issued_i);
++      operand_not_ready_events <= operand_not_ready_events + $countones(operand_request_valid_i & ~operand_request_ready_i);
++      vrf_read_requests <= vrf_read_requests + $countones(vrf_req_i & ~vrf_wen_i);
++      vrf_read_grants <= vrf_read_grants + $countones(vrf_req_i & ~vrf_wen_i);
++      vrf_write_requests <= vrf_write_requests + $countones(vrf_req_i & vrf_wen_i);
++      vrf_write_grants <= vrf_write_grants + $countones(vrf_req_i & vrf_wen_i);
++      if (mul_pipe_valid_i & mul_pipe_ready_i) begin
++        mul_ops_accepted <= mul_ops_accepted + 1;
++        if (mul_op_i == VMUL) vmul_ops_accepted <= vmul_ops_accepted + 1;
++        if (mul_op_i == VMULHU) vmulhu_ops_accepted <= vmulhu_ops_accepted + 1;
++      end
++      mul_input_block_cycles <= mul_input_block_cycles + (mul_pipe_valid_i & ~mul_pipe_ready_i);
++      mul_idle_no_input_cycles <= mul_idle_no_input_cycles + (mul_issue_i & ~mul_operands_valid_i);
++      mul_output_block_cycles <= mul_output_block_cycles + (mul_out_valid_i & ~mul_out_ready_i);
++      alu_operand_accepts <= alu_operand_accepts + (| (alu_operand_valid_i & alu_operand_ready_i));
++      alu_input_block_events <= alu_input_block_events + $countones(alu_operand_valid_i & ~alu_operand_ready_i);
++      alu_wb_events <= alu_wb_events + (alu_result_req_i & alu_result_gnt_i);
++      alu_wb_block_cycles <= alu_wb_block_cycles + (alu_result_req_i & ~alu_result_gnt_i);
++      mfpu_wb_events <= mfpu_wb_events + (mfpu_result_req_i & mfpu_result_gnt_i);
++      mfpu_wb_block_cycles <= mfpu_wb_block_cycles + (mfpu_result_req_i & ~mfpu_result_gnt_i);
++      load_wb_events <= load_wb_events + (ldu_result_req_i & ldu_result_gnt_i);
++      load_wb_block_cycles <= load_wb_block_cycles + (ldu_result_req_i & ~ldu_result_gnt_i);
++      mask_wb_events <= mask_wb_events + (masku_result_req_i & masku_result_gnt_i);
++      mask_wb_block_cycles <= mask_wb_block_cycles + (masku_result_req_i & ~masku_result_gnt_i);
++    end
++  end
++
++  final begin
++    $display("ARA_LANE_EVT_V3 lane=%0d cycles=%0d active=%0d instr_rx=%0d instr_done=%0d op_req=%0d op_gnt=%0d op_not_ready=%0d vrf_rd_req=%0d vrf_rd_gnt=%0d vrf_wr_req=%0d vrf_wr_gnt=%0d mul_accept=%0d vmul_accept=%0d vmulhu_accept=%0d mul_in_block=%0d mul_idle_no_input=%0d mul_out_block=%0d alu_accept=%0d alu_in_block=%0d alu_wb=%0d alu_wb_block=%0d mfpu_wb=%0d mfpu_wb_block=%0d load_wb=%0d load_wb_block=%0d mask_wb=%0d mask_wb_block=%0d",
++      lane_id_i, cycles, active_cycles, instr_received, instr_completed,
++      operand_requests, operand_grants, operand_not_ready_events,
++      vrf_read_requests, vrf_read_grants, vrf_write_requests, vrf_write_grants,
++      mul_ops_accepted, vmul_ops_accepted, vmulhu_ops_accepted,
++      mul_input_block_cycles, mul_idle_no_input_cycles, mul_output_block_cycles,
++      alu_operand_accepts, alu_input_block_events, alu_wb_events, alu_wb_block_cycles,
++      mfpu_wb_events, mfpu_wb_block_cycles, load_wb_events, load_wb_block_cycles,
++      mask_wb_events, mask_wb_block_cycles);
++  end
++endmodule
++
++bind lane ara_lane_monitor_v3 #(
++  .LaneIdWidth($bits(lane_id_i)), .NrVInsn($bits(pe_vinsn_running_i)),
++  .NrOpQueues($bits(operand_request_valid)), .NrBanks($bits(vrf_req))
++) i_ara_lane_monitor_v3 (
++  .clk_i(clk_i), .rst_ni(rst_ni),
++  .window_i($root.ara_tb_verilator.dut.runtime_cnt_en_q), .lane_id_i(lane_id_i),
++  .pe_req_valid_i(pe_req_valid_i), .pe_req_ready_i(pe_req_ready_o),
++  .pe_vinsn_running_i(pe_vinsn_running_i), .alu_vinsn_done_i(alu_vinsn_done_o), .mfpu_vinsn_done_i(mfpu_vinsn_done_o),
++  .operand_request_valid_i(operand_request_valid), .operand_request_ready_i(operand_request_ready), .operand_issued_i(operand_issued),
++  .vrf_req_i(vrf_req), .vrf_wen_i(vrf_wen),
++  .alu_operand_valid_i(alu_operand_valid), .alu_operand_ready_i(alu_operand_ready),
++  .mfpu_operand_valid_i(mfpu_operand_valid), .mfpu_operand_ready_i(mfpu_operand_ready),
++  .mul_op_i(i_vfus.i_vmfpu.vmul_simd_op_q), .mul_issue_i(i_vfus.i_vmfpu.vinsn_issue_mul), .mul_operands_valid_i(i_vfus.i_vmfpu.operands_valid),
++  .mul_pipe_valid_i(i_vfus.i_vmfpu.vmul_simd_in_valid_q[EW64]), .mul_pipe_ready_i(i_vfus.i_vmfpu.vmul_simd_in_ready[EW64]),
++  .mul_out_valid_i(i_vfus.i_vmfpu.vmul_simd_out_valid[EW64]), .mul_out_ready_i(i_vfus.i_vmfpu.vmul_simd_out_ready[EW64]),
++  .alu_result_req_i(alu_result_req), .alu_result_gnt_i(alu_result_gnt),
++  .mfpu_result_req_i(mfpu_result_req), .mfpu_result_gnt_i(mfpu_result_gnt),
++  .ldu_result_req_i(ldu_result_req_i), .ldu_result_gnt_i(ldu_result_gnt_o),
++  .masku_result_req_i(masku_result_req_i), .masku_result_gnt_i(masku_result_gnt_o)
++);
++`endif
++`ifdef ARA_DYNAMIC_TRACE_V2
++// V2 authoritative L1 observer.  This is intentionally bound to the main
++// ara_sequencer.  A lane-local pe_req/vfu/done pulse is a child event and is
++// never allowed to create a generation here.
++module ara_v2_global_identity_observer #(
++    parameter int unsigned NrPEs=6,
++    parameter int unsigned NrVInsn=8,
++    parameter int unsigned IdWidth=3
++  ) (
++    input logic clk_i, rst_ni, window_i,
++    input logic ara_req_valid_i, ara_req_ready_i, accepted_insn_i,
++    input logic [IdWidth-1:0] next_id_i,
++    input logic [7:0] req_op_i, req_vfu_i,
++    input logic [4:0] req_vs1_i, req_vs2_i, req_vd_i,
++    input logic req_use_vs1_i, req_use_vs2_i, req_use_vd_i, req_vm_i,
++    input logic [31:0] req_vl_i, req_vstart_i,
++    input logic [2:0] req_sew_i, req_lmul_i,
++    input logic pe_req_valid_d_i,
++    input logic [IdWidth-1:0] pe_id_d_i,
++    input logic [7:0] pe_op_d_i, pe_vfu_d_i,
++    input logic [4:0] pe_vs1_d_i, pe_vs2_d_i, pe_vd_d_i,
++    input logic pe_use_vs1_d_i, pe_use_vs2_d_i, pe_use_vd_d_i, pe_vm_d_i,
++    input logic [31:0] pe_vl_d_i, pe_vstart_d_i,
++    input logic [NrVInsn-1:0] vinsn_running_q_i,
++    input logic [NrPEs-1:0][NrVInsn-1:0] pe_running_q_i,
++    input logic [NrPEs-1:0][NrVInsn-1:0] pe_running_d_i
++  );
++  longint unsigned cycle_q, alloc_q, token_q, done_q, reuse_violation_q;
++  longint unsigned generation_q [0:NrVInsn-1];
++  logic active_q [0:NrVInsn-1];
++  logic [NrPEs-1:0] target_q [0:NrVInsn-1];
++  logic [NrPEs-1:0] running_prev_q [0:NrVInsn-1];
++
++  function automatic longint unsigned make_key(input int unsigned id,
++                                                input longint unsigned gen);
++    make_key = (gen << 16) | id;
++  endfunction
++
++  function automatic logic [NrPEs-1:0] pe_column(
++      input logic [NrPEs-1:0][NrVInsn-1:0] matrix,
++      input int unsigned id);
++    logic [NrPEs-1:0] out;
++    begin
++      out = '0;
++      for (int p = 0; p < NrPEs; p++) out[p] = matrix[p][id];
++      pe_column = out;
++    end
++  endfunction
++
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      cycle_q <= 0; alloc_q <= 0; token_q <= 0; done_q <= 0;
++      reuse_violation_q <= 0;
++      for (int i=0; i<NrVInsn; i++) begin
++        generation_q[i] <= 0; active_q[i] <= 1'b0;
++        target_q[i] <= '0; running_prev_q[i] <= '0;
++      end
++    end else if (window_i) begin
++      int unsigned done_this_cycle;
++      cycle_q <= cycle_q + 1;
++      done_this_cycle = 0;
++
++      // This is the dispatcher-to-sequencer registration signal.  It is
++      // recorded separately from the actual PE issue below because a request
++      // may be registered/stalled before the sequencer can issue it.
++      if (accepted_insn_i) begin
++        token_q <= token_q + 1;
++        $display("ARA_V2_TOKEN_ACCEPT cycle=%0d token_seq=%0d req_valid=%0d req_ready=%0d op=%0d vfu=%0d",
++          cycle_q, token_q, ara_req_valid_i, ara_req_ready_i, req_op_i, req_vfu_i);
++      end
++
++      // Actual architectural ID allocation: pe_req_d is populated by the
++      // main sequencer's issue branch, and the selected ID was free in the
++      // registered global running set.  No lane signal participates here.
++      if (pe_req_valid_d_i && !vinsn_running_q_i[pe_id_d_i]) begin
++        logic [NrPEs-1:0] target;
++        longint unsigned new_gen, key;
++        target = pe_column(pe_running_d_i, pe_id_d_i);
++        new_gen = generation_q[pe_id_d_i] + 1;
++        key = make_key(pe_id_d_i, new_gen);
++        if (active_q[pe_id_d_i]) begin
++          reuse_violation_q <= reuse_violation_q + 1;
++          $display("ARA_V2_ID_REUSE_VIOLATION cycle=%0d id=%0d prior_key=%0d prior_target=%h running_q=%h running_d=%h",
++            cycle_q, pe_id_d_i, make_key(pe_id_d_i, generation_q[pe_id_d_i]), target_q[pe_id_d_i],
++            pe_column(pe_running_q_i, pe_id_d_i), target);
++        end
++        generation_q[pe_id_d_i] <= new_gen;
++        active_q[pe_id_d_i] <= 1'b1;
++        target_q[pe_id_d_i] <= target;
++        running_prev_q[pe_id_d_i] <= target;
++        alloc_q <= alloc_q + 1;
++        $display("ARA_V2_L1_ALLOC cycle=%0d key=%0d id=%0d generation=%0d op=%0d vfu=%0d vs1=%0d vs2=%0d vd=%0d use_vs1=%0d use_vs2=%0d use_vd=%0d vm=%0d vl=%0d vstart=%0d sew=%0d lmul=%0d target_pe=%h pc_join=UNRESOLVED",
++          cycle_q, key, pe_id_d_i, new_gen, pe_op_d_i, pe_vfu_d_i,
++          pe_vs1_d_i, pe_vs2_d_i, pe_vd_d_i, pe_use_vs1_d_i, pe_use_vs2_d_i,
++          pe_use_vd_d_i, pe_vm_d_i, pe_vl_d_i, pe_vstart_d_i, req_sew_i, req_lmul_i, target);
++      end
++
++      // Emit one packed PE x ID matrix each cycle.  PE indices are lane0,
++      // lane1, load, store, mask, slide for the frozen 2-lane configuration.
++      $display("ARA_V2_PE_RUNNING cycle=%0d pe0=%h pe1=%h pe2=%h pe3=%h pe4=%h pe5=%h global=%h",
++        cycle_q, pe_running_q_i[0], pe_running_q_i[1], pe_running_q_i[2],
++        pe_running_q_i[3], pe_running_q_i[4], pe_running_q_i[5], vinsn_running_q_i);
++
++      // A global terminal event is generated only after every PE bit captured
++      // in target_q has cleared in the main sequencer's next-state matrix.
++      for (int i=0; i<NrVInsn; i++) begin
++        if (active_q[i] && (target_q[i] != '0) &&
++            ((pe_column(pe_running_d_i, i) & target_q[i]) == '0) &&
++            !((pe_req_valid_d_i && !vinsn_running_q_i[pe_id_d_i]) && (pe_id_d_i == i))) begin
++          active_q[i] <= 1'b0;
++          done_this_cycle++;
++          $display("ARA_V2_GLOBAL_DONE cycle=%0d key=%0d id=%0d generation=%0d target_pe=%h",
++            cycle_q, make_key(i, generation_q[i]), i, generation_q[i], target_q[i]);
++        end
++      end
++      if (done_this_cycle != 0) done_q <= done_q + done_this_cycle;
++    end
++  end
++
++  final $display("ARA_V2_SUMMARY alloc=%0d global_done=%0d id_reuse_violation=%0d token_accept=%0d window_cycles=%0d",
++    alloc_q, done_q, reuse_violation_q, token_q, cycle_q);
++endmodule
++
++bind ara_sequencer ara_v2_global_identity_observer #(
++  .NrPEs($size(pe_vinsn_running_q)), .NrVInsn($bits(vinsn_running_q)),
++  .IdWidth($bits(vinsn_id_n))
++) i_ara_v2_global_identity_observer (
++  .clk_i(clk_i), .rst_ni(rst_ni),
++  .window_i($root.ara_tb_verilator.dut.runtime_cnt_en_q),
++  .ara_req_valid_i(ara_req_valid_i), .ara_req_ready_i(ara_req_ready_o),
++  .accepted_insn_i(accepted_insn), .next_id_i(vinsn_id_n),
++  .req_op_i(ara_req_i.op), .req_vfu_i(vfu(ara_req_i.op)),
++  .req_vs1_i(ara_req_i.vs1), .req_vs2_i(ara_req_i.vs2), .req_vd_i(ara_req_i.vd),
++  .req_use_vs1_i(ara_req_i.use_vs1), .req_use_vs2_i(ara_req_i.use_vs2),
++  .req_use_vd_i(ara_req_i.use_vd), .req_vm_i(ara_req_i.vm),
++  .req_vl_i(ara_req_i.vl), .req_vstart_i(ara_req_i.vstart),
++  .req_sew_i(ara_req_i.vtype.vsew), .req_lmul_i(ara_req_i.vtype.vlmul),
++  .pe_req_valid_d_i(pe_req_valid_d), .pe_id_d_i(pe_req_d.id),
++  .pe_op_d_i(pe_req_d.op), .pe_vfu_d_i(pe_req_d.vfu),
++  .pe_vs1_d_i(pe_req_d.vs1), .pe_vs2_d_i(pe_req_d.vs2), .pe_vd_d_i(pe_req_d.vd),
++  .pe_use_vs1_d_i(pe_req_d.use_vs1), .pe_use_vs2_d_i(pe_req_d.use_vs2),
++  .pe_use_vd_d_i(pe_req_d.use_vd), .pe_vm_d_i(pe_req_d.vm),
++  .pe_vl_d_i(pe_req_d.vl), .pe_vstart_d_i(pe_req_d.vstart),
++  .vinsn_running_q_i(vinsn_running_q), .pe_running_q_i(pe_vinsn_running_q),
++  .pe_running_d_i(pe_vinsn_running_d)
++);
++`endif
++`ifdef ARA_DYNAMIC_TRACE_V21
++// V2.1 L1 allocation sanity observer.  Architectural identity is defined
++// exclusively by the main sequencer's global running vector edges:
++//   allocation = running_d & ~running_q
++//   completion = running_q & ~running_d
++// pe_req/accepted/lane events are metadata or child observations only.
++module ara_v21_l1_sanity_observer #(
++    parameter int unsigned NrPEs=6,
++    parameter int unsigned NrVInsn=8,
++    parameter int unsigned IdWidth=3
++  ) (
++    input logic clk_i, rst_ni, window_i,
++    input logic [NrVInsn-1:0] vinsn_running_q_i,
++    input logic [NrVInsn-1:0] vinsn_running_d_i,
++    input logic [NrPEs-1:0][NrVInsn-1:0] pe_running_q_i,
++    input logic [NrPEs-1:0][NrVInsn-1:0] pe_running_d_i,
++    input logic pe_req_valid_d_i,
++    input logic [IdWidth-1:0] pe_id_d_i,
++    input logic [7:0] pe_op_d_i, pe_vfu_d_i,
++    input logic [4:0] pe_vs1_d_i, pe_vs2_d_i, pe_vd_d_i,
++    input logic pe_use_vs1_d_i, pe_use_vs2_d_i, pe_use_vd_d_i, pe_vm_d_i,
++    input logic [31:0] pe_vl_d_i, pe_vstart_d_i,
++    input logic [2:0] req_sew_i, req_lmul_i
++  );
++  longint unsigned cycle_q, alloc_q, done_q, reuse_violation_q;
++  longint unsigned generation_q [0:NrVInsn-1];
++  logic active_q [0:NrVInsn-1];
++  logic [NrPEs-1:0] target_q [0:NrVInsn-1];
++
++  function automatic longint unsigned make_key(input int unsigned id,
++                                                input longint unsigned gen);
++    make_key = (gen << 16) | id;
++  endfunction
++
++  function automatic logic [NrPEs-1:0] pe_column(
++      input logic [NrPEs-1:0][NrVInsn-1:0] matrix,
++      input int unsigned id);
++    logic [NrPEs-1:0] out;
++    begin
++      out = '0;
++      for (int p = 0; p < NrPEs; p++) out[p] = matrix[p][id];
++      pe_column = out;
++    end
++  endfunction
++
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      cycle_q <= 0; alloc_q <= 0; done_q <= 0; reuse_violation_q <= 0;
++      for (int i=0; i<NrVInsn; i++) begin
++        generation_q[i] <= 0; active_q[i] <= 1'b0; target_q[i] <= '0;
++      end
++    end else if (window_i) begin
++      int unsigned done_this_cycle;
++      logic [NrVInsn-1:0] rising, falling;
++      cycle_q <= cycle_q + 1;
++      done_this_cycle = 0;
++      rising = vinsn_running_d_i & ~vinsn_running_q_i;
++      falling = vinsn_running_q_i & ~vinsn_running_d_i;
++
++      // Full per-cycle state is intentionally emitted so offline checks can
++      // reproduce every edge and PE lifetime without cycle-proximity joins.
++      $display("ARA_V21_SNAPSHOT cycle=%0d pe_req_valid_d=%0d pe_id_d=%0d pe_op_d=%0d pe_vfu_d=%0d global_q=%h global_d=%h peq0=%h peq1=%h peq2=%h peq3=%h peq4=%h peq5=%h ped0=%h ped1=%h ped2=%h ped3=%h ped4=%h ped5=%h",
++        cycle_q, pe_req_valid_d_i, pe_id_d_i, pe_op_d_i, pe_vfu_d_i,
++        vinsn_running_q_i, vinsn_running_d_i,
++        pe_running_q_i[0], pe_running_q_i[1], pe_running_q_i[2],
++        pe_running_q_i[3], pe_running_q_i[4], pe_running_q_i[5],
++        pe_running_d_i[0], pe_running_d_i[1], pe_running_d_i[2],
++        pe_running_d_i[3], pe_running_d_i[4], pe_running_d_i[5]);
++
++      for (int i=0; i<NrVInsn; i++) begin
++        if (rising[i]) begin
++          logic [NrPEs-1:0] newly_set;
++          longint unsigned new_gen, key;
++          newly_set = pe_column(pe_running_d_i, i) & ~pe_column(pe_running_q_i, i);
++          new_gen = generation_q[i] + 1;
++          key = make_key(i, new_gen);
++          if (active_q[i]) begin
++            reuse_violation_q <= reuse_violation_q + 1;
++            $display("ARA_V21_ID_REUSE_VIOLATION cycle=%0d id=%0d prior_key=%0d prior_target=%h global_q=%h global_d=%h",
++              cycle_q, i, make_key(i, generation_q[i]), target_q[i],
++              vinsn_running_q_i, vinsn_running_d_i);
++          end
++          generation_q[i] <= new_gen;
++          active_q[i] <= 1'b1;
++          target_q[i] <= newly_set;
++          alloc_q <= alloc_q + 1;
++          $display("ARA_V21_L1_ALLOC cycle=%0d key=%0d id=%0d generation=%0d op=%0d vfu=%0d vs1=%0d vs2=%0d vd=%0d use_vs1=%0d use_vs2=%0d use_vd=%0d vm=%0d vl=%0d vstart=%0d sew=%0d lmul=%0d target_pe=%h pe_req_valid_d=%0d",
++            cycle_q, key, i, new_gen, pe_op_d_i, pe_vfu_d_i,
++            pe_vs1_d_i, pe_vs2_d_i, pe_vd_d_i, pe_use_vs1_d_i,
++            pe_use_vs2_d_i, pe_use_vd_d_i, pe_vm_d_i, pe_vl_d_i,
++            pe_vstart_d_i, req_sew_i, req_lmul_i, newly_set, pe_req_valid_d_i);
++        end
++        if (falling[i]) begin
++          if (active_q[i]) begin
++            done_this_cycle++;
++            $display("ARA_V21_GLOBAL_DONE cycle=%0d key=%0d id=%0d generation=%0d target_pe=%h cleared=%h",
++              cycle_q, make_key(i, generation_q[i]), i, generation_q[i],
++              target_q[i], pe_column(pe_running_q_i, i) & ~pe_column(pe_running_d_i, i));
++            active_q[i] <= 1'b0;
++          end else begin
++            $display("ARA_V21_DONE_WITHOUT_ALLOC cycle=%0d id=%0d global_q=%h global_d=%h",
++              cycle_q, i, vinsn_running_q_i, vinsn_running_d_i);
++          end
++        end
++      end
++      if (done_this_cycle != 0) done_q <= done_q + done_this_cycle;
++    end
++  end
++
++  final $display("ARA_V21_SUMMARY alloc=%0d global_done=%0d id_reuse_violation=%0d window_cycles=%0d",
++    alloc_q, done_q, reuse_violation_q, cycle_q);
++endmodule
++
++bind ara_sequencer ara_v21_l1_sanity_observer #(
++  .NrPEs($size(pe_vinsn_running_q)), .NrVInsn($bits(vinsn_running_q)),
++  .IdWidth($bits(vinsn_id_n))
++) i_ara_v21_l1_sanity_observer (
++  .clk_i(clk_i), .rst_ni(rst_ni),
++  .window_i($root.ara_tb_verilator.dut.runtime_cnt_en_q),
++  .vinsn_running_q_i(vinsn_running_q), .vinsn_running_d_i(vinsn_running_d),
++  .pe_running_q_i(pe_vinsn_running_q), .pe_running_d_i(pe_vinsn_running_d),
++  .pe_req_valid_d_i(pe_req_valid_d), .pe_id_d_i(pe_req_d.id),
++  .pe_op_d_i(pe_req_d.op), .pe_vfu_d_i(pe_req_d.vfu),
++  .pe_vs1_d_i(pe_req_d.vs1), .pe_vs2_d_i(pe_req_d.vs2), .pe_vd_d_i(pe_req_d.vd),
++  .pe_use_vs1_d_i(pe_req_d.use_vs1), .pe_use_vs2_d_i(pe_req_d.use_vs2),
++  .pe_use_vd_d_i(pe_req_d.use_vd), .pe_vm_d_i(pe_req_d.vm),
++  .pe_vl_d_i(pe_req_d.vl), .pe_vstart_d_i(pe_req_d.vstart),
++  .req_sew_i(ara_req_i.vtype.vsew), .req_lmul_i(ara_req_i.vtype.vlmul)
++);
++`endif
++
++`ifdef ARA_DYNAMIC_TRACE_V5_LEGACY
++// V5 identity observer.  This is deliberately observation-only: it shadows
++// Ara's recycled instruction IDs with a per-lane generation and emits a
++// globally unique composite key (lane, generation, Ara ID).  It also records
++// alias/order anomalies instead of silently treating an ID reuse as a new
++// instruction.
++module ara_v5_uid_observer #(
++    parameter int unsigned LaneIdWidth=1,
++    parameter int unsigned IdWidth=1,
++    parameter int unsigned NrVInsn=1
++  ) (
++    input logic clk_i, rst_ni, window_i,
++    input logic [LaneIdWidth-1:0] lane_id_i,
++    input logic pe_req_valid_i, pe_req_ready_i,
++    input logic [IdWidth-1:0] pe_id_i,
++    input logic [7:0] pe_op_i, pe_vfu_i,
++    input logic [4:0] pe_vs1_i, pe_vs2_i, pe_vd_i,
++    input logic pe_use_vs1_i, pe_use_vs2_i, pe_use_vd_i,
++    input logic [31:0] pe_vl_i, pe_vstart_i,
++    input logic [NrVInsn-1:0] mfpu_vinsn_done_i,
++    input logic [NrVInsn-1:0] alu_vinsn_done_i
++  );
++  longint unsigned cycle_q, alloc_q, alias_q, order_q;
++  longint unsigned generation_q [0:NrVInsn-1];
++  logic active_q [0:NrVInsn-1];
++  longint unsigned gid_q [0:NrVInsn-1];
++  function automatic longint unsigned make_gid(input int unsigned id,
++                                                input longint unsigned gen);
++    make_gid = (longint'(lane_id_i) << 48) | (gen << 16) | id;
++  endfunction
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      cycle_q <= 0; alloc_q <= 0; alias_q <= 0; order_q <= 0;
++      for (int i=0; i<NrVInsn; i++) begin
++        generation_q[i] <= 0; active_q[i] <= 1'b0; gid_q[i] <= 0;
++      end
++    end else if (window_i) begin
++      cycle_q <= cycle_q + 1;
++      if (pe_req_valid_i && pe_req_ready_i) begin
++        if (active_q[pe_id_i]) begin
++          alias_q <= alias_q + 1;
++          $display("ARA_V5_UID_ALIAS lane=%0d cycle=%0d id=%0d old_gid=%0d gen=%0d op=%0d vfu=%0d",
++            lane_id_i, cycle_q, pe_id_i, gid_q[pe_id_i], generation_q[pe_id_i], pe_op_i, pe_vfu_i);
++        end else begin
++          generation_q[pe_id_i] <= generation_q[pe_id_i] + 1;
++          gid_q[pe_id_i] <= make_gid(pe_id_i, generation_q[pe_id_i] + 1);
++          active_q[pe_id_i] <= 1'b1;
++          alloc_q <= alloc_q + 1;
++          $display("ARA_V5_ALLOC lane=%0d cycle=%0d gid=%0d id=%0d generation=%0d op=%0d vfu=%0d vs1=%0d vs2=%0d vd=%0d use_vs1=%0d use_vs2=%0d use_vd=%0d vl=%0d vstart=%0d",
++            lane_id_i, cycle_q, make_gid(pe_id_i, generation_q[pe_id_i] + 1),
++            pe_id_i, generation_q[pe_id_i] + 1, pe_op_i, pe_vfu_i, pe_vs1_i,
++            pe_vs2_i, pe_vd_i, pe_use_vs1_i, pe_use_vs2_i, pe_use_vd_i,
++            pe_vl_i, pe_vstart_i);
++        end
++      end
++      for (int i=0; i<NrVInsn; i++) begin
++        if (mfpu_vinsn_done_i[i] || alu_vinsn_done_i[i]) begin
++          if (active_q[i]) begin
++            $display("ARA_V5_RELEASE lane=%0d cycle=%0d gid=%0d id=%0d generation=%0d kind=%0s",
++              lane_id_i, cycle_q, gid_q[i], i, generation_q[i],
++              mfpu_vinsn_done_i[i] ? "MFPU" : "ALU");
++            active_q[i] <= 1'b0;
++          end else begin
++            order_q <= order_q + 1;
++            $display("ARA_V5_RELEASE_WITHOUT_ALLOC lane=%0d cycle=%0d id=%0d kind=%0s",
++              lane_id_i, cycle_q, i, mfpu_vinsn_done_i[i] ? "MFPU" : "ALU");
++          end
++        end
++      end
++    end
++  end
++  final $display("ARA_V5_UID_SUMMARY lane=%0d alloc=%0d alias=%0d release_anomaly=%0d window_cycles=%0d",
++    lane_id_i, alloc_q, alias_q, order_q, cycle_q);
++endmodule
++
++bind lane ara_v5_uid_observer #(
++  .LaneIdWidth($bits(lane_id_i)), .IdWidth($bits(pe_req.id)),
++  .NrVInsn($bits(pe_vinsn_running_i))
++) i_ara_v5_uid_observer (
++  .clk_i(clk_i), .rst_ni(rst_ni),
++  .window_i($root.ara_tb_verilator.dut.runtime_cnt_en_q), .lane_id_i(lane_id_i),
++  .pe_req_valid_i(pe_req_valid_i), .pe_req_ready_i(pe_req_ready_o),
++  .pe_id_i(pe_req.id), .pe_op_i(pe_req.op), .pe_vfu_i(pe_req.vfu),
++  .pe_vs1_i(pe_req.vs1), .pe_vs2_i(pe_req.vs2), .pe_vd_i(pe_req.vd),
++  .pe_use_vs1_i(pe_req.use_vs1), .pe_use_vs2_i(pe_req.use_vs2),
++  .pe_use_vd_i(pe_req.use_vd), .pe_vl_i(pe_req.vl), .pe_vstart_i(pe_req.vstart),
++  .mfpu_vinsn_done_i(mfpu_vinsn_done_o), .alu_vinsn_done_i(alu_vinsn_done_o)
++);
++`endif
++
++`ifdef ARA_DYNAMIC_TRACE_V5
++// Refactored V5 architectural observer.  It is bound at lane_sequencer, after
++// the broadcast synchronisation register.  The external lane ready is not an
++// allocation handshake: the sequencer may intentionally mask a repeated
++// broadcast while the fall-through register remains ready.  The true L1
++// allocation event is the internal VFU admission guarded by vinsn_running.
++module ara_v5_arch_observer #(
++    parameter int unsigned LaneIdWidth=1,
++    parameter int unsigned IdWidth=1,
++    parameter int unsigned NrVInsn=1
++  ) (
++    input logic clk_i, rst_ni, window_i,
++    input logic [LaneIdWidth-1:0] lane_id_i,
++    input logic pe_req_valid_i, pe_req_ready_i,
++    input logic [IdWidth-1:0] pe_id_i,
++    input logic [7:0] pe_op_i, pe_vfu_i,
++    input logic [4:0] pe_vs1_i, pe_vs2_i, pe_vd_i,
++    input logic pe_use_vs1_i, pe_use_vs2_i, pe_use_vd_i,
++    input logic [31:0] pe_vl_i, pe_vstart_i,
++    input logic [NrVInsn-1:0] vinsn_running_i,
++    input logic vfu_operation_valid_i,
++    input logic [IdWidth-1:0] vfu_id_i,
++    input logic [7:0] vfu_op_i, vfu_vfu_i,
++    input logic [NrVInsn-1:0] vinsn_done_i
++  );
++  longint unsigned cycle_q, accept_q, duplicate_q, done_q;
++  longint unsigned generation_q [0:NrVInsn-1];
++  logic active_q [0:NrVInsn-1];
++  longint unsigned gid_q [0:NrVInsn-1];
++  function automatic longint unsigned make_gid(input int unsigned id,
++                                                input longint unsigned gen);
++    make_gid = (longint'(lane_id_i) << 48) | (gen << 16) | id;
++  endfunction
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      cycle_q <= 0; accept_q <= 0; duplicate_q <= 0; done_q <= 0;
++      for (int i=0; i<NrVInsn; i++) begin
++        generation_q[i] <= 0; active_q[i] <= 1'b0; gid_q[i] <= 0;
++      end
++    end else if (window_i) begin
++      cycle_q <= cycle_q + 1;
++      // This is the architectural vector-instruction admission point.  The
++      // vfu_operation_valid pulse is the same event one cycle later in the
++      // sequencer's registered control path, so it is emitted separately.
++      if (vfu_operation_valid_i) begin
++        if (active_q[vfu_id_i]) begin
++          duplicate_q <= duplicate_q + 1;
++          $display("ARA_V5_ARCH_DUPLICATE lane=%0d cycle=%0d id=%0d gid=%0d generation=%0d",
++            lane_id_i, cycle_q, vfu_id_i, gid_q[vfu_id_i], generation_q[vfu_id_i]);
++        end else begin
++          generation_q[vfu_id_i] <= generation_q[vfu_id_i] + 1;
++          gid_q[vfu_id_i] <= make_gid(vfu_id_i, generation_q[vfu_id_i] + 1);
++          active_q[vfu_id_i] <= 1'b1;
++          accept_q <= accept_q + 1;
++          $display("ARA_V5_VINSN_ACCEPT lane=%0d cycle=%0d gid=%0d id=%0d generation=%0d op=%0d vfu=%0d vs1=%0d vs2=%0d vd=%0d use_vs1=%0d use_vs2=%0d use_vd=%0d vl=%0d vstart=%0d",
++            lane_id_i, cycle_q, make_gid(vfu_id_i, generation_q[vfu_id_i] + 1),
++            vfu_id_i, generation_q[vfu_id_i] + 1, vfu_op_i, vfu_vfu_i, pe_vs1_i,
++            pe_vs2_i, pe_vd_i, pe_use_vs1_i, pe_use_vs2_i, pe_use_vd_i,
++            pe_vl_i, pe_vstart_i);
++        end
++      end
++      if (vfu_operation_valid_i)
++        $display("ARA_V5_VFU_ACCEPT lane=%0d cycle=%0d gid=%0d id=%0d op=%0d vfu=%0d",
++          lane_id_i, cycle_q,
++          active_q[vfu_id_i] ? gid_q[vfu_id_i] : make_gid(vfu_id_i, generation_q[vfu_id_i] + 1),
++          vfu_id_i, vfu_op_i, vfu_vfu_i);
++      for (int i=0; i<NrVInsn; i++) begin
++        if (vinsn_done_i[i]) begin
++          done_q <= done_q + 1;
++          if (active_q[i]) begin
++            $display("ARA_V5_VINSN_DONE lane=%0d cycle=%0d gid=%0d id=%0d generation=%0d",
++              lane_id_i, cycle_q, gid_q[i], i, generation_q[i]);
++            active_q[i] <= 1'b0;
++          end else
++            $display("ARA_V5_DONE_UNMATCHED lane=%0d cycle=%0d id=%0d", lane_id_i, cycle_q, i);
++        end
++      end
++    end
++  end
++  final $display("ARA_V5_ARCH_SUMMARY lane=%0d vinsn_accept=%0d duplicate=%0d done=%0d window_cycles=%0d",
++    lane_id_i, accept_q, duplicate_q, done_q, cycle_q);
++endmodule
++
++bind lane_sequencer ara_v5_arch_observer #(
++  .LaneIdWidth($bits(lane_id_i)), .IdWidth($bits(pe_req.id)),
++  .NrVInsn($bits(pe_vinsn_running_i))
++) i_ara_v5_arch_observer (
++  .clk_i(clk_i), .rst_ni(rst_ni),
++  .window_i($root.ara_tb_verilator.dut.runtime_cnt_en_q), .lane_id_i(lane_id_i),
++  .pe_req_valid_i(pe_req_valid), .pe_req_ready_i(pe_req_ready),
++  .pe_id_i(pe_req.id), .pe_op_i(pe_req.op), .pe_vfu_i(pe_req.vfu),
++  .pe_vs1_i(pe_req.vs1), .pe_vs2_i(pe_req.vs2), .pe_vd_i(pe_req.vd),
++  .pe_use_vs1_i(pe_req.use_vs1), .pe_use_vs2_i(pe_req.use_vs2),
++  .pe_use_vd_i(pe_req.use_vd), .pe_vl_i(pe_req.vl), .pe_vstart_i(pe_req.vstart),
++  .vinsn_running_i(vinsn_running_d), .vfu_operation_valid_i(vfu_operation_valid_d),
++  .vfu_id_i(vfu_operation_d.id), .vfu_op_i(vfu_operation_d.op),
++  .vfu_vfu_i(vfu_operation_d.vfu), .vinsn_done_i(vinsn_done_q)
++);
++`endif
++
++`ifdef ARA_DYNAMIC_TRACE_V4
++// V4 dynamic event trace.  This observer records accepted PE instructions and
++// FU-facing accepts with the hardware timing-window cycle and Ara vector
++// instruction id.  It does not drive any DUT signal.  A PC is deliberately
++// not printed: Ara's PE request does not carry the originating PC.
++module ara_dynamic_trace_v4 import ara_pkg::*; #(
++    parameter int unsigned LaneIdWidth=1,
++    parameter int unsigned IdWidth=1,
++    parameter int unsigned NrVInsn=1
++  ) (
++    input logic clk_i, rst_ni, window_i,
++    input logic [LaneIdWidth-1:0] lane_id_i,
++    input logic pe_req_valid_i, pe_req_ready_i,
++    input logic [IdWidth-1:0] pe_id_i,
++    input logic [7:0] pe_op_i, pe_vfu_i,
++    input logic [4:0] pe_vs1_i, pe_vs2_i, pe_vd_i,
++    input logic pe_use_vs1_i, pe_use_vs2_i, pe_use_vd_i, pe_use_vd_op_i,
++    input logic [31:0] pe_vl_i, pe_vstart_i, pe_stride_i,
++    input logic vfu_operation_valid_i,
++    input logic alu_ready_i, mfpu_ready_i,
++    input logic [IdWidth-1:0] vfu_id_i,
++    input logic [7:0] vfu_op_i, vfu_kind_i,
++    input logic mul_pipe_valid_i, mul_pipe_ready_i,
++    input logic [2:0] q_valid_i, q_ready_i, q_issued_i,
++    input logic [2:0][IdWidth-1:0] q_id_i,
++    input logic [2:0][4:0] q_vs_i,
++    input logic [NrVInsn-1:0] mfpu_vinsn_done_i,
++    input logic [NrVInsn-1:0] alu_vinsn_done_i
++  );
++  longint unsigned cycle_q, uid_q;
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      cycle_q <= 0;
++      uid_q <= 0;
++    end else if (window_i) begin
++      cycle_q <= cycle_q + 1;
++      if (pe_req_valid_i && pe_req_ready_i) begin
++        $display("ARA_V4_DISPATCH lane=%0d cycle=%0d uid=%0d id=%0d op=%0d vfu=%0d vs1=%0d vs2=%0d vd=%0d use_vs1=%0d use_vs2=%0d use_vd=%0d use_vd_op=%0d vl=%0d vstart=%0d stride=%0d",
++          lane_id_i, cycle_q, uid_q, pe_id_i, pe_op_i, pe_vfu_i,
++          pe_vs1_i, pe_vs2_i, pe_vd_i, pe_use_vs1_i,
++          pe_use_vs2_i, pe_use_vd_i, pe_use_vd_op_i, pe_vl_i,
++          pe_vstart_i, pe_stride_i);
++        uid_q <= uid_q + 1;
++      end
++      if (vfu_operation_valid_i && alu_ready_i)
++        $display("ARA_V4_FRONTEND lane=%0d cycle=%0d kind=ALU id=%0d op=%0d vfu=%0d",
++          lane_id_i, cycle_q, vfu_id_i, vfu_op_i, vfu_kind_i);
++      if (vfu_operation_valid_i && mfpu_ready_i)
++        $display("ARA_V4_FRONTEND lane=%0d cycle=%0d kind=MFPU id=%0d op=%0d vfu=%0d",
++          lane_id_i, cycle_q, vfu_id_i, vfu_op_i, vfu_kind_i);
++      if (mul_pipe_valid_i && mul_pipe_ready_i)
++        $display("ARA_V4_FU lane=%0d cycle=%0d kind=MFPU_SIMD id=%0d op=%0d",
++          lane_id_i, cycle_q, vfu_id_i, vfu_op_i);
++      for (int q=0; q<3; q++) begin
++        if (q_issued_i[q])
++          $display("ARA_V4_OPERAND lane=%0d cycle=%0d queue=%0d id=%0d vs=%0d request_valid=%0d request_ready=%0d",
++            lane_id_i, cycle_q, q, q_id_i[q], q_vs_i[q], q_valid_i[q], q_ready_i[q]);
++      end
++      for (int i=0; i<NrVInsn; i++) begin
++        if (mfpu_vinsn_done_i[i])
++          $display("ARA_V4_DONE lane=%0d cycle=%0d kind=MFPU id=%0d", lane_id_i, cycle_q, i);
++        if (alu_vinsn_done_i[i])
++          $display("ARA_V4_DONE lane=%0d cycle=%0d kind=ALU id=%0d", lane_id_i, cycle_q, i);
++      end
++    end
++  end
++  final $display("ARA_V4_TRACE_SUMMARY lane=%0d dispatch_uid_count=%0d window_cycles=%0d", lane_id_i, uid_q, cycle_q);
++endmodule
++
++bind lane ara_dynamic_trace_v4 #(
++  .LaneIdWidth($bits(lane_id_i)), .IdWidth($bits(pe_req.id)),
++  .NrVInsn($bits(pe_vinsn_running_i))
++) i_ara_dynamic_trace_v4 (
++  .clk_i(clk_i), .rst_ni(rst_ni),
++  .window_i($root.ara_tb_verilator.dut.runtime_cnt_en_q), .lane_id_i(lane_id_i),
++  .pe_req_valid_i(pe_req_valid_i), .pe_req_ready_i(pe_req_ready_o),
++  .pe_id_i(pe_req.id), .pe_op_i(pe_req.op), .pe_vfu_i(pe_req.vfu),
++  .pe_vs1_i(pe_req.vs1), .pe_vs2_i(pe_req.vs2), .pe_vd_i(pe_req.vd),
++  .pe_use_vs1_i(pe_req.use_vs1), .pe_use_vs2_i(pe_req.use_vs2),
++  .pe_use_vd_i(pe_req.use_vd), .pe_use_vd_op_i(pe_req.use_vd_op),
++  .pe_vl_i(pe_req.vl), .pe_vstart_i(pe_req.vstart), .pe_stride_i(pe_req.stride),
++  .vfu_operation_valid_i(vfu_operation_valid), .alu_ready_i(alu_ready),
++  .mfpu_ready_i(mfpu_ready), .vfu_id_i(vfu_operation.id),
++  .vfu_op_i(vfu_operation.op), .vfu_kind_i(vfu_operation.vfu),
++  .mul_pipe_valid_i(i_vfus.i_vmfpu.vmul_simd_in_valid_q[EW64]),
++  .mul_pipe_ready_i(i_vfus.i_vmfpu.vmul_simd_in_ready[EW64]),
++  .q_valid_i({operand_request_valid[MulFPUC],operand_request_valid[MulFPUB],operand_request_valid[MulFPUA]}),
++  .q_ready_i({operand_request_ready[MulFPUC],operand_request_ready[MulFPUB],operand_request_ready[MulFPUA]}),
++  .q_issued_i({operand_issued[MulFPUC],operand_issued[MulFPUB],operand_issued[MulFPUA]}),
++  .q_id_i({operand_request[MulFPUC].id,operand_request[MulFPUB].id,operand_request[MulFPUA].id}),
++  .q_vs_i({operand_request[MulFPUC].vs,operand_request[MulFPUB].vs,operand_request[MulFPUA].vs}),
++  .mfpu_vinsn_done_i(mfpu_vinsn_done_o), .alu_vinsn_done_i(alu_vinsn_done_o)
++);
++`endif
++
++`ifdef ARA_DYNAMIC_TRACE_V4
++// CVA6-side PC observer.  It supplies the PC that is intentionally absent
++// from Ara's PE request.  It is kept separate from the lane observer; joining
++// the two streams by cycle/op is conservative and is marked partial offline.
++module ara_cva6_pc_trace_v4 (
++    input logic clk_i, rst_ni, window_i,
++    input logic valid_i, ack_i,
++    input logic [63:0] pc_i,
++    input logic [15:0] op_i,
++    input logic [7:0] fu_i
++  );
++  longint unsigned cycle_q;
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) cycle_q <= 0;
++    else if (window_i) begin
++      cycle_q <= cycle_q + 1;
++      if (valid_i && ack_i)
++        $display("ARA_V4_PC cycle=%0d pc=0x%016h op=%0d fu=%0d", cycle_q, pc_i, op_i, fu_i);
++    end
++  end
++endmodule
++
++bind issue_read_operands ara_cva6_pc_trace_v4 i_ara_cva6_pc_trace_v4 (
++  .clk_i(clk_i), .rst_ni(rst_ni),
++  .window_i($root.ara_tb_verilator.dut.runtime_cnt_en_q),
++  .valid_i(issue_instr_valid_i[0]), .ack_i(issue_ack_o[0]),
++  .pc_i(issue_instr_i[0].pc), .op_i(issue_instr_i[0].op), .fu_i(issue_instr_i[0].fu)
++);
++`endif
++
++`ifdef ARA_OPERAND_MONITOR_V4
++module ara_operand_monitor_v4_active import ara_pkg::*; #(
++    parameter int unsigned LaneIdWidth=1, IdWidth=1, NrVInsn=1, NrBanks=1, NrOps=1, NrMasters=1
++  ) (
++    input logic clk_i, rst_ni, window_i,
++    input logic [LaneIdWidth-1:0] lane_id_i,
++    input logic dispatch_valid_i, dispatch_ready_i,
++    input logic [IdWidth-1:0] dispatch_id_i, input ara_op_e dispatch_op_i, input vfu_e dispatch_vfu_i,
++    input logic [2:0] q_cmd_valid_i, q_cmd_accept_i,
++    input logic [2:0][4:0] q_cmd_vs_i, input logic [2:0][IdWidth-1:0] q_cmd_id_i,
++    input logic [2:0][NrVInsn-1:0] q_cmd_hazard_i,
++    input logic [2:0] q_requesting_i, q_scoreboard_stall_i, q_queue_ready_i, q_data_valid_i,
++    input logic [2:0][NrBanks-1:0] q_candidate_i, q_grant_i,
++    input logic [2:0][NrVInsn-1:0] q_meta_hazard_i,
++    input logic mul_active_i, input logic [IdWidth-1:0] mul_id_i,
++    input logic mul_use_vs1_i, mul_use_vs2_i, mul_use_vd_i, mul_use_scalar_i, mul_swap_i,
++    input logic mul_pipe_ready_i, mul_pipe_valid_i,
++    input logic [NrBanks-1:0][NrOps-1:0] all_candidate_i,
++    input logic [NrBanks-1:0][NrMasters-1:0] all_grant_i,
++    input logic [NrBanks-1:0][4:0] external_candidate_i
++  );
++  typedef enum logic [2:0] {PC_UNKNOWN, PC_LOAD, PC_VMUL, PC_VMULHU, PC_ALU, PC_MASK, PC_OTHER} pc_e;
++  pc_e producer_class_q [0:NrVInsn-1];
++  logic [4:0] source_reg_q [0:2][0:NrVInsn-1];
++  longint unsigned cycles, eligible_mul, eligible_mul_operand_unavailable, mul_accept, mul_input_block;
++  longint unsigned needed[0:2], available[0:2], unavailable[0:2], producer_pending[0:2];
++  longint unsigned no_candidate[0:2], vrf_denied[0:2], transport_pending[0:2], fu_not_ready[0:2];
++  longint unsigned pending_load, pending_vmul, pending_vmulhu, pending_alu, pending_mask, pending_unknown;
++  longint unsigned raw_scoreboard_stall, raw_candidate, raw_grant, raw_candidate_denied, raw_queue_no_credit;
++  longint unsigned vrf_candidates, vrf_grants, vrf_denials, vrf_bank_conflict, vrf_read_write_conflict;
++  longint unsigned missing_by_reg[0:2][0:31];
++  logic [2:0] source_needed;
++  always_comb begin
++    source_needed='0;
++    source_needed[0]=mul_use_vs1_i && !mul_use_scalar_i;
++    source_needed[1]=mul_swap_i ? mul_use_vd_i : mul_use_vs2_i;
++    source_needed[2]=mul_swap_i ? mul_use_vs2_i : mul_use_vd_i;
++  end
++  function automatic pc_e dispatch_class(input ara_op_e op, input vfu_e vfu);
++    if (vfu==VFU_LoadUnit) dispatch_class=PC_LOAD;
++    else if (op==VMUL) dispatch_class=PC_VMUL;
++    else if (op==VMULHU) dispatch_class=PC_VMULHU;
++    else if (vfu==VFU_Alu) dispatch_class=PC_ALU;
++    else if (vfu==VFU_MaskUnit) dispatch_class=PC_MASK;
++    else dispatch_class=PC_OTHER;
++  endfunction
++  function automatic pc_e hazard_class(input logic [NrVInsn-1:0] h);
++    pc_e answer; answer=PC_UNKNOWN;
++    for (int t=0;t<NrVInsn;t++) if (h[t]) answer=producer_class_q[t];
++    return answer;
++  endfunction
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      cycles<=0; eligible_mul<=0; eligible_mul_operand_unavailable<=0; mul_accept<=0; mul_input_block<=0;
++      pending_load<=0; pending_vmul<=0; pending_vmulhu<=0; pending_alu<=0; pending_mask<=0; pending_unknown<=0;
++      raw_scoreboard_stall<=0; raw_candidate<=0; raw_grant<=0; raw_candidate_denied<=0; raw_queue_no_credit<=0;
++      vrf_candidates<=0; vrf_grants<=0; vrf_denials<=0; vrf_bank_conflict<=0; vrf_read_write_conflict<=0;
++      for (int s=0;s<3;s++) begin
++        needed[s]<=0; available[s]<=0; unavailable[s]<=0; producer_pending[s]<=0; no_candidate[s]<=0;
++        vrf_denied[s]<=0; transport_pending[s]<=0; fu_not_ready[s]<=0;
++        for (int r=0;r<32;r++) missing_by_reg[s][r]<=0;
++        for (int id=0;id<NrVInsn;id++) source_reg_q[s][id]<='0;
++      end
++      for (int id=0;id<NrVInsn;id++) producer_class_q[id]<=PC_UNKNOWN;
++    end else begin
++      if (dispatch_valid_i && dispatch_ready_i) producer_class_q[dispatch_id_i]<=dispatch_class(dispatch_op_i,dispatch_vfu_i);
++      for (int s=0;s<3;s++) if (q_cmd_valid_i[s] && q_cmd_accept_i[s]) source_reg_q[s][q_cmd_id_i[s]]<=q_cmd_vs_i[s];
++      if (window_i) begin
++        cycles<=cycles+1;
++        for (int b=0;b<NrBanks;b++) begin
++          vrf_candidates<=vrf_candidates+$countones(all_candidate_i[b]);
++          // The round-robin arbiter can expose a default grant even when its
++          // master has no request.  Count a grant only when it corresponds to
++          // an actual operand-queue candidate; otherwise grants can exceed
++          // candidates and are not a meaningful contention statistic.
++          vrf_grants<=vrf_grants+$countones(all_candidate_i[b] & all_grant_i[b][NrOps-1:0]);
++          vrf_denials<=vrf_denials+$countones(all_candidate_i[b] & ~all_grant_i[b][NrOps-1:0]);
++          if ($countones(all_candidate_i[b])>1) vrf_bank_conflict<=vrf_bank_conflict+1;
++          if ((|all_candidate_i[b]) && (|external_candidate_i[b])) vrf_read_write_conflict<=vrf_read_write_conflict+1;
++        end
++        if (mul_pipe_valid_i && mul_pipe_ready_i) mul_accept<=mul_accept+1;
++        if (mul_pipe_valid_i && !mul_pipe_ready_i) mul_input_block<=mul_input_block+1;
++        if (mul_active_i) begin
++          logic any_unavailable; any_unavailable=0; eligible_mul<=eligible_mul+1;
++          for (int s=0;s<3;s++) if (source_needed[s]) begin
++            needed[s]<=needed[s]+1;
++            if (q_data_valid_i[s]) begin available[s]<=available[s]+1; if (!mul_pipe_ready_i) fu_not_ready[s]<=fu_not_ready[s]+1; end
++            else begin
++              pc_e pclass; any_unavailable=1; unavailable[s]<=unavailable[s]+1;
++              missing_by_reg[s][source_reg_q[s][mul_id_i]]<=missing_by_reg[s][source_reg_q[s][mul_id_i]]+1;
++              raw_scoreboard_stall<=raw_scoreboard_stall+q_scoreboard_stall_i[s]; raw_candidate<=raw_candidate+(|q_candidate_i[s]);
++              raw_grant<=raw_grant+(|q_grant_i[s]); raw_candidate_denied<=raw_candidate_denied+((|q_candidate_i[s]) && !(|q_grant_i[s]));
++              raw_queue_no_credit<=raw_queue_no_credit+(q_requesting_i[s] && !q_queue_ready_i[s]);
++              if (q_scoreboard_stall_i[s]) begin
++                producer_pending[s]<=producer_pending[s]+1; pclass=hazard_class(q_meta_hazard_i[s]);
++                case(pclass)
++                  PC_LOAD: pending_load<=pending_load+1; PC_VMUL: pending_vmul<=pending_vmul+1;
++                  PC_VMULHU: pending_vmulhu<=pending_vmulhu+1; PC_ALU: pending_alu<=pending_alu+1;
++                  PC_MASK: pending_mask<=pending_mask+1; default: pending_unknown<=pending_unknown+1;
++                endcase
++              end else if (!(|q_candidate_i[s])) no_candidate[s]<=no_candidate[s]+1;
++              else if (!(|q_grant_i[s])) vrf_denied[s]<=vrf_denied[s]+1;
++              else transport_pending[s]<=transport_pending[s]+1;
++            end
++          end
++          if (any_unavailable) eligible_mul_operand_unavailable<=eligible_mul_operand_unavailable+1;
++        end
++      end
++    end
++  end
++  final begin
++    $display("ARA_OPV4 lane=%0d cycles=%0d eligible_mul=%0d eligible_mul_operand_unavailable=%0d mul_accept=%0d mul_input_block=%0d vrf_candidates=%0d vrf_grants=%0d vrf_denials=%0d vrf_bank_conflict=%0d vrf_read_write_conflict=%0d raw_scoreboard_stall=%0d raw_candidate=%0d raw_grant=%0d raw_candidate_denied=%0d raw_queue_no_credit=%0d pending_load=%0d pending_vmul=%0d pending_vmulhu=%0d pending_alu=%0d pending_mask=%0d pending_unknown=%0d",lane_id_i,cycles,eligible_mul,eligible_mul_operand_unavailable,mul_accept,mul_input_block,vrf_candidates,vrf_grants,vrf_denials,vrf_bank_conflict,vrf_read_write_conflict,raw_scoreboard_stall,raw_candidate,raw_grant,raw_candidate_denied,raw_queue_no_credit,pending_load,pending_vmul,pending_vmulhu,pending_alu,pending_mask,pending_unknown);
++    for (int s=0;s<3;s++) begin
++      $display("ARA_OPV4_SRC lane=%0d source=%0d needed=%0d available=%0d unavailable=%0d producer_pending=%0d no_vrf_candidate=%0d vrf_denied=%0d transport_pending=%0d fu_not_ready=%0d",lane_id_i,s,needed[s],available[s],unavailable[s],producer_pending[s],no_candidate[s],vrf_denied[s],transport_pending[s],fu_not_ready[s]);
++      for (int r=0;r<32;r++) if (missing_by_reg[s][r]!=0) $display("ARA_OPV4_REG lane=%0d source=%0d reg=%0d unavailable=%0d",lane_id_i,s,r,missing_by_reg[s][r]);
++    end
++  end
++endmodule
++bind lane ara_operand_monitor_v4_active #(
++  .LaneIdWidth($bits(lane_id_i)),.IdWidth($clog2($bits(pe_vinsn_running_i))),.NrVInsn($bits(pe_vinsn_running_i)),.NrBanks($bits(vrf_req)),.NrOps(9),.NrMasters(14)
++) i_ara_operand_monitor_v4_active (
++  .clk_i(clk_i),.rst_ni(rst_ni),.window_i($root.ara_tb_verilator.dut.runtime_cnt_en_q),.lane_id_i(lane_id_i),.dispatch_valid_i(pe_req_valid_i),.dispatch_ready_i(pe_req_ready_o),.dispatch_id_i(pe_req.id),.dispatch_op_i(pe_req.op),.dispatch_vfu_i(pe_req.vfu),
++  .q_cmd_valid_i({operand_request_valid[MulFPUC],operand_request_valid[MulFPUB],operand_request_valid[MulFPUA]}),.q_cmd_accept_i({operand_request_ready[MulFPUC],operand_request_ready[MulFPUB],operand_request_ready[MulFPUA]}),.q_cmd_vs_i({operand_request[MulFPUC].vs,operand_request[MulFPUB].vs,operand_request[MulFPUA].vs}),.q_cmd_id_i({operand_request[MulFPUC].id,operand_request[MulFPUB].id,operand_request[MulFPUA].id}),.q_cmd_hazard_i({operand_request[MulFPUC].hazard,operand_request[MulFPUB].hazard,operand_request[MulFPUA].hazard}),
++  .q_requesting_i({i_operand_requester.gen_operand_requester[MulFPUC].state_q,i_operand_requester.gen_operand_requester[MulFPUB].state_q,i_operand_requester.gen_operand_requester[MulFPUA].state_q}),.q_scoreboard_stall_i({i_operand_requester.gen_operand_requester[MulFPUC].stall,i_operand_requester.gen_operand_requester[MulFPUB].stall,i_operand_requester.gen_operand_requester[MulFPUA].stall}),.q_queue_ready_i({operand_queue_ready[MulFPUC],operand_queue_ready[MulFPUB],operand_queue_ready[MulFPUA]}),.q_data_valid_i({mfpu_operand_valid[2],mfpu_operand_valid[1],mfpu_operand_valid[0]}),.q_candidate_i({i_operand_requester.lane_operand_req_transposed[MulFPUC],i_operand_requester.lane_operand_req_transposed[MulFPUB],i_operand_requester.lane_operand_req_transposed[MulFPUA]}),.q_grant_i({i_operand_requester.gen_operand_requester[MulFPUC].operand_requester_gnt,i_operand_requester.gen_operand_requester[MulFPUB].operand_requester_gnt,i_operand_requester.gen_operand_requester[MulFPUA].operand_requester_gnt}),.q_meta_hazard_i({i_operand_requester.gen_operand_requester[MulFPUC].requester_metadata_q.hazard,i_operand_requester.gen_operand_requester[MulFPUB].requester_metadata_q.hazard,i_operand_requester.gen_operand_requester[MulFPUA].requester_metadata_q.hazard}),
++  .mul_active_i(i_vfus.i_vmfpu.vinsn_issue_mul && i_vfus.i_vmfpu.vinsn_issue_q_valid && (i_vfus.i_vmfpu.issue_cnt_q!='0) && !i_vfus.i_vmfpu.latency_stall),.mul_id_i(i_vfus.i_vmfpu.vinsn_issue_q.id),.mul_use_vs1_i(i_vfus.i_vmfpu.vinsn_issue_q.use_vs1),.mul_use_vs2_i(i_vfus.i_vmfpu.vinsn_issue_q.use_vs2),.mul_use_vd_i(i_vfus.i_vmfpu.vinsn_issue_q.use_vd_op),.mul_use_scalar_i(i_vfus.i_vmfpu.vinsn_issue_q.use_scalar_op),.mul_swap_i(i_vfus.i_vmfpu.vinsn_issue_q.swap_vs2_vd_op),.mul_pipe_ready_i(i_vfus.i_vmfpu.vmul_simd_in_ready[EW64]),.mul_pipe_valid_i(i_vfus.i_vmfpu.vmul_simd_in_valid_q[EW64]),.all_candidate_i(i_operand_requester.lane_operand_req),.all_grant_i(i_operand_requester.operand_gnt),.external_candidate_i(i_operand_requester.ext_operand_req)
++);
++`endif
++`include "tb/ara_ntt_hw_closure_v1.sv"
++`include "tb/ara_ntt_dependency_closure_v1.sv"
+diff --git a/hardware/tb/verilator/ara_tb.cpp b/hardware/tb/verilator/ara_tb.cpp
+index 6f27c68..0131131 100644
+--- a/hardware/tb/verilator/ara_tb.cpp
++++ b/hardware/tb/verilator/ara_tb.cpp
+@@ -24,7 +24,10 @@ int main(int argc, char **argv) {
+                  VerilatorSimCtrlFlags::ResetPolarityNegative);
+ 
+   // Initialize the DRAM
+-  MemAreaLoc l2_mem = {.base=0x80000000, .size=0x00100000};
++  // Match the 32 MiB L2 address range used by ara_soc and the app linker.
++  // The previous 1 MiB limit was sufficient for small apps but rejected the
++  // N=4096 FastKS-direct working set while loading the ELF.
++  MemAreaLoc l2_mem = {.base=0x80000000, .size=0x02000000};
+   memutil.RegisterMemoryArea(
+                              "ram", "TOP.ara_tb_verilator.dut.i_ara_soc.i_dram", 64*NR_LANES/2, &l2_mem);
+   simctrl.RegisterExtension(&memutil);

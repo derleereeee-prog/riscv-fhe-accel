@@ -1,0 +1,7 @@
+step	family_or_path	operation	files	bytes	result	notes
+PREFLIGHT	gem5-model/	identity and dirty-state audit	3 source files + root Git object IDs	N/A	PASS	canonical source; no source mutation
+PREFLIGHT	gem5-results/; m5out/; results/; nested m5out	family inventory and provenance audit	all classified families	N/A	PASS	no unclassified gem5 family
+WRAPPER	tools/gem5/run_gem5.sh	create current check/run wrapper	1	new	PASS	--check passed; no simulation executed
+MIGRATION	G01-G17	archive consolidation	0	0	DEFERRED	no family met both closed-boundary and safe taxonomy/current-writer conditions
+DELETE	all provenance-required families	delete	0	0	PASS	no provenance-partial or orphan evidence deleted
+VALIDATION	protected roots	post-audit existence check	all protected roots present	unchanged	PASS	gem5-model, gem5-results, m5out, results retained

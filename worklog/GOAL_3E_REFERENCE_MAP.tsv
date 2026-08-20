@@ -1,0 +1,4 @@
+root	content	file_count	bytes	current_writer	current_reader_coupling	collision	path_status	decision
+ISA_reference	RVV ISA notes and nested riscv-vector-primer	104	11372354	0	0 executable; internal relative links only	0 content collisions	links resolve in place	MIGRATE_TO_REFERENCES_ISA
+paper	IEEE LaTeX draft	1	10255	UNRESOLVED_CURRENT_WRITER_PRESERVE	paper workflow not evidenced	0	standalone draft; no path rewrite proven	SUPERSEDED_PRESERVE
+reference-paper	literature notes and ARV-Q paper	6	10731474	0	0 current executable readers; historical metadata only	0 content collisions	standalone literature files	MIGRATE_TO_REFERENCES_PAPERS

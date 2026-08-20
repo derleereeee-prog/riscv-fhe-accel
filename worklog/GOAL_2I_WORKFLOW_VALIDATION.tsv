@@ -1,0 +1,9 @@
+check	command_or_path	result	notes
+runner_exists	external_repos/ara/apps/fhe_ntt_openfhe_n4096/run_active.sh	PASS	executable current development runner
+runner_help	run_active.sh --help	PASS	CLI documents --check/--build/--run
+runner_check	run_active.sh --check --run-id audit_l2	PASS	L2_BUILD_VALIDATED; no historical writes
+output_path	runs/development/ntt_n4096/<run-id>	PASS	separate development output tree
+old_tree_writer_scan	research/ara_ntt_final_closeout/scripts/run_all.sh	HISTORICAL_ONLY	writer remains frozen and is not current tooling
+active_source_hash_print	run_active.sh --check	PASS	prints main/kernel/data hashes, config, compiler
+absolute_path_scan	current runner and current navigation	PASS	no machine-absolute live path
+historical_replay	NONE	NO	Goal forbids performance replay

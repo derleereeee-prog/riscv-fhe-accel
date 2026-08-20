@@ -1,0 +1,2 @@
+subject	tracked_dirty_preserved	unique_untracked_preserved	source_like_unresolved	current_readers_writers	unique_commit	archive_coverage	ntt_relation	moddown_relation	mac_relation	polymac_relation	barrett_roofline_relation	observer_rtl_relation	deletion_ready	blocking_reason	next_action	status
+.worktrees/ara-roofline-v2-baseline	YES	YES	0	0	NO	YES	CLOSED	CLOSED	CLOSED	CLOSED	CLOSED	CLOSED	YES	NONE	A future goal may remove only via git worktree remove; do not delete in 3G.1	PASS

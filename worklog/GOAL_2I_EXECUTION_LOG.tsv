@@ -1,0 +1,8 @@
+step	operation	source	target	pre_hash	post_hash	result	timestamp	notes
+PREFLIGHT	writer audit	research/ara_ntt_final_closeout	current workflow	NA	NA	PASS	2026-08-18T00:30:00+08:00	current writer isolated; historical run_all retained
+WORKFLOW	create current runner	external_repos/ara/apps/fhe_ntt_openfhe_n4096/run_active.sh	runs/development/ntt_n4096/<run-id>	NA	created	PASS	2026-08-18T00:30:00+08:00	--check/--build/--run; no historical output path
+WORKFLOW_VALIDATE	L2 check	current runner	development output resolution	NA	NA	PASS	2026-08-18T00:30:00+08:00	make -n and path checks passed
+STAGE_COPY	copy full approved bundle	research/ara_ntt_final_closeout	archives/phase/2026-08-15/ntt_closeout/experiment	NA	NA	PASS	2026-08-18T00:30:00+08:00	162 files; __pycache__ excluded
+REFERENCE_REWRITE	update archive report links	archive README/AUDIT	archive experiment paths	NA	NA	PASS	2026-08-18T00:30:00+08:00	approved portable links only
+ARCHIVE_VALIDATE	verify frozen bundle	archive experiment	archive experiment	NA	NA	PASS	2026-08-18T00:30:00+08:00	verify_closeout PASS; H4/BEST hash relation intact
+REMOVE_SOURCE	delete approved old evidence components	research/ara_ntt_final_closeout	archive experiment	NA	NA	PASS	2026-08-18T00:30:00+08:00	old evidence files removed; excluded generated caches retained if present

@@ -1,0 +1,7 @@
+script_or_family	role	writer_or_reader	canonical_successor	future_action	evidence
+pmul/Makefile run_bench* 	LEGACY_WORKFLOW	OUTPUT_WRITER -> pmul/m5out	tools/gem5/run_gem5.sh	retain until reproduction checkpoint	gem5 path hardcoded
+automorph/Makefile run* 	LEGACY_WORKFLOW	OUTPUT_WRITER -> automorph/m5out	tools/gem5/run_gem5.sh	retain until reproduction checkpoint	gem5 path hardcoded
+benchmark/Makefile	CURRENT_UTILITY + LEGACY_WORKFLOW	BUILD_READER and legacy output targets	tools/openfhe/env.sh + tools/gem5/run_gem5.sh	SPLIT_AFTER_CHECKPOINT	current OpenFHE readers confirmed
+hardware_baseline/scripts/*.sh	HISTORICAL_TOOL	OUTPUT_WRITER -> hardware_baseline/logs	Ara apps/hardware current recipes	retain as historical orchestration	date-stamped run dirs and Ara paths
+root scripts/	SUPERSEDED	NONE	NONE	KEEP_ROOT_ACTIVE	empty directory; no files to classify
+worklog/rebuild/*.sh	CURRENT_UTILITY	manifest/index generation	worklog rebuild tooling	KEEP_ROOT_ACTIVE	supports evidence indexing; not root scripts

@@ -1,0 +1,10 @@
+family_id	current_location	future_target	eligibility	current_writer	critical_provenance	inbound_references	planned_action	status	reason
+G01	gem5-results/	archives/historical/gem5/neural_net_small/	NO	NO	logs, binaries, model path	legacy reports/maps	KEEP until source identity closure	DEFER	no existing taxonomy authorization
+G02	logs/gem5_*.log	archives/historical/gem5/software_kernels/	NO	NO	logs and commands	reports/worklog	KEEP in place	DEFER	root logs mixed with other historical logs
+G03	m5out/	archives/historical/gem5/default_m5out/	NO	YES	config/stats only	reports/Makefiles	decouple writers first	BLOCKED	current legacy writers
+G04-G07	results/cfg1..cfg4/	archives/historical/gem5/config_families/	NO	NO	config/stats	worklog/docs	KEEP in place	DEFER	producer/workload absent
+G08	results/gem5_sensitivity_20260711/	archives/historical/gem5/sensitivity_20260711/	NO	NO	README/config/stats	gap reports	KEEP in place	DEFER	source snapshot absent
+G09	results/gem5_sensitivity_20260712/	archives/historical/gem5/sensitivity_20260712/	NO	NO	config/stats	NTT reports	KEEP in place	DEFER	command binding absent
+G10	results/pre_extension_baseline_2026_07/	archives/phase/2026-07-07_to_07-12/gem5/pre_extension/	NO	NO	commands/logs/stats	baseline reports	KEEP in place	DEFER	source snapshot absent; phase target plausible but not authorized
+G11	automorph/results/bench_20260521_221222.txt	archives/phase/2026-05-21_to_06-17/gem5/automorph/	NO	NO	commit/log/command	automorph report	KEEP in place	DEFER	phase taxonomy does not exist; do not invent
+G12-G17	component m5out/build outputs	per-component archive or cleanup	NO	CURRENT/BUILD	config/stats	component reports	Goal 3B/3D after writer split	DEFER	current writers or generated cleanup outside Goal3C

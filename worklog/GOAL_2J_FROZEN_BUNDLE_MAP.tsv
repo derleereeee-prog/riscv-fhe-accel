@@ -1,0 +1,5 @@
+root	file_count	size	canonical_result	ownership	current_writer	archive_readiness	blocking_reason	notes
+research/poly_mac/	124	3.2M	archives/phase/2026-07-13_to_07-18/poly_mac/STAGE_CONCLUSIONS.md	FROZEN_HISTORICAL_EVIDENCE	0	READY_FOR_LATER_BUNDLE_MIGRATION	NONE	logs, traces, CSV, ELF, dumps, scripts and supporting reports retained
+archives/phase/2026-07-13_to_07-18/poly_mac/STAGE_CONCLUSIONS.md	1	canonical conclusion	self	FROZEN_CANONICAL_RESULT	0	ALREADY_ARCHIVED	NONE	no duplicate conclusion created
+research/poly_mac/scripts/	2	phase runners	N/A	FROZEN_RUNNER	0	READY_FOR_LATER_BUNDLE_MIGRATION	NONE	historical scripts retained; current runner is external app
+research/poly_mac/logs/	multiple	historical logs/traces	N/A	FROZEN_EVIDENCE	0	READY_FOR_LATER_BUNDLE_MIGRATION	NONE	no deletion or cleanup performed

@@ -1,0 +1,9 @@
+family_id	path	size	sha256	producer	recipe	current_readers	current_writers	rebuild_validation	delete_authorized
+G15	example-ofhe-app/build/m5out/citations.bib	5095	247d2a1ea9bf2e69ac4739f38193453939204c79e4b121bb22fb6c97563728fc	CMake build	make -n neural-net-small	0	0	PASS	YES
+G15	example-ofhe-app/build/m5out/config.ini	33191	eca7cbedb18d7f98129cffedaf332a8529173b4670e4010732de44ca99fa9845	CMake build	make -n neural-net-small	0	0	PASS	YES
+G15	example-ofhe-app/build/m5out/config.json	89072	6dc4e064feebb2fd91471bf86445e231da33d98ecde3ba009dcbe57e1b2902b9	CMake build	make -n neural-net-small	0	0	PASS	YES
+G15	example-ofhe-app/build/m5out/stats.txt	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	CMake build	make -n neural-net-small	0	0	PASS	YES
+G16	example-ofhe-app/build-scalar/m5out/citations.bib	5095	247d2a1ea9bf2e69ac4739f38193453939204c79e4b121bb22fb6c97563728fc	CMake build	make -n neural-net-small	0	0	PASS	YES
+G16	example-ofhe-app/build-scalar/m5out/config.ini	33205	b1f7425ed8bc8b9bb2de20a09baf7bed63a74b890442573bc6ae7c2cc56bc780	CMake build	make -n neural-net-small	0	0	PASS	YES
+G16	example-ofhe-app/build-scalar/m5out/config.json	89086	4e60274863222ea620cb72df8ec6461d750f434349a54f34bb5ce9ce7a0f9c4c	CMake build	make -n neural-net-small	0	0	PASS	YES
+G16	example-ofhe-app/build-scalar/m5out/stats.txt	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	CMake build	make -n neural-net-small	0	0	PASS	YES

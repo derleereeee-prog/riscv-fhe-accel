@@ -1,0 +1,15 @@
+blocker_id	scope	condition	evidence	impact	resolution_goal	status
+B3A-WT	.worktrees	24.97GB detached worktree collection has mixed active/historical state	du and worktree inventory; no blanket deletion authority	blocks root consolidation	Goal 3C	OPEN
+B3A-GEM5	gem5-model/gem5-results/results/m5out	producer, revision, config closure incomplete	gem5-model has no nested .git; result files are sparse	blocks archive/delete decision	Goal 3C	OPEN
+B3A-INSTALL	openfhe-install*	four prefixes have overlapping consumers and compiler roles	CMake target files plus benchmark/decomp/example references	blocks consolidation/deletion	Goal 3D	OPEN
+B3A-BENCH	benchmark	mixed source, data, build and m5out outputs	124 files; tfhe_data/build/m5out coexist	blocks single disposition	Goal 3B	OPEN
+B3A-HWBASE	hardware_baseline	active scripts coexist with historical logs/reports	217 files; scripts and logs present	blocks archive of root	Goal 3B	OPEN
+B3A-LEGACY-SRC	automorph/decomp/ntt/pmul	standalone source responsibility vs promoted Ara apps not fully resolved	Makefiles, source files, and docs still reference them	blocks source consolidation	Goal 3E	OPEN
+B3A-DATA	data/logs/results/m5out/trace_hart_0.dasm	several generated families lack complete producer/config closure	root generated artifacts and historical scripts	blocks cleanup	Goal 3B/3C	OPEN
+B3A-REF	ISA_reference/reference-paper/paper	live links/citation dependencies need final target validation	references are read-only but scattered	blocks physical reference move	Goal 3E	OPEN
+B3A-DOCS	root planning documents	current vs historical status mixed	TODO/schedule/reorganization plans	blocks document consolidation	Goal 3E	OPEN
+B3A-VENV	.venv-ara/.venv-roofline	rebuild exact dependency lock and current consumers not recorded in Goal3A	Goal 3B reproduced both package sets; .venv-ara current scripts require existing path, Roofline environment had no current path reader	blocks .venv-ara deletion only	Goal 3B	PARTIALLY_CLOSED; .venv-ara retained
+B3A-CONTAM	.contam_bak	backup provenance has not been independently validated	four backup files	blocks deletion	Goal 3B	OPEN
+B3A-LEDGER	Barrett ledger	role is evidence/provenance, not current source	root XLSX and sidecar	blocks direct deletion	Goal 3E	OPEN
+B3A-EXAMPLE	example-ofhe-app	smoke-test role vs historical example not singular	source plus build/build-scalar and m5out	blocks relocation	Goal 3B/3E	OPEN
+B3A-TRACE	trace_hart_0.dasm	producer/config binding not present at root	9.9MB standalone trace	blocks deletion/archive finalization	Goal 3B	OPEN

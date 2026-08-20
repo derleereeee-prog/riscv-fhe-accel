@@ -1,0 +1,4 @@
+path	residual_type	reader	writer	producer_known	unique_provenance	decision	reason
+scripts/	EMPTY_DIRECTORY	0	0	N/A	0	REMOVED	Goal 3E confirmed empty and superseded
+example-ofhe-app/build/	SAFE_REBUILDABLE_CANDIDATE	0	0	PARTIAL	0	KEEP	CMake CMP0004 closure not proven; no deletion
+example-ofhe-app/build-scalar/	SAFE_REBUILDABLE_CANDIDATE	0	0	PARTIAL	0	KEEP	CMake CMP0004 closure not proven; no deletion

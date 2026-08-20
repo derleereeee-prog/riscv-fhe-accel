@@ -1,0 +1,5 @@
+consumer	old_path	new_path	classification	rewrite_applied	result	notes
+tools/openfhe/env.sh	openfhe-install*	NONE	CURRENT_LIVE_REFERENCE	NO	PRESERVED	relocation guard failed; resolver intentionally unchanged
+standalone/benchmark/Makefile	openfhe-install*	NONE	CURRENT_LIVE_REFERENCE	NO	PRESERVED	relocation guard failed; Makefile intentionally unchanged
+standalone/kernels/decomp/Makefile	openfhe-install	NONE	CURRENT_LIVE_REFERENCE	NO	PRESERVED	relocation guard failed; Makefile intentionally unchanged
+tools/openfhe/check_prefix.sh	openfhe-install	NONE	CURRENT_LIVE_REFERENCE	NO	PRESERVED	relocation guard failed; checker intentionally unchanged

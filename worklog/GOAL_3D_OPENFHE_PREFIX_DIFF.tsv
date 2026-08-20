@@ -1,0 +1,7 @@
+comparison_id	prefix_a	prefix_b	artifact	result	evidence
+D01	openfhe-install	openfhe-install-baseline	OpenFHEConfig.cmake	DIFFERENT_FLAGS	baseline adds OPENFHE_DISABLE_EVALMULT_FUSED
+D02	openfhe-install	openfhe-install-clang18	OpenFHEConfig.cmake	FUNCTIONAL_FLAGS_MATCH	both rv64gcv/static/backend4; paths differ
+D03	openfhe-install	openfhe-install-clang18	static libraries	BINARY_DIFFERENT	core/pke/binfhe SHA256 differ; 362 vs 359 files
+D04	openfhe-install	openfhe-install-purescalar	OpenFHEConfig.cmake	DIFFERENT_VECTOR_ISA	rv64gcv versus rv64gc
+D05	openfhe-install-baseline	openfhe-install-purescalar	OpenFHEConfig.cmake	DIFFERENT_VECTOR_ISA_AND_FEATURE	baseline RVV plus fused-disable versus pure scalar
+D06	openfhe-install-baseline	openfhe-install-clang18	static libraries	BINARY_DIFFERENT	pke SHA256 differs; distinct build products

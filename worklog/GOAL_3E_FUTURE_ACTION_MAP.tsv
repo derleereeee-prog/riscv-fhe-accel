@@ -1,0 +1,12 @@
+root	classification	future_action	blocker_or_condition	next_owner
+ntt	MIXED_ACTIVE_HISTORICAL	ARCHIVE_AFTER_REPRO_CHECKPOINT	standalone and integrated NTT source/output identity not closed	cross-project reproduction checkpoint
+pmul	MIXED_ACTIVE_HISTORICAL	SPLIT_ACTIVE_HISTORICAL	legacy gem5 writer and promoted Barrett/Poly-MAC successors coexist	cross-project reproduction checkpoint
+automorph	MIXED_ACTIVE_HISTORICAL	SPLIT_ACTIVE_HISTORICAL	legacy gem5 writer and current Ara successor coexist	cross-project reproduction checkpoint
+decomp	CURRENT_SUPPORTING_SOURCE	KEEP_ROOT_ACTIVE	benchmark and OpenFHE override readers remain	OpenFHE integration workflow
+benchmark	MIXED_ACTIVE_HISTORICAL	SPLIT_ACTIVE_HISTORICAL	current Makefile consumes three prefixes and legacy gem5 outputs	cross-project reproduction checkpoint
+hardware_baseline	EXPERIMENT_HARNESS	ARCHIVE_AFTER_REPRO_CHECKPOINT	mixed method/report/script/log ownership	Ara baseline reproduction checkpoint
+example-ofhe-app	REFERENCE_IMPLEMENTATION	REFERENCE_ONLY	CMake configure blocked by existing CMP0004 whitespace; build provenance incomplete	OpenFHE smoke validation
+scripts	SUPERSEDED_PRESERVE	KEEP_ROOT_ACTIVE	empty root; no files and no writer	future tooling ownership
+ISA_reference	REFERENCE_ONLY	REFERENCE_ONLY	migration completed to references/isa	references owner
+paper	SUPERSEDED_PRESERVE	KEEP_ROOT_ACTIVE	writer/reader status not proven; preserve without migration	paper workflow owner
+reference-paper	REFERENCE_ONLY	REFERENCE_ONLY	migration completed to references/papers	references owner

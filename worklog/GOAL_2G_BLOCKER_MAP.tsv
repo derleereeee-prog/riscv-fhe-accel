@@ -1,0 +1,6 @@
+blocker_id	bundle_id	issue	exact_path	why_it_blocks_bundle_move	missing_evidence	resolution	scope	status
+B2G-CLOSE-WRITER	B2G-CLOSE	current runner writes old root	research/ara_ntt_final_closeout/scripts/run_all.sh	move breaks current closeout workflow	caller/new runner decision	promote/retarget then re-audit	NTT closeout	OPEN_SCOPED
+B2G-ILP-I4-SOURCE	B2G-ILP	I4 source unavailable	research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/	provenance limitation only	none	retain explicit limitation	NTT ILP	CLOSED_AS_LIMITATION
+B2G-BAR-GAP	B2G-BAR	Candidate S exact relation partial	research/ara_barrett_vminu_correction/runs/v13_candidate_s/	archive must not imply equivalence	compile/source snapshot missing	preserve limitation	Barrett	CLOSED_AS_LIMITATION
+B2G-POLY-MIXED	B2G-POLY	active/frozen mixed	research/poly_mac/	whole move moves current writer	ownership map	split active workspace	Poly-MAC	OPEN_SCOPED
+B2G-ROOF-MIXED	B2G-ROOF	active/generated/history mixed	report/roofline_ara_fhe/	whole move breaks tooling/output ownership	subtree map	split before move	Roofline	OPEN_SCOPED

@@ -1,0 +1,6 @@
+case_id	failure_or_blocker	evidence	classification	recommended_followup
+R03	Initial bounded attempt expired; no-timeout rerun completed	R03 rerun log: forward359329, hw892415, SUCCESS	RESOLVED_EXACT_REPLAY	closed by no-timeout rerun
+R04	Current source rebuild failed post-link because configured llvm-objdump path is missing; archived ELF replay succeeded	R04 build.log; historical replay 33811	EXACT_REPLAY_PASS_FOR_ARCHIVED_ELF	repair toolchain path in separate goal; no source change here
+R05	Current source rebuild failed post-link because configured llvm-objdump path is missing; archived ELF replay succeeded	R05 build.log; historical replay 20147	EXACT_REPLAY_PASS_FOR_ARCHIVED_ELF	repair toolchain path in separate goal; no source change here
+R06	Initial bounded attempt expired; no-timeout rerun completed	R06 rerun log: hw29291, SUCCESS	RESOLVED_FUNCTIONAL_REPLAY	closed by no-timeout rerun
+R08	Initial bounded attempt expired; no-timeout rerun remains active	R08 rerun process and output directory	IN_PROGRESS	wait for natural gem5 completion

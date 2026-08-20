@@ -1,0 +1,7 @@
+check	command_or_entry	result	evidence	notes
+ntt_make_n_all	make -C ntt -n all	PASS	worklog/goal3h_make_ntt.log	no build performed
+pmul_make_n_all	make -C pmul -n all	PASS	worklog/goal3h_make_pmul.log	no build performed
+automorph_make_n_all	make -C automorph -n all	PASS	worklog/goal3h_make_automorph.log	no build performed
+decomp_make_n_all	make -C decomp -n all	PASS	worklog/goal3h_make_decomp.log	no build performed
+benchmark_make_n_all	make -C benchmark -n all	PASS	worklog/goal3h_make_benchmark.log	no build performed
+benchmark_runner_check	benchmark/run_active.sh --check	PASS	worklog/goal3h_benchmark_runner_check.log	canonical OpenFHE/env and output root printed

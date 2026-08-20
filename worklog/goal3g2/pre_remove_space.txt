@@ -1,0 +1,5 @@
+2026-08-18T18:43:17+08:00
+24971186408	/home/derleere/NTT-RVV-project/.worktrees/ara-roofline-v2-baseline
+54686037922	/home/derleere/NTT-RVV-project
+Filesystem         1B-blocks         Used    Available Use% Mounted on
+/dev/sdd       1081101176832 152325005312 873783816192  15% /

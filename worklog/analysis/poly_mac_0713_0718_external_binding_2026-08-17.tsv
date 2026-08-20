@@ -1,0 +1,17 @@
+# Current external binding; historical identity is not asserted.
+audit_date	kind	size_bytes	mtime	sha256	path	status
+2026-08-17	app_or_elf	0	2026-07-23 21:52:17.753257018 +0800	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	external_repos/ara/apps/fhe_fastks_direct/data.S	UNKNOWN_DO_NOT_DELETE
+2026-08-17	app_or_elf	680	2026-07-23 21:52:17.865250642 +0800	6d72fd48f03b9be7eeea7e2a64fe49086ff700b00cd22151acd78fd7303601a1	external_repos/ara/apps/fhe_fastks_direct/data.S.o	UNKNOWN_DO_NOT_DELETE
+2026-08-17	app_or_elf	7402	2026-07-23 21:32:56.798212735 +0800	f26c26ed25d0d854ac07bf2d73180eac14c90583d0595fb8e5263ef0792127a3	external_repos/ara/apps/fhe_fastks_direct/kernel/fastks_direct.c	UNKNOWN_DO_NOT_DELETE
+2026-08-17	app_or_elf	6248	2026-07-23 21:52:18.049583408 +0800	ec2cdec0e7cdb5793b875be5cbb00cd8dd46c1ae612c71230da4fca510611832	external_repos/ara/apps/fhe_fastks_direct/kernel/fastks_direct.c.o	UNKNOWN_DO_NOT_DELETE
+2026-08-17	app_or_elf	1161	2026-07-23 21:30:54.650644983 +0800	fafe1b1843f7fd1489baaab3a4b13bf2c99ad519efd868869902d32daf70acad	external_repos/ara/apps/fhe_fastks_direct/kernel/fastks_direct.h	UNKNOWN_DO_NOT_DELETE
+2026-08-17	app_or_elf	11081	2026-07-23 21:52:00.675895073 +0800	8c2f3eb0608370b1f85bc6c3116a53d66c60367e43623a8ca7fad80b13e5f64b	external_repos/ara/apps/fhe_fastks_direct/main.c	UNKNOWN_DO_NOT_DELETE
+2026-08-17	app_or_elf	0	2026-07-13 22:13:09.674366818 +0800	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	external_repos/ara/apps/fhe_poly_mac_direct/data.S	UNKNOWN_DO_NOT_DELETE
+2026-08-17	app_or_elf	680	2026-07-13 22:13:09.778366775 +0800	6d72fd48f03b9be7eeea7e2a64fe49086ff700b00cd22151acd78fd7303601a1	external_repos/ara/apps/fhe_poly_mac_direct/data.S.o	UNKNOWN_DO_NOT_DELETE
+2026-08-17	app_or_elf	107	2026-07-09 10:07:02.881469371 +0800	a1f2a100aaf72ed8d792253b6c733487e8bdbe26bd5893b8b0a3b7f75014f4a8	external_repos/ara/apps/fhe_poly_mac_direct/kernel/poly_mac_direct.c	UNKNOWN_DO_NOT_DELETE
+2026-08-17	app_or_elf	3352	2026-07-13 22:13:09.942366707 +0800	3bc9e998e099a25af690531946b422509048e4fbdf5db2fff0920cf95e563da6	external_repos/ara/apps/fhe_poly_mac_direct/kernel/poly_mac_direct.c.o	UNKNOWN_DO_NOT_DELETE
+2026-08-17	app_or_elf	178	2026-07-09 10:07:01.990446472 +0800	3f0dffb9849dc1ae34ff7053ee3df5a8abbef7693d9d66cb49fac0b7e962374a	external_repos/ara/apps/fhe_poly_mac_direct/kernel/poly_mac_direct.h	UNKNOWN_DO_NOT_DELETE
+2026-08-17	app_or_elf	5113	2026-07-13 22:09:20.586462373 +0800	091c75a0b7deda420a036c23df15a9b1aa99c20774e4c05dd5486e938beb82c4	external_repos/ara/apps/fhe_poly_mac_direct/main.c	UNKNOWN_DO_NOT_DELETE
+2026-08-17	rtl_or_config	1643	2026-07-14 08:32:10.770729249 +0800	8f1b00fe91f7e74aa584c14d14c7cc39842947eab165bd950a37bf3cd4b99970	external_repos/ara/hardware/tb/verilator/ara_tb.cpp	UNKNOWN_DO_NOT_DELETE
+2026-08-17	rtl_or_config	78197	2026-08-15 15:48:17.263348365 +0800	65493833402d1fa90ba3dad633bed28458cadf32e53b7e45c555e7b7748b84df	external_repos/ara/hardware/tb/ara_tb_verilator.sv	UNKNOWN_DO_NOT_DELETE
+2026-08-17	rtl_or_config	762	2026-07-08 16:48:01.707764990 +0800	353a204d90ef8053357fe952225762f395d2385d82a40b9de8cc842500af3d80	external_repos/ara/config/2_lanes_512.mk	UNKNOWN_DO_NOT_DELETE

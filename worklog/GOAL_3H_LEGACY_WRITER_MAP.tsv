@@ -1,0 +1,5 @@
+file	target_family	old_writer	new_writer	local_m5out_writer	root_m5out_writer	status	notes
+pmul/Makefile	run_bench*	gem5.opt + gem5-model/main.py (implicit cwd output)	tools/gem5/run_gem5.sh --run --run-id legacy-$@ --workload	0	0	PASS	existing historical m5out retained; clean no longer removes it
+automorph/Makefile	run*	gem5.opt + gem5-model/main.py (implicit cwd output)	tools/gem5/run_gem5.sh --run --run-id legacy-$@ --workload	0	0	PASS	existing historical m5out retained; clean no longer removes it
+benchmark/Makefile	run_*	gem5.opt + gem5-model/main.py (implicit cwd output)	tools/gem5/run_gem5.sh --run --run-id legacy-$@ --workload	0	0	PASS	existing historical m5out retained; clean no longer removes it
+root m5out	repository-wide active scan	none found	none	0	0	PASS	historical root m5out retained

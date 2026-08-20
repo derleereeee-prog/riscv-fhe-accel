@@ -1,0 +1,11 @@
+root	dependency	dependency_type	consumer_or_writer	status	evidence	notes
+ntt	/usr/riscv64-linux-gnu + clang	BUILD_READER	ntt/Makefile	RESOLVES	make -n PASS	cross compiler command only
+ntt	ntt/bin/ntt-rvv.o	BUILD_READER	benchmark/Makefile	RESOLVES	path exists	current benchmark object coupling
+pmul	gem5-model/main.py	RUNTIME_READER	pmul/Makefile	RESOLVES	legacy run_bench targets	writes pmul/m5out through gem5 defaults
+automorph	gem5-model/main.py	RUNTIME_READER	automorph/Makefile	RESOLVES	legacy run targets	writes automorph/m5out
+decomp	openfhe-install	BUILD_READER	decomp/Makefile	RESOLVES	prefix and headers exist	current supporting build
+benchmark	openfhe-install; baseline; clang18	BUILD_READER	benchmark/Makefile	RESOLVES	all three prefixes exist	current consumers; do not archive root
+benchmark	ntt/pmul/automorph/decomp bin objects	BUILD_READER	benchmark/Makefile	RESOLVES	referenced paths exist	cross-root coupling
+hardware_baseline	external_repos/ara/apps + hardware	BUILD_READER/OUTPUT_WRITER	hardware_baseline/scripts/*.sh	RESOLVES	paths exist; scripts inspected	legacy Ara writer; no execution
+example-ofhe-app	OpenFHE package	BUILD_READER	example-ofhe-app/CMakeLists.txt	PARTIAL	CMake configure reaches CMP0004 error	do not infer runnable current workflow
+scripts	NONE	SOURCE_WRITER	root scripts/	EMPTY	find reports zero files	retain empty root; no current role

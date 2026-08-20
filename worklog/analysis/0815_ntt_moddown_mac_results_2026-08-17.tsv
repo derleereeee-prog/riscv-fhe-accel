@@ -1,0 +1,88 @@
+# Raw cycle/status extraction; no inferred normalization.
+path	case	rvv_forward_cycles	hw_cycles	status
+research/ara_moddown_ae_branchless_v1/a1/build.log	research/ara_moddown_ae_branchless_v1/a1			UNKNOWN_DO_NOT_DELETE
+research/ara_moddown_ae_branchless_v1/a1/runs/full_a1_run_1.log	research/ara_moddown_ae_branchless_v1/a1/runs		46355	PASS
+research/ara_moddown_ae_branchless_v1/a1/runs/full_a1_run_2.log	research/ara_moddown_ae_branchless_v1/a1/runs		46355	PASS
+research/ara_moddown_ae_branchless_v1/a1/runs/full_a1_run_3.log	research/ara_moddown_ae_branchless_v1/a1/runs		46355	PASS
+research/ara_moddown_ae_branchless_v1/baseline/runs_run_1.log	research/ara_moddown_ae_branchless_v1/baseline		47699	PASS
+research/ara_moddown_ae_branchless_v1/baseline/runs_run_2.log	research/ara_moddown_ae_branchless_v1/baseline		47699	PASS
+research/ara_moddown_ae_branchless_v1/baseline/runs_run_3.log	research/ara_moddown_ae_branchless_v1/baseline		47699	PASS
+research/ara_moddown_ae_branchless_v1/edge_test/run.log	research/ara_moddown_ae_branchless_v1/edge_test			UNKNOWN_DO_NOT_DELETE
+research/ara_moddown_full_branchless_v2/a1/full_a1_run_1.log	research/ara_moddown_full_branchless_v2/a1		46355	PASS
+research/ara_moddown_full_branchless_v2/a1/full_a1_run_2.log	research/ara_moddown_full_branchless_v2/a1		46355	PASS
+research/ara_moddown_full_branchless_v2/a1/full_a1_run_3.log	research/ara_moddown_full_branchless_v2/a1		46355	PASS
+research/ara_moddown_full_branchless_v2/a2/build.log	research/ara_moddown_full_branchless_v2/a2			UNKNOWN_DO_NOT_DELETE
+research/ara_moddown_full_branchless_v2/a2/full_a2_run_1.log	research/ara_moddown_full_branchless_v2/a2		33811	PASS
+research/ara_moddown_full_branchless_v2/a2/full_a2_run_2.log	research/ara_moddown_full_branchless_v2/a2		33811	PASS
+research/ara_moddown_full_branchless_v2/a2/full_a2_run_3.log	research/ara_moddown_full_branchless_v2/a2		33811	PASS
+research/ara_modular_mac_full_branchless_v1/m0/full_m0_run_1.log	research/ara_modular_mac_full_branchless_v1/m0		24751	PASS
+research/ara_modular_mac_full_branchless_v1/m0/full_m0_run_2.log	research/ara_modular_mac_full_branchless_v1/m0		24751	PASS
+research/ara_modular_mac_full_branchless_v1/m0/full_m0_run_3.log	research/ara_modular_mac_full_branchless_v1/m0		24751	PASS
+research/ara_modular_mac_full_branchless_v1/m1/build.log	research/ara_modular_mac_full_branchless_v1/m1			UNKNOWN_DO_NOT_DELETE
+research/ara_modular_mac_full_branchless_v1/m1/full_m1_run_1.log	research/ara_modular_mac_full_branchless_v1/m1		20147	PASS
+research/ara_modular_mac_full_branchless_v1/m1/full_m1_run_2.log	research/ara_modular_mac_full_branchless_v1/m1		20147	PASS
+research/ara_modular_mac_full_branchless_v1/m1/full_m1_run_3.log	research/ara_modular_mac_full_branchless_v1/m1		20147	PASS
+research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/I2/build.log	research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/I2			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/I2/run.log	research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/I2	81563	194647	PASS
+research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/I4/build.log	research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/I4			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/I4/run.log	research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/I4	81228	194297	PASS
+research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/P0/build.log	research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/P0			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/P0/run.log	research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/P0	84003	197089	PASS
+research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/U2/build.log	research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/U2			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/U2/run.log	research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/U2	85141	198225	PASS
+research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/U4/build.log	research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/U4			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/U4/run.log	research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/U4	87158	200199	PASS
+research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/observer/I2.log	research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/observer	81587	81324	PASS
+research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/observer/I4.log	research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/observer	81084	80823	PASS
+research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/observer/P0.log	research/ara_ntt_cross_butterfly_ilp/runs/v1_20260815/observer	84005	83803	PASS
+research/ara_ntt_dependency_closure/H4/run.log	research/ara_ntt_dependency_closure/H4	359137	358854	PASS
+research/ara_ntt_dependency_closure/K0/run.log	research/ara_ntt_dependency_closure/K0	382886	382688	PASS
+research/ara_ntt_final_closeout/runs/n4096/BEST/build.log	research/ara_ntt_final_closeout/runs/n4096/BEST			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/BEST/observer.build.log	research/ara_ntt_final_closeout/runs/n4096/BEST			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/BEST/observer.log	research/ara_ntt_final_closeout/runs/n4096/BEST	359137	358854	PASS
+research/ara_ntt_final_closeout/runs/n4096/BEST/run.log	research/ara_ntt_final_closeout/runs/n4096/BEST	359329	892415	PASS
+research/ara_ntt_final_closeout/runs/n4096/H16/build.log	research/ara_ntt_final_closeout/runs/n4096/H16			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/H16/run.log	research/ara_ntt_final_closeout/runs/n4096/H16	363407	896505	PASS
+research/ara_ntt_final_closeout/runs/n4096/H4/build.log	research/ara_ntt_final_closeout/runs/n4096/H4			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/H4/observer.build.log	research/ara_ntt_final_closeout/runs/n4096/H4			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/H4/observer.log	research/ara_ntt_final_closeout/runs/n4096/H4	359137	358854	PASS
+research/ara_ntt_final_closeout/runs/n4096/H4/run.log	research/ara_ntt_final_closeout/runs/n4096/H4	359329	892415	PASS
+research/ara_ntt_final_closeout/runs/n4096/H8/build.log	research/ara_ntt_final_closeout/runs/n4096/H8			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/H8/run.log	research/ara_ntt_final_closeout/runs/n4096/H8	362341	895441	PASS
+research/ara_ntt_final_closeout/runs/n4096/HMID/build.log	research/ara_ntt_final_closeout/runs/n4096/HMID			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/HMID/queue.log	research/ara_ntt_final_closeout/runs/n4096/HMID			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/HMID/run.log	research/ara_ntt_final_closeout/runs/n4096/HMID	361201	894290	PASS
+research/ara_ntt_final_closeout/runs/n4096/K0/build.log	research/ara_ntt_final_closeout/runs/n4096/K0			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/K0/observer.build.log	research/ara_ntt_final_closeout/runs/n4096/K0			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/K0/observer.log	research/ara_ntt_final_closeout/runs/n4096/K0	382886	382688	PASS
+research/ara_ntt_final_closeout/runs/n4096/K0/run.log	research/ara_ntt_final_closeout/runs/n4096/K0	382918	916131	PASS
+research/ara_ntt_final_closeout/runs/n4096/K2/build.log	research/ara_ntt_final_closeout/runs/n4096/K2			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/K2/observer.build.log	research/ara_ntt_final_closeout/runs/n4096/K2			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/K2/observer.log	research/ara_ntt_final_closeout/runs/n4096/K2	376963	376714	PASS
+research/ara_ntt_final_closeout/runs/n4096/K2/run.log	research/ara_ntt_final_closeout/runs/n4096/K2	377013	910245	PASS
+research/ara_ntt_final_closeout/runs/n4096/K4/build.log	research/ara_ntt_final_closeout/runs/n4096/K4			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/K4/observer.build.log	research/ara_ntt_final_closeout/runs/n4096/K4			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/K4/observer.log	research/ara_ntt_final_closeout/runs/n4096/K4	369453	369202	PASS
+research/ara_ntt_final_closeout/runs/n4096/K4/run.log	research/ara_ntt_final_closeout/runs/n4096/K4	369865	902943	PASS
+research/ara_ntt_final_closeout/runs/n4096/O0/build.log	research/ara_ntt_final_closeout/runs/n4096/O0			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/O0/run.log	research/ara_ntt_final_closeout/runs/n4096/O0	498874	1032103	PASS
+research/ara_ntt_final_closeout/runs/n4096/RP1/build.log	research/ara_ntt_final_closeout/runs/n4096/RP1			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/RP1/observer.build.log	research/ara_ntt_final_closeout/runs/n4096/RP1			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/RP1/observer.log	research/ara_ntt_final_closeout/runs/n4096/RP1	361598	361388	PASS
+research/ara_ntt_final_closeout/runs/n4096/RP1/run.log	research/ara_ntt_final_closeout/runs/n4096/RP1	361661	894908	PASS
+research/ara_ntt_final_closeout/runs/n4096/RP2/build.log	research/ara_ntt_final_closeout/runs/n4096/RP2			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/RP2/observer.build.log	research/ara_ntt_final_closeout/runs/n4096/RP2			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/RP2/observer.log	research/ara_ntt_final_closeout/runs/n4096/RP2	380417	380256	PASS
+research/ara_ntt_final_closeout/runs/n4096/RP2/run.log	research/ara_ntt_final_closeout/runs/n4096/RP2	380336	913663	PASS
+research/ara_ntt_final_closeout/runs/n4096/observer/H4.build.log	research/ara_ntt_final_closeout/runs/n4096/observer			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/observer/H4.log	research/ara_ntt_final_closeout/runs/n4096/observer	359137	358854	PASS
+research/ara_ntt_final_closeout/runs/n4096/observer/K0.build.log	research/ara_ntt_final_closeout/runs/n4096/observer			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/observer/K0.log	research/ara_ntt_final_closeout/runs/n4096/observer	382886	382688	PASS
+research/ara_ntt_final_closeout/runs/n4096/observer/K2.build.log	research/ara_ntt_final_closeout/runs/n4096/observer			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/observer/K2.log	research/ara_ntt_final_closeout/runs/n4096/observer	376963	376714	PASS
+research/ara_ntt_final_closeout/runs/n4096/observer/K4.build.log	research/ara_ntt_final_closeout/runs/n4096/observer			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/observer/K4.log	research/ara_ntt_final_closeout/runs/n4096/observer	369453	369202	PASS
+research/ara_ntt_final_closeout/runs/n4096/observer/RP1.build.log	research/ara_ntt_final_closeout/runs/n4096/observer			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/observer/RP1.log	research/ara_ntt_final_closeout/runs/n4096/observer	361598	361388	PASS
+research/ara_ntt_final_closeout/runs/n4096/observer/RP2.build.log	research/ara_ntt_final_closeout/runs/n4096/observer			UNKNOWN_DO_NOT_DELETE
+research/ara_ntt_final_closeout/runs/n4096/observer/RP2.log	research/ara_ntt_final_closeout/runs/n4096/observer	380417	380256	PASS

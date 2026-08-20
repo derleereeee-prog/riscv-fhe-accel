@@ -1,0 +1,5 @@
+prefix	classification	files	bytes	deletion_authorized	deletion_result	reason
+openfhe-install	CURRENT_CANONICAL	359	56398196	NO	NOT_ATTEMPTED	current canonical and active reader
+openfhe-install-baseline	HISTORICAL_DISTINCT	359	56392077	NO	NOT_ATTEMPTED	current benchmark reader and distinct fused-disable provenance
+openfhe-install-clang18	HISTORICAL_DISTINCT	362	56605472	NO	NOT_ATTEMPTED	current benchmark scalar reader and historical baseline evidence
+openfhe-install-purescalar	HISTORICAL_DISTINCT	359	56050728	NO	NOT_ATTEMPTED	reproduction-critical historical evidence; exact old source state not closed

@@ -1,0 +1,5 @@
+path	file_count	bytes	content_class	role	producer_or_context	status
+METHOD_DOCUMENTATION	9	74317	METHOD_DOCUMENTATION	FROZEN_HISTORICAL_DOCUMENTATION	historical methodology and baseline reports	CLOSED
+BATCH_SCRIPT	6	10592	BATCH_SCRIPT	FROZEN_HISTORICAL_TOOLING	historical orchestration only	CLOSED
+LOG	202	489231	LOG	FROZEN_HISTORICAL_EVIDENCE	Ara/Verilator batch output	CLOSED
+UNKNOWN	0	0	none	none	all 217 files classified	CLOSED

@@ -1,0 +1,19 @@
+old_path	new_path_or_consumer	change_type	scope	approved	validation
+ntt/	standalone/kernels/ntt/	WHOLE_ROOT_RELOCATION	CURRENT_ACTIVE_AND_OWNED_FROZEN_PAYLOAD	YES	all relative files copied and verified
+pmul/	standalone/kernels/pmul/	WHOLE_ROOT_RELOCATION	CURRENT_ACTIVE_AND_OWNED_FROZEN_PAYLOAD	YES	all relative files copied and verified
+automorph/	standalone/kernels/automorph/	WHOLE_ROOT_RELOCATION	CURRENT_ACTIVE_AND_OWNED_FROZEN_PAYLOAD	YES	all relative files copied and verified
+decomp/	standalone/kernels/decomp/	WHOLE_ROOT_RELOCATION	CURRENT_ACTIVE_AND_OWNED_FROZEN_PAYLOAD	YES	all relative files copied and verified
+benchmark/	standalone/benchmark/	WHOLE_ROOT_RELOCATION	CURRENT_ACTIVE_AND_OWNED_FROZEN_PAYLOAD	YES	all relative files copied and verified
+old root-relative path	standalone/kernels/ntt/Makefile	PATH_LAYOUT_CHANGE_ONLY	project-root variables	YES	validated by dry-run
+old root-relative path	standalone/kernels/pmul/Makefile	PATH_LAYOUT_CHANGE_ONLY	gem5 path + project-root variables	YES	validated by dry-run
+old root-relative path	standalone/kernels/automorph/Makefile	PATH_LAYOUT_CHANGE_ONLY	gem5 path + project-root variables	YES	validated by dry-run
+old root-relative path	standalone/kernels/decomp/Makefile	PATH_LAYOUT_CHANGE_ONLY	OpenFHE/include paths + project-root variables	YES	validated by dry-run
+old root-relative path	standalone/benchmark/Makefile	PATH_LAYOUT_CHANGE_ONLY	kernel/OpenFHE/gem5 paths + project-root variables	YES	validated by dry-run
+old root-relative path	standalone/benchmark/run_active.sh	PATH_LAYOUT_CHANGE_ONLY	root resolution, workload, make directory	YES	validated by dry-run
+current navigation old standalone paths	PROJECT_INDEX.md	CURRENT_REFERENCE_REWRITE	canonical navigation	YES	current metadata only; historical Goal maps unchanged
+current navigation old standalone paths	tools/gem5/README.md	CURRENT_REFERENCE_REWRITE	canonical navigation	YES	current metadata only; historical Goal maps unchanged
+current navigation old standalone paths	worklog/ACTIVE_CAPABILITY_MAP.tsv	CURRENT_REFERENCE_REWRITE	canonical navigation	YES	current metadata only; historical Goal maps unchanged
+current navigation old standalone paths	worklog/SCRIPT_CAPABILITY_MAP.tsv	CURRENT_REFERENCE_REWRITE	canonical navigation	YES	current metadata only; historical Goal maps unchanged
+current navigation old standalone paths	worklog/CANONICAL_SOURCE_TRUTH_MAP.tsv	CURRENT_REFERENCE_REWRITE	canonical navigation	YES	current metadata only; historical Goal maps unchanged
+current navigation old standalone paths	CANONICAL_ASSET_MAP.tsv	CURRENT_REFERENCE_REWRITE	canonical navigation	YES	current metadata only; historical Goal maps unchanged
+current navigation old standalone paths	worklog/FINAL_ROOT_STATE.tsv	CURRENT_REFERENCE_REWRITE	canonical navigation	YES	current metadata only; historical Goal maps unchanged

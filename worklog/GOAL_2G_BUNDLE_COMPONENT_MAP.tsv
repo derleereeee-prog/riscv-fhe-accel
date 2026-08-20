@@ -1,0 +1,11 @@
+bundle_id	bundle_path	component_path	component_type	role	status	producer	consumer	canonical	writable	generated	historical_only	must_move_with_bundle	must_stay	reason	sha256_or_manifest	unknown_reason
+B2G-MD	research/ara_moddown_full_branchless_v2/	RESULTS.md	REPORT	CANONICAL_EVIDENCE	PRESENT	historical build	PROJECT_INDEX	YES	NO	NO	YES	YES	NO	frozen result	SHA256SUMS	
+B2G-MD	research/ara_moddown_full_branchless_v2/	source/;a2/*	FROZEN_PROVENANCE	FROZEN_PROVENANCE	PRESENT	historical build	RESULTS	YES	NO	YES	YES	YES	NO	source/ELF/log evidence	SHA256SUMS	
+B2G-MAC	research/ara_modular_mac_full_branchless_v1/	RESULTS.md;source/;m1/*	CANONICAL_BUNDLE	CANONICAL_EVIDENCE	PRESENT	historical build	PROJECT_INDEX	YES	NO	YES	YES	YES	NO	M1 evidence	SHA256SUMS	
+B2G-ILP	research/ara_ntt_cross_butterfly_ilp/	run_staircase.sh;summarize.py;runs/	FROZEN_TOOLING	FROZEN_PROVENANCE	PRESENT	I4 experiment	archive report	YES	NO	YES	YES	YES	NO	I4 artifacts; source unavailable	CSV/ELF manifests	I4 source absent
+B2G-DEP	research/ara_ntt_dependency_closure/	K0/;H4/;*.csv;observer/	FROZEN_PROVENANCE	FROZEN_PROVENANCE	PRESENT	dependency run	archive report	YES	NO	YES	YES	YES	NO	closure evidence	CSV outputs	
+B2G-CLOSE	research/ara_ntt_final_closeout/	runs/n4096/;scripts/	CURRENT_DEPENDENCY	PRESENT	closeout workflow	PROJECT_INDEX	YES	YES	YES	NO	NO	YES	runner writes research tree	manifests	current writer	
+B2G-BAR	research/ara_barrett_vminu_correction/	RESULTS.md;runs/v13_*	CANONICAL_EVIDENCE	PRESENT	historical Candidate S	PROJECT_INDEX	YES	NO	YES	YES	YES	NO	provenance bundle	v13 data		
+B2G-BAR	research/ara_barrett_vminu_correction/	__pycache__/	GENERATED_OUTPUT	PRESENT	Python validation	none	NO	NO	YES	NO	NO	YES	exclude generated cache			
+B2G-POLY	research/poly_mac/	source/plans/scripts/logs/	UNKNOWN	MIXED	PRESENT	active and historical	many consumers	UNKNOWN	YES	YES	NO	NO	YES	ownership split required		mixed
+B2G-ROOF	report/roofline_ara_fhe/	scripts/data/figures/logs/reports	UNKNOWN	MIXED	PRESENT	active and historical	many consumers	UNKNOWN	YES	YES	NO	NO	YES	split required		mixed

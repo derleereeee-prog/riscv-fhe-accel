@@ -1,0 +1,10 @@
+item_id	path	pre_classification	pre_size	pre_files	post_exists	post_size	post_files	new_broken_live_refs	unknown_refs	status	notes
+R01	.venv-ara	GENERATED_REBUILDABLE	82271263	2349	YES	82271263	2349	0	0	ROLLED_BACK	current scripts require existing path and do not auto-create
+R02	.venv-roofline	GENERATED_REBUILDABLE	175198939	4384	NO	0	0	0	0	PASS	deleted after temporary Roofline validation/plot workflow
+C01	research/ara_barrett_vminu_correction/__pycache__	EXCLUDED_CACHE	27235	1	NO	0	0	0	0	PASS	cache and empty legacy root removed
+C02	report/roofline_ara_fhe/scripts/__pycache__	EXCLUDED_CACHE	539364	36	NO	0	0	0	0	PASS	cache and empty legacy report root removed
+P01	gem5-results/	GENERATED_PROVENANCE_REQUIRED	95527	2	YES	95527	2	0	0	PROTECTED	not touched by Goal 3B
+P02	results/	GENERATED_PROVENANCE_REQUIRED	6183692	81	YES	6183692	81	0	0	PROTECTED	not touched by Goal 3B
+P03	m5out/	GENERATED_PROVENANCE_REQUIRED	485781	7	YES	485781	7	0	0	PROTECTED	not touched by Goal 3B
+P04	data/	GENERATED_PROVENANCE_REQUIRED	139939450	170	YES	139939450	170	0	0	PROTECTED	not touched by Goal 3B
+P05	logs/	GENERATED_PROVENANCE_REQUIRED	18348	9	YES	18348	9	0	0	PROTECTED	not touched by Goal 3B

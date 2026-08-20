@@ -1,0 +1,6 @@
+capability	reference_layer	development_layer	comparison_method	reference_hash	development_hash	diff_status	safe_claim
+ModDown A2	research/.../source/moddown_step_a2.c	external_repos/.../kernel/moddown_step.c	SHA256	b4b261b7d940cfebbdd2bcb367892f2356cbda31869d87b295ea19fb1a4f7220	b4b261b7d940cfebbdd2bcb367892f2356cbda31869d87b295ea19fb1a4f7220	IDENTICAL	algorithm seed promoted exactly
+Modular MAC M1	research/.../source/poly_mac_rvv_m1.c	external_repos/.../kernel/poly_mac_rvv.c	SHA256	3c517b59fb2b0686de7c2d2ffb0d375c5fceaf2044145e25f207ecade2a2f084	3c517b59fb2b0686de7c2d2ffb0d375c5fceaf2044145e25f207ecade2a2f084	IDENTICAL	algorithm seed promoted exactly
+NTT N4096	research/.../BEST/source/main.c+kernel+data	external_repos/.../fhe_ntt_openfhe_n4096	SHA256 per file	main 7dc1c7f6; kernel 949d155e; data d140ed21	same three hashes	IDENTICAL	current/H4 equivalence for checked files
+Barrett	research/.../v13_candidate_s source/ELF	external_repos/.../fhe_barrett	hash and metadata	frozen ELF c0b4eeba...	current source hash differs/not bound	NOT_COMPARABLE	retain UNPROVEN_CURRENT_EQUIVALENCE
+NTT N1024	archived I4 ELF	external_repos/.../fhe_ntt_openfhe_n1024	source snapshot unavailable	I4 source unavailable	current source available	SOURCE_UNAVAILABLE	do not claim equivalence

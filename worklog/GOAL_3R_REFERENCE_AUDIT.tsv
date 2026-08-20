@@ -1,0 +1,34 @@
+consumer_file	matched_old_root_names	classification	current_live_reference	action	notes
+PROJECT_INDEX.md	one or more authorized Goal 3R source basenames	CURRENT_NEW_PATH_REFERENCE	NEW_LOCATION_ONLY	VALIDATED_NEW_PATH	Match is within a rewritten portable current location, not a root-path consumer.
+report/legacy_software/TFHE_BLINDROTATE_INVESTIGATION.md	one or more authorized Goal 3R source basenames	HISTORICAL_LITERAL	NO	RETAIN	Historical report, rebuild inventory, or provenance statement; not rewritten.
+worklog/GOAL_2H1_REFERENCE_REWRITE_MAP.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/GOAL_3O_POSTCLEANUP_ROOT_MAP.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/GOAL_3P_REFERENCE_AUDIT.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/GOAL_3I_HWBASE_REFERENCE_MAP.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/GOAL_3A_TOP_LEVEL_REFERENCE_MAP.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/analysis/2026-05-21_to_2026-06-17_audit.md	one or more authorized Goal 3R source basenames	HISTORICAL_LITERAL	NO	RETAIN	Historical report, rebuild inventory, or provenance statement; not rewritten.
+worklog/GOAL_3Q_REFERENCE_AUDIT.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/GOAL_3R_MOVE_MANIFEST.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Goal 3R execution evidence deliberately records the old path.
+worklog/GOAL_3O_ROOT_RECHECK.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/rebuild/2026-05-21_to_2026-06-17/c317bdb_manifest_2026-08-15.tsv	one or more authorized Goal 3R source basenames	HISTORICAL_LITERAL	NO	RETAIN	Historical report, rebuild inventory, or provenance statement; not rewritten.
+worklog/rebuild/2026-05-21_to_2026-06-17/environment_results_reports_verified_inventory.md	one or more authorized Goal 3R source basenames	HISTORICAL_LITERAL	NO	RETAIN	Historical report, rebuild inventory, or provenance statement; not rewritten.
+worklog/rebuild/2026-05-21_to_2026-06-17/c317bdb_path_references_2026-08-15.tsv	one or more authorized Goal 3R source basenames	HISTORICAL_LITERAL	NO	RETAIN	Historical report, rebuild inventory, or provenance statement; not rewritten.
+standalone/kernels/pmul/PROGRESS_NOTE.md	one or more authorized Goal 3R source basenames	HISTORICAL_LITERAL	NO	RETAIN	Historical report, rebuild inventory, or provenance statement; not rewritten.
+worklog/rebuild/2026-05-21_to_2026-06-17/relocation_dependency_audit.md	one or more authorized Goal 3R source basenames	HISTORICAL_LITERAL	NO	RETAIN	Historical report, rebuild inventory, or provenance statement; not rewritten.
+worklog/rebuild/2026-05-21_to_2026-06-17/references_and_root_assets_verified_inventory.md	one or more authorized Goal 3R source basenames	HISTORICAL_LITERAL	NO	RETAIN	Historical report, rebuild inventory, or provenance statement; not rewritten.
+worklog/GOAL_1_5_FINAL_REPORT.md	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/goal3g2/old_path_occurrence_files.txt	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/CURRENT_PROJECT_MAP.tsv	one or more authorized Goal 3R source basenames	CURRENT_NEW_PATH_REFERENCE	NEW_LOCATION_ONLY	VALIDATED_NEW_PATH	Match is within a rewritten portable current location, not a root-path consumer.
+worklog/MIGRATION_BLOCKER_MAP.tsv	one or more authorized Goal 3R source basenames	CURRENT_NEW_PATH_REFERENCE	NEW_LOCATION_ONLY	VALIDATED_NEW_PATH	Match is within a rewritten portable current location, not a root-path consumer.
+worklog/poly_mac/INDEX.md	one or more authorized Goal 3R source basenames	CURRENT_NEW_PATH_REFERENCE	NEW_LOCATION_ONLY	VALIDATED_NEW_PATH	Match is within a rewritten portable current location, not a root-path consumer.
+worklog/GOAL_3R_FILE_OWNERSHIP.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Goal 3R execution evidence deliberately records the old path.
+worklog/GOAL_3P_PATH_REWRITE_MAP.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/GOAL_3J_REFERENCE_REWRITE_MAP.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/GOAL_3P_FINAL_REPORT.md	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/GOAL_3D_OPENFHE_CONSUMER_MAP.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/GOAL_3R_ROOT_FILE_INVENTORY.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Goal 3R execution evidence deliberately records the old path.
+worklog/GOAL_3A_TOP_LEVEL_OWNERSHIP_MAP.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/GOAL_3A_TOP_LEVEL_SIZE_MAP.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+worklog/PROJECT_REORGANIZATION_PLAN.md	one or more authorized Goal 3R source basenames	HISTORICAL_LITERAL	NO	RETAIN	Historical report, rebuild inventory, or provenance statement; not rewritten.
+worklog/GOAL_3G2_REFERENCE_AUDIT.tsv	one or more authorized Goal 3R source basenames	MIGRATION_METADATA	NO	RETAIN	Earlier Goal manifest/audit preserves historical paths.
+archives/phase/2026-07-13_to_07-18/poly_mac/experiment/BASELINE_CONTEXT.md	one or more authorized Goal 3R source basenames	HISTORICAL_LITERAL	NO	RETAIN	Historical report, rebuild inventory, or provenance statement; not rewritten.

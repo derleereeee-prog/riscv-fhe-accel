@@ -1,0 +1,11 @@
+step	family	operation	source	target	result	notes
+PREFLIGHT	ALL	verify staged targets, ownership maps, and protected roots	maps and filesystem	archive experiment roots	PASS	Archive contained 2048 non-cache files matching the prepared family plan; 36 pyc files explicitly excluded.
+F01	F01	validate staged copy and remove source components	report/roofline_ara_fhe/logs/roofline_v2_baseline; V2 data	archives/.../experiment/families/F01	PASS	148 files; 5,750,480 bytes; critical V2 evidence present.
+F02	F02	validate staged copy and remove source components	report/roofline_ara_fhe/logs/ceilings_v1; V1 data/figures/README	archives/.../experiment/families/F02	PASS	100 files; 3,885,816 bytes; cache excluded.
+F03	F03	validate staged copy and remove source components	report/roofline_ara_fhe Barrett reports/data/logs/graphs	archives/.../experiment/families/F03; historical_tooling/scripts	PASS	1,335 family files plus 89 historical scripts; 6,948,120,006 bytes family evidence.
+F04	F04	validate staged copy and remove source components	report/roofline_ara_fhe V2b/V2c/V2d evidence	archives/.../experiment/families/F04	PASS	390 files; 9,863,964 bytes; formal V2b/V2c ELF hashes match.
+F05	F05	validate staged copy and remove source components	report/roofline_ara_fhe NTT and independent probes	archives/.../experiment/families/F05	PASS	75 files; 453,109,898 bytes.
+F06	F06	exclude cache from archive; preserve source residue	report/roofline_ara_fhe/scripts/__pycache__	EXCLUDED_FROM_ARCHIVE	PASS	36 files remain; DELETE=NO.
+REFERENCE	ALL	rewrite current references and defaults	current maps and canonical analyzers	archive family paths and development output roots	PASS	Historical literals preserved; no new absolute links.
+SMOKE	F03	read-only promoted analyzer smoke tests	archive F03 frozen inputs	runs/development/roofline/smoke_v8,v10,v12,v6c	PASS	V8, V10, V12 and V6c schemas/results recognized; no simulation replay.
+POST_VALIDATE	ALL	count, size, residue, link, and protected-tree audit	archive experiment; current tooling	N/A	PASS	2048 archived files; only 36 explicit cache residue files remain under old root.

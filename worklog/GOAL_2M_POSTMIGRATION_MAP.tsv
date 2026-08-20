@@ -1,0 +1,7 @@
+family_id	old_component_exists	new_component_exists	archived_file_count	archived_bytes	critical_hash_match	current_writers	new_broken_refs	status	notes
+F01	NO	YES	148	5750480	YES	0	0	PASS	Formal V2 baseline evidence.
+F02	NO	YES	100	3885816	YES	0	0	PASS	V1 ceilings/mixed-work evidence.
+F03	NO	YES	1335	6948120006	YES	0	0	PASS	Barrett V5-V17 evidence and historical tooling recorded separately.
+F04	NO	YES	390	9863964	YES	0	0	PASS	V2b/V2c/V2d roofline evidence.
+F05	NO	YES	75	453109898	YES	0	0	PASS	NTT and independent probe evidence.
+F06	YES	NO	36	539364	N/A	0	0	PASS_EXCLUDED_CACHE	Explicit __pycache__ residue; preserved for later cleanup.

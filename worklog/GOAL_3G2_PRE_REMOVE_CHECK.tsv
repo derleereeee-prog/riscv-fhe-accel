@@ -1,0 +1,17 @@
+check	value	result
+worktree_exists	YES	PASS
+registered_owner	external_repos/ara	PASS
+head	ab4158aeeb552a5b6f9aebed7fca0e51aa003534	PASS
+head_reachable_main	YES	PASS
+lock	UNLOCKED	PASS
+current_readers	0	PASS
+current_writers	0	PASS
+unique_commit	NO	PASS
+deletion_ready	YES	PASS
+preservation_rows_hash	43/43 MATCH	PASS
+tracked_dirty_preserved	2/2	PASS
+canonical_source:apps/fhe_barrett/kernel/barrett.c	f625d416e4c012a474afafcdb5b4cda6667c0d1e410616b4d21a0ff6422c63e0	PRESENT
+canonical_source:apps/fhe_ntt_openfhe_n4096/main.c	7dc1c7f668c1bbf770219d3ddf9a6af1d7bb915485876b46004d9ce719d5eff1	PRESENT
+canonical_source:apps/fhe_moddown_full_branchless_a2/kernel/moddown_step.c	b4b261b7d940cfebbdd2bcb367892f2356cbda31869d87b295ea19fb1a4f7220	PRESENT
+canonical_source:apps/fhe_modular_mac_full_branchless_m1/kernel/poly_mac_rvv.c	3c517b59fb2b0686de7c2d2ffb0d375c5fceaf2044145e25f207ecade2a2f084	PRESENT
+canonical_source:apps/fhe_fastks_direct/main.c	8c2f3eb0608370b1f85bc6c3116a53d66c60367e43623a8ca7fad80b13e5f64b	PRESENT

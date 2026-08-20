@@ -1,0 +1,6 @@
+root	file_count	bytes	remaining_family_ids	ownership	status
+gem5-results	2	95527	G01	frozen/rebuildable per Goal3J	RETAINED
+m5out	7	485781	G03	frozen/rebuildable per Goal3J	RETAINED
+results	81	6183692	G04;G05;G06;G07;G08;G09;G10	frozen/rebuildable per Goal3J	RETAINED
+example-ofhe-app/build/m5out	0	0	G15	rebuildable	REMOVED_EMPTY
+example-ofhe-app/build-scalar/m5out	0	0	G16	rebuildable	REMOVED_EMPTY

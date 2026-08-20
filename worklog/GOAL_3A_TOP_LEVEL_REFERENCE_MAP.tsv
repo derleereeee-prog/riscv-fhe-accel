@@ -1,0 +1,32 @@
+entry	current_writers	current_readers	reader_evidence	live_reference_status	writer_status	notes
+analysis	analysis maintainers	PROJECT_INDEX.md; active app workflows	PROJECT_INDEX.md and analysis READMEs	RESOLVES	IDENTIFIED	canonical analyzer home
+archives	Goal migrations only	PROJECT_INDEX.md; worklog maps; validators	current indexes and archived reports	RESOLVES	IDENTIFIED	canonical frozen evidence
+external_repos	active Ara/OpenFHE developers	external app runners; analysis; worklog	ACTIVE_CAPABILITY_MAP.tsv; PROJECT_INDEX.md	RESOLVES	IDENTIFIED	protected active source
+runs	external_repos/ara/apps/*/run_active.sh	analysis; worklog; current maps	ACTIVE_BINDING_MANIFEST.tsv; PROJECT_INDEX.md	RESOLVES	IDENTIFIED	development outputs
+tools	tool maintainers	analysis and workflow docs	analysis/*/README.md; PROJECT_INDEX.md	RESOLVES	IDENTIFIED	promoted utilities
+worklog	Goal execution and user	Codex/user/current maps	Goal 2K/2L/2M records; PROJECT_INDEX.md	RESOLVES	IDENTIFIED	coordination metadata
+openfhe-development	current RVV source work	openfhe builds; benchmark; install prefixes	git status; CMake/build references	RESOLVES	IDENTIFIED	dirty active checkout; do not move
+gem5-model	model users (no automated writer found)	benchmark/pmul/automorph/docs	ARA2 alignment docs; Makefiles	PARTIAL	ROLE_NEEDS_REVISION_CLOSURE	no nested .git/revision evidence
+gem5-results	NO_CURRENT_WRITER_FOUND; historical producer unresolved	CANONICAL_ASSET_MAP.tsv; docs	map and reorganization plan only	PARTIAL	NOT_IDENTIFIED	result family binding incomplete
+openfhe-install	build/install process	benchmark; decomp; example	Makefiles and CMake files	PARTIAL	IDENTIFIED	consumer/compiler mapping required
+openfhe-install-baseline	build/install process	benchmark; decomp; example	OpenFHE CMake target files	PARTIAL	IDENTIFIED	baseline prefix
+openfhe-install-clang18	build/install process	benchmark; decomp; example	benchmark plans/Makefiles	PARTIAL	IDENTIFIED	compiler-specific prefix
+openfhe-install-purescalar	build/install process	benchmark; decomp; example	OpenFHE CMake target files	PARTIAL	IDENTIFIED	scalar baseline prefix
+data	historical generators; no current writer found	analysis scripts; worklog maps	Goal 2L family maps; tools generators	RESOLVES	IDENTIFIED	frozen evidence; no cleanup here
+logs	legacy runners; no current root writer found	tools; benchmark/docs	Goal 2L/2M maps and scripts	PARTIAL	PARTIAL	root logs require family binding
+results	legacy gem5 runners	worklog/docs	result family READMEs and maps	PARTIAL	PARTIAL	producer closure needed
+m5out	gem5 runs	docs/results	config.ini/json/stats and docs	PARTIAL	IDENTIFIED	generated; retain until closure
+ntt	legacy Makefile/manual runs	benchmark; OpenFHE/docs	benchmark/Makefile; PROJECT_INDEX.md	PARTIAL	IDENTIFIED	separate from current Ara NTT app
+pmul	legacy Makefile/manual runs	benchmark; docs	pmul/PROGRESS_NOTE.md; Makefiles	PARTIAL	IDENTIFIED	separate implementation, not M1
+automorph	legacy Makefile/manual runs	benchmark; docs	automorph/README.md; Makefiles	PARTIAL	IDENTIFIED	standalone source plus products
+decomp	legacy Makefile/manual runs	benchmark; docs	DECOMP_TASK.md; Makefiles	PARTIAL	IDENTIFIED	standalone kernels plus products
+benchmark	benchmark scripts	OpenFHE/Ara source and installs	benchmark/Makefile; task docs	PARTIAL	IDENTIFIED	mixed active/generated, MUST_SPLIT
+hardware_baseline	hardware_baseline/scripts/*	worklog; benchmark; docs	ARA2 runbooks and Goal maps	PARTIAL	IDENTIFIED	mixed active/historical, MUST_SPLIT
+report	no current writer found	PROJECT_INDEX; worklog; historical docs	Goal2L/2M records	PARTIAL	IDENTIFIED	Roofline residue only
+research	active writer only in promoted external apps; root no writer	archives; worklog; historical docs	Goal2J/2K maps; PROJECT_INDEX.md	PARTIAL	IDENTIFIED	frozen evidence residues
+example-ofhe-app	CMake/build process	manual smoke/test users	CMakeLists.txt; build trees	PARTIAL	IDENTIFIED	source/build mixed
+scripts	NONE	lookup only	empty root	RESOLVES	NONE	empty namespace
+ISA_reference	NONE	benchmark/docs/research	ISA and primer references	RESOLVES	NONE	literature only
+reference-paper	NONE	docs/research	reference markdown/PDFs	RESOLVES	NONE	literature only
+paper	manual author	user/review	draft_main.tex	RESOLVES	IDENTIFIED	draft only
+research_prompts	NONE	worklog/research	RVV_MICROARCH_WEB_PROMPT.md	RESOLVES	NONE	prompt record

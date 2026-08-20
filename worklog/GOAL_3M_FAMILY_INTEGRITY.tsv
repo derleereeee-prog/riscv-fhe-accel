@@ -1,0 +1,6 @@
+family_id	evidence_file_count	evidence_bytes	file_count_match	logical_size_match	critical_hash_match	provenance_metadata_preserved	source_files_removed	result
+G02	9	18348	YES	YES	YES	YES	YES	PASS
+G08	13	1120175	YES	YES	YES	YES	YES	PASS
+G09	12	1118380	YES	YES	YES	YES	YES	PASS
+G10	28	2269174	YES	YES	YES	YES	YES	PASS
+G11	1	3812	YES	YES	YES	YES	YES	PASS

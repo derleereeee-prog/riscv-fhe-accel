@@ -1,0 +1,9 @@
+case_id	metric	expected	actual	delta	status	note
+R02	Barrett baseline	83457	83457	0	MATCH	archive semantic analyzer
+R02	Barrett Candidate S	68610	68610	0	MATCH	archive semantic analyzer
+R02	Barrett delta	14847	14847	0	MATCH	archive semantic analyzer
+R03	NTT4096 forward	359329	359329	0	MATCH	natural no-timeout replay; SUCCESS
+R03	NTT4096 K0 comparison	382918	NOT_RUN	-	NOT_CLAIMED	no new K0 run
+R04	ModDown A2 hw-cycles	33811	33811	0	MATCH	archived ELF replay SUCCESS
+R05	MAC M1 hw-cycles	20147	20147	0	MATCH	archived ELF replay SUCCESS
+R06	FastKS hw-cycles	NONE	29291	-	FUNCTIONAL_ONLY	no exact historical anchor prescribed

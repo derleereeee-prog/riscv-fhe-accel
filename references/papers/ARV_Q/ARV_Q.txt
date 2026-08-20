@@ -1,0 +1,3631 @@
+对，这篇值得精读。**我们先严格停在 Section I 和 II，不提前跳到它后面的具体硬件。**而且你抓到的重点很对：前两节真正重要的不是“PQC 背景知识”，而是作者在建立一个观点：
+
+> **RVV 已经提供了很好的通用向量计算底座；但对 PQC 中 NTT、模运算等高频 kernel，仅靠通用 RVV 并不是他们选择的终点，因此他们主张“RVV + 少量专用 vector crypto ISE”。**
+
+这里和我们做 FHE 的关系非常直接，但要区分哪些是论文原话，哪些是我们从 FHE 角度做的映射。
+
+---
+
+# 1. Section I 首先在回答：为什么不直接做专用硬件？
+
+作者先把现有路线分成两大类。
+
+第一类是：
+
+```text
+PQC algorithm
+     ↓
+dedicated hardware accelerator
+```
+
+优点很明显：
+
+```text
+性能高
+效率高
+```
+
+但问题是：
+
+```text
+Kyber accelerator → 主要服务 Kyber
+某组参数改变    → 可能重新设计
+新算法          → 很难复用
+```
+
+作者认为这对 edge device 不够灵活，因为 PQC 并不是只有一种数学结构，还有 lattice、hash、code-based 等不同体系。
+
+所以他们不想走“一个算法对应一块硬件”的路线。
+
+---
+
+# 2. 第二条路线就是 ISA extension
+
+这里第一次出现我们真正关心的 RVV。
+
+作者说，现在主流 ISA 已经有 crypto ISE，比如 RISC-V 已经有：
+
+> **Vector Cryptography Extension**
+
+而且它是建立在：
+
+> **RISC-V Vector Extension，RVV**
+
+之上的。
+
+所以作者其实认可一个基础判断：
+
+```text
+RISC-V
+  │
+  └─ RVV
+      │
+      └─ 很适合作为密码计算的 SIMD/vector 基础
+```
+
+这点和我们用 Ara 的出发点完全一致。
+
+Ara 本质上就是一个 RVV vector processor。
+
+---
+
+# 3. 但是作者马上指出：现有 Vector Crypto 没覆盖 PQC
+
+论文这里的逻辑很清楚：
+
+```text
+已有 RVV
+    +
+已有 Vector Crypto
+       │
+       ▼
+AES / SHA 等传统密码有支持
+
+但是
+
+PQC
+ │
+ ├─ NTT
+ ├─ modular arithmetic
+ ├─ sampling
+ ├─ polynomial arithmetic
+ └─ ...
+```
+
+现有 crypto ISE 并没有完整覆盖这些 PQC kernel，因此还需要新的 tailored design。
+
+注意这里作者**不是在说 RVV 做不了 NTT**。
+
+而是在说：
+
+> RVV 是一个很好的通用 SIMD substrate，但目前缺少 PQC-specific crypto instructions。
+
+这是两个完全不同的判断。
+
+---
+
+# 4. 那以前的人怎么扩展 RISC-V？
+
+作者总结了两类。
+
+一种是：
+
+```text
+Scalar RISC-V
++
+lightweight scalar custom instructions
+```
+
+主要面向小 IoT。
+
+另一种就是我们更关心的：
+
+```text
+RISC-V
++
+SIMD/vector PQC extension
+```
+
+面向性能更高的 edge processor。
+
+所以截至这篇论文的 framing，**“RISC-V + vector + PQC ISE”已经是一个存在的研究方向，不是作者第一次提出。**
+
+ARV-Q 的创新不是：
+
+> “我们发现可以用向量做 PQC。”
+
+而是：
+
+> “前面的 vector PQC 方案还有架构问题，我们想把它做得更像真正的 RVV extension。”
+
+---
+
+# 5. 他们认为以前的 vector PQC 工作有什么问题？
+
+这是我们精读时第一个必须记住的点。
+
+作者批评之前的工作：
+
+```text
+custom vector instruction
+        │
+        ▼
+specialized register file
+        │
+        ▼
+specialized datapath
+```
+
+也就是说，虽然叫 RISC-V ISE / SIMD accelerator，但很多设计其实有：
+
+* 专用 register file；
+* atypical instruction format；
+* 专用数据通路。
+
+结果：
+
+```text
+标准 RVV             custom PQC
+   │                    │
+  VRF              special RF
+   │                    │
+   └──── 很难合作 ──────┘
+```
+
+作者认为这样会导致：
+
+* area overhead；
+* standard instruction 和 custom instruction 难以细粒度合作；
+* 支持算法越多，custom instruction 越容易膨胀。
+
+这个批评和我们以后做 Ara extension **高度相关**。
+
+---
+
+# 6. 然后进入 Section II：他们开始把 PQC 拆成“计算类型”
+
+这里是和 FHE 最直接接上的地方。
+
+作者不再从“Kyber / Dilithium”名字出发，而是把算法里的 operation 提取出来，归成：
+
+```text
+PQC
+│
+├─ Random Number Generation / Hash
+│
+├─ Polynomial Sampling
+│
+├─ Polynomial Arithmetic
+│      over Finite/Galois Field
+│
+├─ Serialization / Deserialization
+│
+└─ Auxiliary Operations
+```
+
+
+
+这个 abstraction 很重要。
+
+因为一旦这么看，Kyber 就不再是一个“大算法”。
+
+它变成若干个 kernel。
+
+---
+
+# 7. Polynomial Arithmetic 里面是什么？
+
+作者明确说 lattice-based PQC 里大量存在：
+
+[
+\text{Polynomial Multiplication}
+]
+
+以及 coefficient-wise：
+
+[
++,\quad -,\quad \times
+]
+
+而且这些运算是在 finite field 中完成的。
+
+换成我们现在熟悉的语言：
+
+```text
+polynomial
+   │
+   ├─ coefficient modular add
+   ├─ coefficient modular sub
+   ├─ coefficient modular mul
+   │
+   └─ polynomial multiplication
+```
+
+看到这里其实已经和 FHE 接上了。
+
+---
+
+# 8. 然后作者直接把 NTT 放进来了
+
+为什么要 NTT？
+
+因为 polynomial multiplication 很贵。
+
+所以作者说：
+
+> 为了加速 PMUL，NTT 和 INTT 被广泛使用。
+
+于是计算层级可以画成：
+
+```text
+                 Polynomial Multiplication
+                          │
+                          ▼
+                     NTT / INTT
+                          │
+                       butterfly
+                          │
+                 modular arithmetic
+                    /      |      \
+                  add     sub     mul
+```
+
+这张图其实就是我们 FHE 和 PQC 真正交叉的地方。
+
+---
+
+# 9. 这里和我们 FHE 到底是什么关系？
+
+这部分是**我们的映射，不是论文直接讨论 FHE**。
+
+论文完全没有在 Section I/II 讨论 FHE。
+
+但是它抽出来的：
+
+```text
+Polynomial arithmetic
+Finite-field arithmetic
+NTT/INTT
+coefficient-wise modular add/sub/mul
+```
+
+这些恰好也是 lattice-based FHE 的核心计算结构。
+
+所以可以画：
+
+```text
+                    Polynomial arithmetic
+                           │
+                    finite field / ring
+                           │
+                ┌──────────┴──────────┐
+                │                     │
+              PQC                    FHE
+                │                     │
+        Kyber / Dilithium       BFV/BGV/CKKS
+                │                     │
+             NTT/INTT              NTT/INTT
+                │                     │
+          modular arithmetic     modular arithmetic
+```
+
+**这是两边真正共用的“硬件底座”。**
+
+---
+
+# 10. 但是两边参数非常不一样
+
+这个区别非常重要。
+
+论文 Table I 里：
+
+```text
+Kyber:
+N = 256
+q = 3329
+
+Dilithium:
+N = 256
+q = 8380417
+```
+
+
+
+也就是说主要是比较小的 modulus。
+
+而我们现在 Ara/FHE：
+
+```text
+SEW = 64
+q ≈ 2^50 量级
+N = 4096
+```
+
+所以两边虽然都是：
+
+```text
+modular arithmetic
+NTT
+polynomial
+```
+
+底层压力却不一样。
+
+PQC 很容易：
+
+```text
+16 bit
+32 bit
+```
+
+解决。
+
+我们 FHE 则需要：
+
+```text
+64-bit coefficient
+64×64 multiplication
+128-bit conceptual product
+vmul + vmulhu
+Barrett
+correction
+```
+
+这也解释了为什么我们现在对 `vmulhu`、Barrett dependency chain 特别敏感。
+
+---
+
+# 11. 那作者到底怎么看“RVV 和这些 kernel 的关系”？
+
+Section II-C 给了非常清楚的一句话。
+
+他们把设计思想叫：
+
+> **cooperative hybrid vector computing**
+
+意思不是：
+
+```text
+全部 custom
+```
+
+也不是：
+
+```text
+全部标准 RVV
+```
+
+而是：
+
+```text
+                    PQC workload
+                         │
+             ┌───────────┴───────────┐
+             │                       │
+       auxiliary operations      kernel operations
+             │                       │
+             ▼                       ▼
+        standard RVV            custom vector ISE
+             │                       │
+             └──────── VRF ──────────┘
+```
+
+论文明确说：
+
+* **standard RVV 优化 auxiliary-ops**
+* **crypto extension 加速 kernel-OPCs**
+
+
+
+我觉得这句话是整个 I、II 节对我们最重要的一句话。
+
+---
+
+# 12. 为什么不全部用 custom instruction？
+
+因为如果：
+
+```text
+load
+shuffle
+compare
+add
+sub
+loop
+sampling control
+...
+```
+
+什么都 custom 化，
+
+就会出现：
+
+```text
+几十条
+几十种
+上百种 custom instruction
+```
+
+最后你其实重新设计了一套 ISA。
+
+所以作者的观点是：
+
+> **RVV 负责“通用且已经做得不错”的部分，专用硬件只吃掉少数真正复杂、高频的 kernel。**
+
+这和我们现在对 FHE ISA extension 的思考几乎完全对应。
+
+比如 Barrett：
+
+```text
+load             → RVV
+store            → RVV
+loop             → scalar/RVV
+
+vmulhu
+vmul
+shift
+correction
+       ↓
+是否值得融合？
+```
+
+我们真正需要证明的就是：
+
+> 这里面哪些应该继续由 RVV primitive 执行，哪些已经复杂到应该成为 kernel-op。
+
+---
+
+# 13. Fig. 3 其实就是作者整篇论文的世界观
+
+第 3 页右下角这张图建议你重点看。
+
+它比较三种：
+
+### Pure HW
+
+```text
+PQC
+ ↓
+FSM
+ ↓
+special memory
+special FU
+```
+
+问题：
+
+> flexibility 差。
+
+### 以前的 ISE
+
+```text
+RISC-V ISA
++
+custom extension
+     ↓
+specialized RF
+custom processing units
+```
+
+问题：
+
+> standard/custom cooperation 差，instruction explosion。
+
+### 他们的方案
+
+```text
+             Standard RVV
+                  +
+            Custom Extension
+                  │
+            shared RISC-V RF
+                  │
+           cooperative scheduling
+                  │
+       adaptive custom processing
+```
+
+这才是 ARV-Q 的核心 architecture philosophy。
+
+---
+
+# 14. 对我们现在最重要的一个认识
+
+读完 I、II，我们现在其实不应该得出：
+
+> “PQC 证明 NTT 应该做成专用指令。”
+
+还没这么强。
+
+论文真正建立的是：
+
+> **PQC 存在一批结构稳定、重复度高的 kernel operations；标准 RVV 很适合作为整个计算体系的基础，但作者认为高价值 kernel 值得用 custom vector ISE 加速，而且 custom ISE 应该保持和 RVV/VRF 的兼容性。**
+
+至于：
+
+```text
+哪些 kernel？
+融合到什么粒度？
+```
+
+那才是 Section III 要回答的问题。
+
+---
+
+而对我们 FHE 来说，这篇文章给 I、II 阶段留下了一个特别好的对应问题：
+
+```text
+ARV-Q：
+
+PQC
+↓
+operation extraction
+↓
+找 kernel-OPC
+↓
+RVV or custom?
+
+
+我们：
+
+FHE
+↓
+Barrett / NTT / ModDown / KeySwitch
+↓
+继续拆 operation
+↓
+找真正 recurrent kernel primitive
+↓
+RVV or custom?
+```
+
+所以**这篇论文最值得我们学的第一个东西，不是某条 butterfly 指令，而是他们怎么从“整个 PQC”一步一步推导出“哪些东西应该由 RVV 做，哪些东西值得成为 ISA extension”。**
+
+下一步精读 Section II，我建议就盯着 **Table I + Fig.2 + Fig.3**：尤其 Fig.3，我们可以逐框拆，它实际上把这篇论文后面所有设计决定都提前画出来了。
+
+好，直接进 **Section III**，只讲作者真正做的新东西，不再重复你已经在做的那套总体思路。
+
+## III-A：Adaptive Operator-Type Support
+
+这一小节解决的不是“怎么加速 NTT”，而是一个更底层的问题：
+
+> **同一套 custom vector instruction，怎么同时适配 Kyber、Dilithium、Falcon 这种不同位宽、不同模数、不同 N 的数据？**
+
+作者列得很具体：
+
+* Kyber：`int16_t`
+* Dilithium：`int32_t`
+* FALCON：`uint16_t`
+* code-based 算法还有 `uint8_t / uint16_t / uint64_t`
+
+也就是说，如果 custom ISA 把位宽写死：
+
+```text
+vntt16
+vntt32
+vmodmul16
+vmodmul32
+...
+```
+
+很快就炸了。
+
+所以他们采用的是：
+
+> **让 custom instruction 继承 RVV 当前的 SEW / LMUL / vl context。**
+
+这是 III-A 真正重要的地方。
+
+---
+
+### 他们具体怎么做？
+
+Figure 4 里是四步。
+
+### 1. Context configuration
+
+先通过 custom CSR 配：
+
+```text
+q
+qinv
+其他算法参数
+```
+
+同时设置 AVL，也就是本轮要处理多少个 element。
+
+所以模数不是编码进指令，而是：
+
+```text
+CSR.q = q
+CSR.qinv = qinv
+```
+
+之后大量 custom vector instruction 重用这个 context。
+
+这个设计挺值得注意。
+
+因为否则你想做：
+
+```text
+vmodmul vd, vs1, vs2, q
+```
+
+32-bit instruction 根本塞不下：
+
+* vd
+* vs1
+* vs2
+* q
+* mode
+* SEW
+* 其他参数
+
+他们把**稳定参数搬到 CSR**。
+
+---
+
+### 2. Vector operand declaration
+
+然后完全沿用 RVV：
+
+```text
+SEW
+LMUL
+```
+
+比如：
+
+```text
+FALCON:
+SEW = 16
+
+Dilithium:
+SEW = 32
+```
+
+同一条 custom instruction 后端看到的 operand interpretation 就不同。
+
+也就是说 custom instruction 本身不需要：
+
+```text
+vbutterfly16
+vbutterfly32
+```
+
+而是类似：
+
+```text
+vsetvli ... e16
+vwbutterfly ...
+
+vsetvli ... e32
+vwbutterfly ...
+```
+
+后端根据当前 `vtype` 解释。
+
+这其实是他们和很多早期 PQC ISE 最大的不同之一：
+
+> **custom instruction 不建立自己的 datatype system，而是复用 RVV 的 datatype system。**
+
+---
+
+### 3. Operation-specific setting
+
+这一层就开始出现 NTT-specific 信息了。
+
+作者说 NTT 每个 stage 前，要设置两个参数：
+
+```text
+REPEATS
+SAMES
+```
+
+它们控制 twiddle factor 的 slicing / replication pattern。
+
+这说明他们没有把所有 NTT stage 行为硬编码成很多条不同指令。
+
+而是：
+
+```text
+同一条 butterfly instruction
+          +
+不同配置参数
+```
+
+例如：
+
+```text
+stage 0:
+REPEATS = ...
+SAMES   = ...
+
+stage 1:
+REPEATS = ...
+SAMES   = ...
+
+stage 2:
+...
+```
+
+所以 ISA 数量可以压下来。
+
+---
+
+### 4. Strip-mined loop
+
+最后还是标准 RVV 那一套：
+
+```c
+while (avl > 0) {
+    vl = vsetvl(...);
+    custom_vector_op(...);
+    avl -= vl;
+}
+```
+
+作者明确说，每轮处理 `vl × elements`，用 strip-mining 适配不同 polynomial dimension。
+
+所以 III-A 可以压成一句：
+
+> **他们没有重新设计 custom-vector 的寄存器长度、element width 和 loop model，而是让 custom crypto instruction 寄生在 RVV 的 SEW / LMUL / vl 机制上。**
+
+这个确实是比较干净的设计。
+
+---
+
+# III-B 才开始真正碰到模运算
+
+这部分比 III-A 更值得我们看。
+
+标题：
+
+> **Adapting Modular Arithmetic to Dynamic SEW**
+
+作者首先指出一个问题：
+
+很多已有 modular arithmetic accelerator：
+
+```text
+做一套 32-bit datapath
+```
+
+处理 16-bit 数据时只是：
+
+```text
+只用其中一半
+```
+
+于是：
+
+```text
+32-bit hardware
+┌───────────────┐
+│ used │ unused │
+└───────────────┘
+```
+
+16-bit workload 下硬件利用率很差。
+
+他们反过来设计：
+
+> **不要用大位宽兼容小位宽，而是用小位宽 primitive 拼大位宽。**
+
+这是这一节最核心的 hardware idea。
+
+---
+
+# 他们的基本粒度是 16-bit Montgomery
+
+定义一个：
+
+```text
+BasicMont
+```
+
+输入 16-bit chunk。
+
+核心算法：
+
+[
+temp = acc + x y
+]
+
+然后：
+
+[
+u = temp\mu \bmod 2^{16}
+]
+
+再：
+
+[
+temp = \frac{temp+Nu}{2^{16}}
+]
+
+最后：
+
+[
+temp =
+\begin{cases}
+temp-N,&temp\ge N\
+temp,&otherwise
+\end{cases}
+]
+
+也就是：
+
+```text
+multiply
+   ↓
+multiply by Montgomery constant
+   ↓
+add q*u
+   ↓
+shift / divide by 2^16
+   ↓
+conditional subtract q
+```
+
+
+
+---
+
+# 然后最关键的来了
+
+他们放两个 BasicMont：
+
+```text
+BasicMont A
+BasicMont B
+```
+
+但连接方式根据 SEW 动态变化。
+
+### SEW = 16
+
+两个独立：
+
+```text
+x0*y0 → BasicMont A → result0
+
+x1*y1 → BasicMont B → result1
+```
+
+所以：
+
+> 一拍的数据通路宽度能同时跑两个 16-bit modular multiplication。
+
+---
+
+### SEW = 32
+
+变成串联：
+
+```text
+32-bit X
+=
+x1 | x0
+
+        x0
+         │
+    BasicMont A
+         │
+      partial
+         │
+    BasicMont B
+         │
+        x1
+         │
+         ▼
+    32-bit result
+```
+
+所以两个 16-bit modular multiplier：
+
+```text
+并联 → 2×16 bit
+串联 → 1×32 bit
+```
+
+论文第 8 页 Fig.8 把这个画得非常清楚；两个 `BasicMont` 都是三阶段 pipeline。
+
+---
+
+# 这里有一个我们需要特别注意的点
+
+他们做的其实不是普通：
+
+```text
+SIMD packing
+```
+
+因为 32-bit 模乘不是简单：
+
+```text
+16-bit low mul
++
+16-bit high mul
+```
+
+就完事。
+
+Montgomery reduction 中存在：
+
+```text
+carry
+accumulator
+前一级结果 → 后一级输入
+```
+
+所以作者专门构造了一个 **interleaved Montgomery** 算法，使：
+
+```text
+16-bit BasicMont
+```
+
+既可以独立工作，又能 cascade 成 32-bit modular multiply。
+
+这才是 III-B 的算法-硬件 co-design 点。
+
+---
+
+# 对我们而言，III-B 真正值得记的是这个抽象
+
+不是：
+
+> 他们用了 Montgomery，我们也应该用 Montgomery。
+
+而是：
+
+```text
+先定义最小 arithmetic primitive
+          ↓
+让 datapath 可以组合
+          ↓
+不同 SEW 复用相同硬件
+          ↓
+ISA 仍然只暴露 vmod.mul
+```
+
+也就是：
+
+```text
+ISA:
+vmod.mul
+
+microarchitecture:
+SEW16 → parallel
+SEW32 → cascade
+```
+
+**ISA semantic 和具体 datapath organization 被分开了。**
+
+这个很重要。
+
+---
+
+# 但这里和我们的 64-bit Barrett 有明显断点
+
+他们到这里主要讨论：
+
+```text
+16 bit
+32 bit
+Montgomery
+```
+
+而我们是：
+
+```text
+64-bit SEW
+q ~ 50 bit
+vmulhu + vmul
+Barrett
+correction
+```
+
+所以 Fig.8 那套具体电路不能直接搬。
+
+真正可以借鉴的是：
+
+> 能不能找到一个更小的 64-bit modular primitive，使它既能单独做 `modmul/reduce`，又能被 butterfly 或别的 FHE kernel 复用？
+
+而不是直接造一个：
+
+```text
+Huge Barrett Box
+```
+
+---
+
+接下来 **III-C** 才是我觉得这篇真正有意思的一节：作者发现以前 NTT 的 dataflow **根本不适合标准 RVV instruction format**，于是他们不是去做更复杂的 shuffle hardware，而是**改 NTT 的 geometry 本身**，把 varied-geometry NTT 换成 constant-geometry NTT。
+
+这一节比前面更值得精读，因为它是真正的 **algorithm ↔ ISA co-design**。
+
+好，接着看 **III-C：Adapting NTT/INTT to Normative Vector Computation**。
+
+这一节比 III-A/B 更关键，因为它不是在改一个乘法器，而是在解决：
+
+> **NTT 的数据流，怎样才能“长得像”RVV 喜欢处理的向量数据流。**
+
+作者这里其实做了一个很典型的 **algorithm–ISA co-design**。
+
+---
+
+## 1. 先看问题：有了 butterfly 指令，为什么还不够？
+
+上一节我们已经有：
+
+```text
+vwbutterfly.ct ...
+vwbutterfly.gs ...
+```
+
+理论上，一条 custom instruction 可以做：
+
+```text
+ModMul + ModAdd + ModSub
+```
+
+也就是一个 butterfly。
+
+但 NTT 不是只做一次 butterfly。
+
+比如 8-point NTT，有：
+
+```text
+stage 1
+stage 2
+stage 3
+```
+
+每一级都要把不同的 coefficient 两两配对。
+
+问题就出在：
+
+> **不同 stage 的 pairing pattern 会变。**
+
+---
+
+# 2. 传统 VG-NTT 的麻烦是什么？
+
+论文把之前一些工作使用的方式叫：
+
+> **VG-NTT：Varied-Geometry NTT**
+
+也就是“变化几何”的 NTT。
+
+Figure 5 左边就是它。
+
+简单举个抽象例子。
+
+假设寄存器里面：
+
+```text
+[a0 a1 a2 a3 a4 a5 a6 a7]
+```
+
+某一级可能要：
+
+```text
+(a0,a4)
+(a1,a5)
+(a2,a6)
+(a3,a7)
+```
+
+下一层可能又变成：
+
+```text
+(a0,a2)
+(a1,a3)
+(a4,a6)
+(a5,a7)
+```
+
+再下一层：
+
+```text
+(a0,a1)
+(a2,a3)
+(a4,a5)
+(a6,a7)
+```
+
+也就是说：
+
+```text
+stage 1 pairing
+        ≠
+stage 2 pairing
+        ≠
+stage 3 pairing
+```
+
+这就是 varied geometry。
+
+---
+
+# 3. 为什么这对 RVV 很烦？
+
+因为 RVV 最舒服的情况是：
+
+```text
+v1 = [a0 a1 a2 a3]
+v2 = [b0 b1 b2 b3]
+
+然后：
+
+op v3, v1, v2
+```
+
+element 0 对 element 0：
+
+```text
+a0 ↔ b0
+```
+
+element 1 对 element 1：
+
+```text
+a1 ↔ b1
+```
+
+这种规则的 SIMD pairing。
+
+---
+
+但是 VG-NTT 可能要求：
+
+```text
+a0 ↔ a4
+a1 ↔ a5
+...
+```
+
+下一 stage 又要求：
+
+```text
+a0 ↔ a2
+a1 ↔ a3
+...
+```
+
+于是你就需要不断：
+
+```text
+shuffle
+permute
+rearrange
+```
+
+把 coefficient 搞成 butterfly 想要的排列。
+
+论文明确说，之前 VPQC 一类设计为了处理这种 irregular pairing，需要在 butterfly unit 前后放复杂 permutation network。
+
+这会增加硬件。
+
+---
+
+# 4. 更麻烦的是 destination register
+
+这个是 ISA 层的问题。
+
+想象一个 butterfly：
+
+[
+(a,b)\rightarrow(a',b')
+]
+
+它一次产生两个结果。
+
+如果这两个结果在 VG-NTT 里是散着放的，例如：
+
+```text
+result A:
+[a0' a2' a4' a6']
+
+result B:
+[a1' a3' a5' a7']
+```
+
+甚至更不规则，那么一条 butterfly 指令可能需要：
+
+```text
+两个 destination register
+```
+
+类似：
+
+```text
+butterfly vd1, vd2, vs1, vs2
+```
+
+作者认为这会和普通 RISC-V instruction encoding 的 single-destination 风格冲突。
+
+他们还指出，这种设计可能要求额外的高带宽/双端口存储。
+
+所以：
+
+```text
+VG-NTT
+   ↓
+irregular dataflow
+   ↓
+复杂 permutation
+   +
+多个 destination
+   ↓
+不适合标准 RVV
+```
+
+---
+
+# 5. 作者的解决办法非常有意思
+
+他们没有说：
+
+> 那我造一个更强大的 shuffle network。
+
+而是反过来：
+
+> **改 NTT 的 dataflow。**
+
+他们采用：
+
+# Constant-Geometry NTT
+
+简称：
+
+```text
+CG-NTT
+```
+
+论文 Fig. 5 右边。
+
+Constant Geometry 的意思可以先理解成：
+
+> **每一级 butterfly 的数据配对形式保持规则。**
+
+---
+
+# 6. CG-NTT 怎么规则？
+
+作者说，CG-NTT 中 coefficient pairing 可以始终保持：
+
+```text
+upper half
+    ↕
+lower half
+```
+
+一一对应。
+
+例如某个 vector register group：
+
+```text
+[a0 a1 a2 a3 | a4 a5 a6 a7]
+```
+
+可以把它想成：
+
+```text
+upper = [a0 a1 a2 a3]
+lower = [a4 a5 a6 a7]
+```
+
+butterfly 永远是：
+
+```text
+a0 ↔ a4
+a1 ↔ a5
+a2 ↔ a6
+a3 ↔ a7
+```
+
+计算完以后，数据会按照 CG-NTT 的规则重新组织，使下一 stage **依然能用类似的 upper/lower pairing**。
+
+作者因此说：
+
+> coefficient pairing follows a constant and simple pattern with upper and lower half coefficients paired one by one. 
+
+这就是 constant geometry 的核心。
+
+---
+
+# 7. 这个改变为什么对 RVV 特别有利？
+
+因为现在你的 butterfly instruction 就可以很正常：
+
+```text
+vs1 = 一组 coefficient
+vs2 = 另一组 coefficient
+```
+
+然后：
+
+```text
+vwbutterfly.ct.vvm
+```
+
+一次按 element 对 element 算。
+
+不再需要每一 stage 前：
+
+```text
+shuffle
+shuffle
+permute
+shuffle
+```
+
+作者明确说：
+
+> complex permutation network is no longer needed. 
+
+这其实是一个很大的硬件简化。
+
+---
+
+# 8. 更重要的是：结果可以落到一个 destination register group
+
+作者还特别强调：
+
+CG-NTT 的输出 coefficient 是**连续排列**的，没有中间的空洞。
+
+因此：
+
+```text
+butterfly output
+```
+
+可以满足：
+
+> **single destination register restriction**
+
+而不是需要两个奇怪 destination。
+
+所以它变成真正比较像正常 RVV：
+
+```text
+vd = butterfly(vs1, vs2, twiddle)
+```
+
+而不是：
+
+```text
+vd1, vd2 = weird_butterfly(...)
+```
+
+---
+
+# 9. 那 twiddle factor 怎么处理？
+
+这里作者也做了一个很“RVV”的选择。
+
+NTT butterfly 需要 twiddle factor：
+
+[
+\omega
+]
+
+通常你要给每个 coefficient pair 一个对应的 twiddle factor。
+
+以前可能有：
+
+```text
+special twiddle memory
+```
+
+作者这里说：
+
+> 直接复用 VRF 里的 `v0`，作为 twiddle factor 输入。
+
+而且他们参考了 RVV 的 `.vvm` instruction format。
+
+所以抽象上变成：
+
+```text
+vs1  = coefficients A
+vs2  = coefficients B
+v0   = twiddle factors
+
+          │
+          ▼
+
+vwbutterfly.ct.vvm
+
+          │
+          ▼
+vd
+```
+
+这很重要。
+
+因为：
+
+> twiddle factor 也留在 VRF 体系里。
+
+没有额外：
+
+```text
+twiddle SRAM
+special RF
+special address system
+```
+
+---
+
+# 10. 所以这一节到底改了什么？
+
+注意：
+
+**他们没有改 NTT 的数学结果。**
+
+他们改的是：
+
+> **NTT 的 dataflow / coefficient layout / stage organization。**
+
+从：
+
+```text
+数学上能算
+但是 vector pairing 很乱
+```
+
+变成：
+
+```text
+数学上仍然等价
+同时 pairing 很规则
+```
+
+于是算法开始主动适配 RVV。
+
+---
+
+# 11. 可以把 VG 和 CG 做成一个非常直观的对比
+
+### VG-NTT
+
+```text
+Stage 1:
+a0 ↔ a4
+a1 ↔ a5
+
+Stage 2:
+a0 ↔ a2
+a1 ↔ a3
+
+Stage 3:
+a0 ↔ a1
+a2 ↔ a3
+
+        ↓
+
+pairing 一直变
+
+        ↓
+
+需要 permutation
+```
+
+---
+
+### CG-NTT
+
+逻辑上变成：
+
+```text
+Stage 1:
+upper ↔ lower
+
+Stage 2:
+upper ↔ lower
+
+Stage 3:
+upper ↔ lower
+```
+
+数据本身在各 stage 之间按照特定布局流动，使得**硬件看到的 pairing 形式不变**。
+
+所以：
+
+```text
+Butterfly FU
+```
+
+看到的永远是一种规则输入。
+
+---
+
+# 12. 这里其实要区分两个“变化”
+
+这个很容易误解。
+
+不是说 CG-NTT 每一级完全算同样的数据。
+
+数学上的 twiddle factor、coefficient position当然还是在变化。
+
+变化的是：
+
+```text
+谁是 coefficient
+谁是 twiddle
+```
+
+但是硬件接口看起来保持：
+
+```text
+upper[i] ↔ lower[i]
+```
+
+所以作者把复杂性从：
+
+```text
+硬件 permutation network
+```
+
+转移到了：
+
+```text
+algorithmic data layout
+```
+
+这就是漂亮的地方。
+
+---
+
+# 13. 那跟我们有什么直接关系？
+
+这里第一次出现一个很值得我们以后拿来检查 FHE NTT 的问题。
+
+我们不能只问：
+
+> Ara 的 NTT 慢不慢？
+
+还应该问：
+
+> **我们现在 FHE NTT 的 coefficient layout，究竟是不是 RVV-friendly？**
+
+例如如果我们的 NTT 某一级需要：
+
+```text
+vrgather
+vslide
+permute
+load/store rearrangement
+```
+
+大量数据重排，
+
+那有两条路：
+
+### 路 1
+
+造：
+
+```text
+更强 shuffle FU
+```
+
+### 路 2
+
+像 ARV-Q：
+
+```text
+改变 NTT schedule/layout
+↓
+让每 stage 都适合 vector register
+```
+
+第二种可能根本不需要新增大型硬件。
+
+---
+
+# 14. 这跟 Barrett 的区别也很明显
+
+Barrett 的问题目前是：
+
+```text
+vmulhu
+ ↓
+vmul
+ ↓
+shift
+ ↓
+sub
+ ↓
+correction
+```
+
+主要是：
+
+> **计算依赖图。**
+
+而 NTT 的问题除了 arithmetic，还有：
+
+> **数据排列图。**
+
+所以以后我们做 NTT analysis 时，不能只 benchmark：
+
+```text
+vadd
+vmul
+vmulhu
+```
+
+还应该单独看：
+
+```text
+vrgather
+vslide
+indexed access
+permutation
+VRF residency
+```
+
+因为 NTT 很可能不是单纯 ModMul bottleneck。
+
+---
+
+# 15. 这一节最后作者真正得到什么？
+
+通过 CG-NTT：
+
+```text
+不需要复杂 permutation network
++
+单 destination
++
+twiddle factor 留在 VRF/v0
++
+标准 RVV 和 custom butterfly 可以合作
+```
+
+作者把它总结成：
+
+> 通过 algorithm–instruction co-design，避免 atypical instruction format 和 extra memory。
+
+这句话就是 III-C 的核心。
+
+---
+
+所以到这里，Section III 已经形成一个很清楚的三层设计：
+
+```text
+III-A
+让 custom instruction 继承
+SEW / LMUL / vl
+        │
+        ▼
+解决 datatype / vector-length 兼容
+
+
+III-B
+Multi-SEW modular arithmetic
+        │
+        ▼
+解决 ModAdd / ModSub / ModMul
+
+
+III-C
+Constant-Geometry NTT
+        │
+        ▼
+让 butterfly dataflow 适合 RVV
+```
+
+接下来 **III-D Memory Access Optimization** 也很值得看，而且和你的 FHE 更直接：他们发现即使 arithmetic 已经 custom 化，**如果 polynomial 每个 kernel 之间还要反复 VRF↔memory，收益照样被吃掉**，所以开始做 in-register polynomial buffering 和 kernel merging。这个部分和我们现在的 register-only / memory-full distinction 几乎可以直接对照。
+
+对，先把你这句话稍微校准一下：他们不是把“整个算法所有数据”永久放在寄存器里，而是尽量让**正在处理的一个 polynomial 在连续多个 stage / kernel 之间留在 VRF**，减少中间反复 `store → load`。论文明确说，他们通过 assembly-level register allocation，让一个 polynomial 尽可能跨多个计算阶段保留在 VRF；另外还把连续 kernel 合并，减少整条 polynomial 的往返内存访问。
+
+这就是 **III-D：Memory Access Optimization**。
+
+---
+
+## 1. 为什么他们前面做完 custom instruction 还不够？
+
+假设 NTT 每一级已经有：
+
+```text
+vwbutterfly
+```
+
+如果软件还是：
+
+```text
+load polynomial
+↓
+NTT stage 1
+↓
+store
+
+load
+↓
+NTT stage 2
+↓
+store
+
+load
+↓
+NTT stage 3
+↓
+store
+```
+
+那么虽然 butterfly 本身加速了，**大量性能还是浪费在 VRF ↔ memory 上**。
+
+所以作者做了两件事。
+
+第一件是：
+
+```text
+in-register polynomial buffering
+```
+
+也就是：
+
+```text
+memory
+  ↓
+ VRF
+  ↓
+stage 1
+  ↓
+stage 2
+  ↓
+stage 3
+  ↓
+...
+  ↓
+memory
+```
+
+第二件是：
+
+```text
+kernel merging
+```
+
+如果原来：
+
+```text
+kernel A
+store
+load
+kernel B
+store
+load
+kernel C
+```
+
+改成：
+
+```text
+load
+↓
+A
+↓
+B
+↓
+C
+↓
+store
+```
+
+论文 Fig.6 就是在展示这种 kernel merging。
+
+---
+
+# 2. 这一点对我们可以参考，但不能直接复制
+
+你刚才的判断是对的。
+
+他们实际的 polynomial 小很多。
+
+例如 Dilithium：
+
+[
+N=256,\quad SEW=32
+]
+
+一条 polynomial 大约：
+
+[
+256\times 4=1024\text{ B}
+]
+
+也就是 1 KiB。
+
+而我们：
+
+[
+N=4096,\quad SEW=64
+]
+
+一条 polynomial：
+
+[
+4096\times 8=32768\text{ B}=32\text{ KiB}
+]
+
+所以他们能认真考虑：
+
+> “整个 polynomial 跨多个 stage 都留在 VRF。”
+
+我们大概率只能变成：
+
+> **一个 tile / 一部分 coefficient 尽量留在 VRF，多做几个 stage 或连续 kernel 后再退出。**
+
+所以对我们更现实的版本可能是：
+
+```text
+4096 coefficients
+        ↓
+      tile 0
+        ↓
+  load once
+        ↓
+stage / modmul / correction
+        ↓
+尽可能多做几步
+        ↓
+store once
+
+      tile 1
+        ↓
+...
+```
+
+真正值得借的是：
+
+> **不要把 kernel boundary 当成必须的 memory boundary。**
+
+这个思想对 FHE 很重要。
+
+---
+
+# 3. 然后论文进入 Section IV：Architecture Overview
+
+从这里开始，他们从“ISA/算法设计”正式切到：
+
+> **这些 custom vector instructions 到底怎么接进真正的 RISC-V core？**
+
+整个 ARV-Q 分成三个部分：
+
+```text
+XuanTie C908 Core
+        │
+        ▼
+      VCEI
+Vector Custom Engine Interface
+        │
+        ▼
+     VCFUE
+Vector Custom Function Engine
+```
+
+VCEI + VCFUE 合起来叫：
+
+```text
+VCPU
+Vector Custom Processing Unit
+```
+
+
+
+这部分对我们开始非常有价值，因为已经不是 PQC 算法了，而是：
+
+> **custom vector instruction 怎么真正嵌进 RVV processor。**
+
+---
+
+# 4. VCEI 是干什么的？
+
+你可以先把它理解成：
+
+> **原本 C908 和新增 crypto FU 之间的“交通枢纽”。**
+
+它负责四件事：
+
+```text
+1. 接 custom instruction
+2. 从现有 RF 取 operand
+3. 检查依赖并拆 µop
+4. 把结果写回原 RF
+```
+
+而且它能访问三类寄存器：
+
+```text
+GIRF   integer register file
+FPRF   floating-point register file
+VRF    vector register file
+```
+
+不是把 VRF 数据 copy 到一个 crypto RF 再算。
+
+这个就是我们以后如果真往 Ara 里面塞：
+
+```text
+vmodmul
+vbarrett
+vbutterfly
+```
+
+最值得参考的地方之一。
+
+---
+
+# 5. 一条 custom vector instruction 进来后发生什么？
+
+路径可以先记成：
+
+```text
+custom vector instruction
+        ↓
+       IST
+        ↓
+      VCIDU
+        ↓
+      VCIS
+        ↓
+macro-op → micro-ops
+        ↓
+    µop queue
+        ↓
+ RAW/WAW check
+        ↓
+      VCFUE
+        ↓
+    execution
+        ↓
+    writeback
+```
+
+
+
+其中三个名字先解释。
+
+### IST
+
+Instruction Status Table。
+
+负责：
+
+```text
+这条 custom instruction 已经进来了没有？
+能不能往后发？
+是不是 speculative？
+后端堵不堵？
+```
+
+---
+
+### VCIDU
+
+custom instruction decoder。
+
+负责解释：
+
+```text
+这是什么 custom op？
+SEW 是多少？
+LMUL 是多少？
+vl 是多少？
+要去哪个 FU？
+```
+
+---
+
+### VCIS
+
+这个最关键：
+
+> **Vector Custom Instruction Splitter**
+
+把一条 ISA 层面的 vector instruction：
+
+```text
+vmodmul v8, v4, v6
+```
+
+拆成多个固定 datapath 宽度的 micro-op。
+
+---
+
+# 6. 为什么一定要拆？
+
+假设：
+
+```text
+VLEN = 512
+LMUL = 2
+```
+
+这条 vector register group 一共：
+
+[
+512\times2=1024\text{ bits}
+]
+
+而 custom execution datapath 不一定有 1024 bit 宽。
+
+假设后端一次只能吃：
+
+[
+128\text{ bits}
+]
+
+那自然：
+
+[
+1024/128=8
+]
+
+所以：
+
+```text
+1 vector instruction
+        ↓
+µop 0
+µop 1
+µop 2
+...
+µop 7
+```
+
+论文给出的拆分公式就是：
+
+[
+N_{\mu op}
+==========
+
+\left\lceil
+\frac{VLEN\times LMUL}{DPLEN}
+\right\rceil
+]
+
+同时 `vl` 不满的时候，tail 部分不会生成多余 µop。
+
+---
+
+# 7. 这个地方其实和 Ara 很像
+
+我们现在研究 Ara 时，你已经看到：
+
+```text
+一条 RVV instruction
+```
+
+并不意味着硬件瞬间处理整个 VL。
+
+它也是：
+
+```text
+vector instruction
+↓
+element groups / lane work
+↓
+FU accepts
+↓
+逐步完成
+```
+
+所以 ARV-Q 的：
+
+```text
+macro-op → µop
+```
+
+在概念上和 Ara 的：
+
+```text
+RVV instruction
+→ lane/element-group execution
+```
+
+是同一类事情。
+
+这也是为什么这篇比上一篇 XPQC 更值得看。
+
+---
+
+# 8. 然后后端 VCFUE 是什么？
+
+VCFUE 就是真正干活的地方。
+
+作者根据前面 Section II 提取的 operation clusters，直接把后端也按 cluster 分：
+
+```text
+VCFUE
+│
+├─ FFAC
+│   Finite Field Arithmetic Cluster
+│
+├─ SAC
+│   Sampling Cluster
+│
+├─ SHC
+│   SHA3 Hash Cluster
+│
+├─ BOC
+│   Binary Operation Cluster
+│
+└─ DSEC
+    De-/Serialization Cluster
+```
+
+
+
+这就是前面“operation abstraction”最终落实成硬件的地方。
+
+---
+
+# 9. 我们真正关心的是 FFAC
+
+因为：
+
+```text
+FFAC
+=
+Finite Field Arithmetic Cluster
+```
+
+里面负责：
+
+```text
+modular add
+modular sub
+modular mul
+NTT butterfly
+BMUL
+```
+
+也就是和我们 FHE 最重合的那一块。
+
+其核心硬件是：
+
+```text
+BUA
+Butterfly Unit Array
+```
+
+里面放四个 BFU 并行工作。
+
+于是整个数据路径：
+
+```text
+VRF
+ │
+ ▼
+VCEI
+ │
+ ▼
+instruction split
+ │
+ ▼
+µop queue
+ │
+ ▼
+FFAC
+ │
+ ▼
+BUA
+ │
+ ├─ BFU0
+ ├─ BFU1
+ ├─ BFU2
+ └─ BFU3
+ │
+ ▼
+writeback
+ │
+ ▼
+VRF
+```
+
+这就是它真正的硬件结构。
+
+---
+
+# 10. 这里有一个非常值得我们记住的数字
+
+作者没有随便决定 BUA 多宽。
+
+他们说 BUA throughput 被刻意设计成和原 C908 的 vector processing throughput 匹配：
+
+> 对应 VRF 的 **128-bit bank width**。
+
+这其实是非常重要的设计原则。
+
+如果以后我们给 Ara 加一个 Barrett/ModMul FU，不能说：
+
+> “我做个特别强的 512-bit modular multiplier。”
+
+因为如果：
+
+```text
+VRF read bandwidth
+lane bandwidth
+issue bandwidth
+writeback bandwidth
+```
+
+只能喂 128 bit/cycle，
+
+那么：
+
+```text
+512-bit ModFU
+```
+
+大部分时间可能都吃不饱。
+
+所以正确的问题应该是：
+
+> **Ara 现有 lane/VRF 能持续喂多少数据？custom FU 的吞吐应该配到哪里？**
+
+这一点和我们现在做 ceiling measurement 的思路非常一致。
+
+---
+
+## 到这里，论文已经从软件一路走到 RTL
+
+现在脉络其实很漂亮：
+
+```text
+Section II
+找 common operation
+        ↓
+Section III-A
+让 custom ISA 兼容 RVV datatype
+        ↓
+III-B
+设计 modular arithmetic primitive
+        ↓
+III-C
+改 NTT dataflow 配合 RVV
+        ↓
+III-D
+尽量让 polynomial 留在 VRF
+        ↓
+Section IV
+设计接口把 custom FU 真正接进 core
+        ↓
+Section V
+具体设计这些 FU
+```
+
+**下一步 Section V-A 就是这篇对我们最有技术价值的一段了。**
+
+它会真正展开：
+
+```text
+Multi-SEW modular adder
+Multi-SEW modular subtractor
+Multi-SEW Montgomery multiplier
+            ↓
+组成 BFU
+            ↓
+BFU array 怎么跑 NTT
+```
+
+这部分开始可以直接拿我们现在的 Barrett datapath 来对着看：他们到底把哪些依赖藏进了 FU，哪些仍然暴露成 vector instruction。
+
+好。现在只看 **Section V-A：Finite Field Arithmetic Cluster（FFAC）**。这一节终于把前面的 ISA 想法落实成真实 datapath 了。
+
+先抓住一张总图：
+
+```text
+                     FFAC
+                      │
+                 BUA（阵列）
+                      │
+        ┌─────────────┼─────────────┐
+       BFU           BFU           BFU ... ×4
+        │
+        ├─ Modular Adder
+        ├─ Modular Subtractor ×2
+        └─ Modular Multiplier
+                │
+            Montgomery
+```
+
+所以 **Montgomery 在最底层，Butterfly 在上一层，NTT 再在 Butterfly 上一层。**
+
+---
+
+## 1. 先看 Fig.8：最底层到底造了什么
+
+作者先造了三个基础 modular arithmetic unit：
+
+[
+\text{ModAdd},\quad \text{ModSub},\quad \text{ModMul}
+]
+
+而且这些单元都支持：
+
+```text
+SEW = 16
+SEW = 32
+```
+
+这个“multi-SEW”并不是 ISA 层随便说支持，而是真的改变了硬件 datapath。
+
+### ModAdd / ModSub
+
+内部实际有两条 16-bit datapath：
+
+```text
+       16-bit path A
+       16-bit path B
+```
+
+当：
+
+```text
+SEW = 16
+```
+
+就：
+
+```text
+a0 + b0 mod q  ─→ result0
+a1 + b1 mod q  ─→ result1
+```
+
+两个并行。
+
+当：
+
+```text
+SEW = 32
+```
+
+两条 16-bit path 不再独立，而是通过 carry propagation 合起来：
+
+```text
+low 16 bit
+    │ carry
+    ▼
+high 16 bit
+    │
+    ▼
+32-bit result
+```
+
+所以它的设计原则还是上一节讲的：
+
+> **从小位宽 primitive 往上拼大位宽，而不是拿一颗 32-bit 单元浪费一半去算 16-bit。**
+
+---
+
+# 2. Fig.8(b)：Modular Multiplier 更重要
+
+这里不是普通 multiplier。
+
+它里面有：
+
+```text
+BasicMont A
+BasicMont B
+```
+
+每个 `BasicMont` 都是一个 16-bit Montgomery modular multiplier，而且作者给每个 BasicMont 插了 **3 个 pipeline stage** 来缩短 critical path。
+
+然后还是两种模式。
+
+### SEW=16
+
+```text
+BasicMont A ─→ modmul0
+BasicMont B ─→ modmul1
+```
+
+并行。
+
+所以一次硬件资源做：
+
+[
+2\times 16\text{-bit modular multiplication}
+]
+
+### SEW=32
+
+变成：
+
+```text
+BasicMont A
+     │
+     ▼
+BasicMont B
+     │
+     ▼
+32-bit modular result
+```
+
+上一个 BasicMont 的输出喂给下一个，做两轮 16-bit Montgomery，拼出一个 32-bit modular multiply。
+
+所以这里的核心是：
+
+```text
+同样两颗 BasicMont
+
+SEW16 → 并行
+SEW32 → 串联
+```
+
+---
+
+# 3. 然后 Fig.9：他们开始“融合”
+
+现在有：
+
+```text
+ModAdd
+ModSub
+ModMul
+```
+
+如果仍然做成三条指令：
+
+```asm
+vmod.mul
+vmod.add
+vmod.sub
+```
+
+虽然已经比普通 RVV 快，但 NTT butterfly 还是存在：
+
+```text
+ModMul
+  ↓
+ModAdd / ModSub
+```
+
+的 instruction dependency。
+
+于是作者直接把这些 datapath 组合成一个：
+
+# BFU — Versatile Butterfly Unit
+
+一个 BFU 里面有：
+
+```text
+1 × modular multiplier
+1 × modular adder
+2 × modular subtractor
+```
+
+再加 mux 和控制逻辑。
+
+这才是真正值得我们注意的“融合”。
+
+---
+
+# 4. 为什么需要两个 subtractor？
+
+因为一个 BFU 不是只能做一种 NTT。
+
+它要支持：
+
+```text
+CT butterfly
+GS butterfly
+point-wise mod arithmetic
+Kyber BMUL
+```
+
+不同模式的数据流不一样。
+
+例如 CT 可以抽象成：
+
+[
+t=b\omega \pmod q
+]
+
+[
+a'=a+t\pmod q
+]
+
+[
+b'=a-t\pmod q
+]
+
+所以需要：
+
+```text
+             b
+             │
+          ModMul × ω
+             │
+             t
+         ┌───┴───┐
+         │       │
+      ModAdd    ModSub
+         │       │
+        a'      b'
+```
+
+而 GS butterfly 的乘法位置不一样，大致是先：
+
+[
+a+b,\quad a-b
+]
+
+再让其中一支乘 twiddle。
+
+因此 BFU 内部通过 mux 改 wiring，而不是为 CT 和 GS 各造一块完全独立硬件。
+
+作者称它 **versatile BFU**，就是这个意思。
+
+---
+
+# 5. 注意：他们没有删掉 `vmod.mul`
+
+这点很重要。
+
+同一颗 BFU 可以有两种使用层次：
+
+### 细粒度
+
+```text
+vmod.add
+vmod.sub
+vmod.mul
+```
+
+只调用里面相应 arithmetic unit。
+
+### 高粒度
+
+```text
+vwbutterfly.ct
+vwbutterfly.gs
+```
+
+同时激活：
+
+```text
+ModMul + ModAdd + ModSub
+```
+
+完成整个 butterfly。
+
+所以：
+
+```text
+                   BFU
+             ┌──────┼──────┐
+          ModAdd   ModSub   ModMul
+             ↑       ↑       ↑
+             │       │       │
+     细粒度 custom instructions
+
+同时三者组合
+             │
+             ▼
+       Butterfly instruction
+```
+
+这是一个很好的 ISA granularity 设计。
+
+它没有强迫所有 workload 都必须走 NTT 指令。
+
+---
+
+# 6. 然后作者复制四个 BFU：BUA
+
+论文不是只有一个 BFU，而是：
+
+> **4 个 BFU 并行组成 Butterfly Unit Array（BUA）。**
+
+而且这个“4”不是随便选的。
+
+作者说，他们把 BUA throughput 设计成和原 RISC-V Vector Processing Unit 的 throughput 一致，也就是对应 VLEN=512 VRF 的 **128-bit bank width**。
+
+所以 SEW=32 时：
+
+[
+128/32=4
+]
+
+一次正好：
+
+```text
+BFU0 → 一对 32-bit coefficients
+BFU1 → 一对
+BFU2 → 一对
+BFU3 → 一对
+```
+
+也就是每个 µop：
+
+# 4-way butterfly
+
+论文后面的 workflow 也明确说，每个 µop 执行 4 个并行 CT butterfly。
+
+---
+
+# 7. SEW=16 时发生什么？
+
+每个 BFU 自己就能同时处理两对 16-bit coefficient。
+
+所以：
+
+```text
+4 BFU × 2 pair/BFU
+```
+
+得到：
+
+# 8 个并行 butterfly
+
+作者直接给出：
+
+```text
+vlane = 8  when SEW=16
+vlane = 4  when SEW=32
+```
+
+
+
+所以完整结构是：
+
+```text
+                  BUA
+          ┌────┬────┬────┬────┐
+          BFU0 BFU1 BFU2 BFU3
+
+SEW32:     1    1    1    1
+          └──── 4 butterflies ──┘
+
+SEW16:     2    2    2    2
+          └──── 8 butterflies ──┘
+```
+
+这个就是他们所谓 **multi-SEW adaptive throughput** 的实际含义。
+
+---
+
+# 8. 那一条 NTT instruction 到底怎么跑？
+
+这部分 Fig.11 最值得看。
+
+作者拿 Dilithium 举例：
+
+```text
+VLEN = 512
+LMUL = 2
+SEW  = 32
+```
+
+所以一个 vector register group 大小：
+
+[
+512\times2=1024\text{ bits}
+]
+
+而后端 BUA 每次处理：
+
+[
+128\text{ bits}
+]
+
+于是：
+
+[
+1024/128=8
+]
+
+因此一条：
+
+```text
+vwbutterfly.ct ...
+```
+
+进入 VCEI 后不是“啪一下算完”，而是：
+
+```text
+vwbutterfly.ct
+      │
+      ▼
+     VCIS
+      │
+      ├─ µop0
+      ├─ µop1
+      ├─ µop2
+      ├─ µop3
+      ├─ µop4
+      ├─ µop5
+      ├─ µop6
+      └─ µop7
+```
+
+论文明确就是 **8 个 micro-ops**。
+
+---
+
+# 9. 每个 µop 又做什么？
+
+SEW=32，所以每个 µop：
+
+```text
+128 bit
+=
+4 × 32-bit coefficient lanes
+```
+
+于是：
+
+```text
+µop0
+ ↓
+BFU0 BFU1 BFU2 BFU3
+ ↓
+4 butterflies
+
+µop1
+ ↓
+BFU0 BFU1 BFU2 BFU3
+ ↓
+4 butterflies
+
+...
+```
+
+8 个 µop 全跑完：
+
+[
+8\times4=32
+]
+
+组并行向量 element work。
+
+这就是：
+
+```text
+ISA 看起来：
+1 条 vector butterfly instruction
+
+硬件里面：
+8 次 128-bit execution slices
+```
+
+---
+
+# 10. 这里和 Ara 的关系非常强
+
+你现在 Ara 里观察到的其实也是类似：
+
+```text
+一条 RVV vmulhu
+      ↓
+多个 element-group accepts
+      ↓
+lane/MFPU 逐块执行
+```
+
+所以 ARV-Q 的做法不是：
+
+> “custom instruction 绕过 vector machinery。”
+
+而是：
+
+> **custom instruction 仍然按照 vector length 拆成固定宽度工作单元，只不过每个工作单元送到新的专用 BFU。**
+
+这点对我们以后如果加 `vbarrett` 非常重要。
+
+合理的设计很可能不是：
+
+```text
+一颗 512-bit 巨型 Barrett
+```
+
+而是：
+
+```text
+vbarrett macro-op
+        │
+       split
+        │
+element group 0 → Barrett FU
+element group 1 → Barrett FU
+element group 2 → Barrett FU
+...
+```
+
+这样才能真正继承 Ara 原有的 vector execution model。
+
+---
+
+# 11. 最值得我们学习的其实是“他们融合到哪一层”
+
+这个设计不是极端的两种：
+
+### 太低
+
+```text
+vmul
+vmulh
+vadd
+vsub
+...
+```
+
+什么都暴露成 ISA。
+
+### 太高
+
+```text
+vntt
+```
+
+一条指令直接做完整 256-point NTT。
+
+他们选的是中间：
+
+```text
+ModAdd
+ModSub
+ModMul
+       ↓
+Butterfly
+```
+
+也就是把 **一个稳定、重复、局部的数据流** 作为最大的 fused primitive。
+
+而完整 NTT：
+
+```text
+stage0
+stage1
+stage2
+...
+```
+
+仍由软件调度。
+
+我认为这正是这篇对我们最有价值的一点。
+
+因为以后我们也很可能面临三个选择：
+
+```text
+最细：
+vmulhu / vmul / shift / sub / correction
+
+中间：
+vmodmul / vbarrett
+
+更高：
+vbutterfly
+
+极高：
+vntt
+```
+
+ARV-Q 明确倾向：
+
+> **不要把整个 NTT 黑盒化，而是融合高复用的 butterfly + modular arithmetic primitive。**
+
+---
+
+# 12. BMUL 又展示了另一个很漂亮的点
+
+Kyber 的 BMUL 比普通 butterfly 更复杂。
+
+作者说 BMUL 总共需要：
+
+[
+4\times16\text{-bit modular multiplication}
+]
+
+加：
+
+[
+5\times16\text{-bit modular add/sub}
+]
+
+一个 BFU 不够一次完成。
+
+怎么办？
+
+他们没有再造：
+
+```text
+专用 BMUL Unit
+```
+
+而是把两个 BFU 串联：
+
+```text
+BFU A
+  │
+  ▼
+BFU B
+```
+
+形成 systolic connection，分：
+
+```text
+BMUL0
+↓
+BMUL1
+```
+
+两个步骤完成。
+
+所以同样的 BFU：
+
+```text
+NTT → 4 个独立并行
+
+BMUL → 两两串联
+```
+
+也就是：
+
+```text
+        BFU0   BFU1   BFU2   BFU3
+
+NTT:     │      │      │      │
+         ↓      ↓      ↓      ↓
+       4-way parallel
+
+BMUL:    BFU0 → BFU1   BFU2 → BFU3
+           pair 0         pair 1
+```
+
+作者在 Fig.11 也明确说，FALCON NTT 可以配置成 8 个 equivalent BFU，而 Kyber BMUL 可以配置成两对 cascaded BFU。
+
+---
+
+## 这一节我们现在应该留下三个结论
+
+第一，他们真正加速的不是一个“万能乘法器”，而是：
+
+[
+\boxed{\text{configurable modular arithmetic datapath}}
+]
+
+然后由它组合成 BFU。
+
+第二，他们选择的主要 fusion boundary 是：
+
+[
+\boxed{\text{mod arithmetic} \rightarrow \text{butterfly}}
+]
+
+而不是整个 NTT。
+
+第三，这个 custom FU 的宽度**主动匹配现有 vector datapath 的 128-bit throughput**，而不是追求单独看起来很大的峰值。
+
+这三个点，尤其第三个，我觉得后面我们真讨论 Ara custom FU 时要反复回来对照。
+
+接下来 V-B/V-C 是 Sampling、code-based polynomial arithmetic，对我们主线价值明显下降；**更值得跳过去看的其实是 Section VII 的 evaluation**：作者到底证明了多少 cycle reduction、面积花了多少，以及 NTT/模算术这种融合最终对完整 Kyber/Dilithium贡献了多少。
+
+好，直接跳到 **Section VII：Evaluation**。这一节我们重点不看 side-channel，先看作者到底怎么证明：
+
+1. custom vector engine 值不值得；
+2. register-centric 有没有用；
+3. 面积代价多大；
+4. **以及他们有哪些关键东西其实没有证明。**
+
+这最后一点对我们尤其重要。
+
+---
+
+# 1. 先看实验平台
+
+他们不是 FPGA prototype，而是走到：
+
+```text
+Verilog RTL
+   ↓
+TSMC 22 nm
+   ↓
+synthesis
+   ↓
+place & route
+   ↓
+post-layout simulation
+```
+
+最终：
+
+* 最大频率：**650 MHz**
+* ARV-Q 整体 core area：**2.4025 mm²**
+* crypto ISE 新增 cell area：**0.167 mm²**
+* 折成 layout area 大约：**0.262 mm²**
+* 约 **568k equivalent gates**
+* **没有增加 SRAM**，因为继续复用原来的 RF/VRF。
+
+这一点先记住：
+
+> 他们 custom extension 的成本主要是 logic，而不是额外 memory。
+
+这和前面 shared VRF 的 architecture choice 是对应上的。
+
+---
+
+# 2. Table III 是什么？
+
+Table III 是完整 PQC 算法的性能。
+
+拿 Kyber-512 举例：
+
+```text
+KeyGen:   19.4 → 13.4 kCycles
+Encaps:   23.3 → 18.8 kCycles
+Decaps:   35.8 → 28.8 kCycles
+```
+
+这里为什么每项都有：
+
+```text
+19.4 / 13.4
+```
+
+这种两个数字？
+
+因为脚注明确说：
+
+> 对 Kyber 和 Dilithium，前一个是 **register-centric optimization 之前**，后一个是 **之后**。
+
+所以这其实给了我们一个很有价值的 ablation。
+
+---
+
+# 3. register-centric 到底带来多少？
+
+作者总结：
+
+* Kyber 总 cycles 降低 **超过 21.4%**
+* Dilithium 总 cycles 降低 **24.6%**
+
+
+
+比如 Kyber-512 Decaps：
+
+[
+35.8\rightarrow28.8\text{ kCycles}
+]
+
+大概少：
+
+[
+19.6%
+]
+
+KeyGen：
+
+[
+19.4\rightarrow13.4
+]
+
+更明显。
+
+所以你前面说“数据尽量留在寄存器里”不是一个小修小补。
+
+**他们完整算法里，单靠 memory/VRF scheduling 就能拿二十几个百分点。**
+
+---
+
+# 4. 这个结果对我们比它的 NTT speedup 更值得注意
+
+因为这是这篇里面少数比较干净的：
+
+```text
+同一硬件
+同一算法
+同一 ISA
+只改变数据驻留方式
+```
+
+的 before/after。
+
+也就是说这个 21–25% 比很多跨处理器 speedup 更有解释力。
+
+而我们 FHE polynomial 比他们大得多，所以不代表我们也能拿 20%，但它明确证明：
+
+> **即使已经有专用 ModMul / BFU，memory movement 依然足够大到改变 end-to-end performance。**
+
+---
+
+# 5. Table III 还有一个“24× speedup”，这个要谨慎看
+
+Kyber-512 最右边写：
+
+[
+24.0\times
+]
+
+Kyber-768：
+
+[
+24.3\times
+]
+
+Kyber-1024：
+
+[
+27.1\times
+]
+
+Dilithium 大概也是：
+
+[
+21\sim24\times
+]
+
+但注意：
+
+> **这个不是“custom instruction 比标准 RVV 快 24×”。**
+
+他们比较的是：
+
+```text
+ARV-Q
+vs
+state-of-the-art ARM Cortex-M4 software
+```
+
+论文明确这么定义。
+
+所以这个数字不能拿来回答：
+
+> BFU 比 `vmul + vadd + vsub` 快多少？
+
+完全不能。
+
+这点我们读论文时一定要警惕。
+
+---
+
+# 6. 这是这篇 evaluation 的第一个明显缺口
+
+我真正想知道的是这样的实验：
+
+```text
+同一台 C908 + RVV
+──────────────────
+
+Baseline:
+标准 RVV NTT
+
+vs
+
+Candidate:
+RVV + vwbutterfly
+```
+
+然后报告：
+
+```text
+NTT cycles
+instruction count
+VRF reads
+VRF writes
+modmul cycles
+butterfly cycles
+```
+
+**论文没有给我们这种干净对照。**
+
+至少 Table III/IV 没有。
+
+所以它证明：
+
+> “整个 ARV-Q 系统很快。”
+
+但没有非常严格地证明：
+
+> “这一条 `vwbutterfly` 本身贡献了多少。”
+
+这是和我们现在 methodology 很大的区别。
+
+---
+
+# 7. Table IV 更重要：他们拿什么和别人比？
+
+Table IV 比：
+
+* lightweight ISE；
+* VPQC；
+* matrix-extension processor；
+* pure hardware accelerator；
+* ARV-Q。
+
+他们比较：
+
+```text
+Process
+Method
+Supported algorithms
+Logic gates
+SRAM
+Area
+Frequency
+Cycles
+Time
+Energy
+Area × Time
+```
+
+所以作者不是只说：
+
+> 我最快。
+
+而是在强调：
+
+# area-performance tradeoff
+
+---
+
+# 8. 为什么他们特别强调 SRAM？
+
+这个细节很有意思。
+
+有些竞争工作有：
+
+```text
+24.75 KB
+34.82 KB
+228.5 KB
+```
+
+额外 SRAM。
+
+但只比较：
+
+```text
+logic gate count
+```
+
+就会非常不公平。
+
+作者专门把这些 SRAM 按工艺折成 area。
+
+他们指出 VPQC 虽然 SRAM 容量看起来不最大，但因为需要：
+
+> **dual-port、512-bit high-bandwidth SRAM**
+
+所以真正面积非常贵。
+
+而 ARV-Q：
+
+```text
+Additional SRAM = 0
+```
+
+这就是 shared VRF strategy 最终在 silicon cost 上体现出来的收益。
+
+---
+
+# 9. Table IV 里看 Kyber
+
+ARV-Q：
+
+```text
+22 nm
+568k gates
+0 SRAM
+650 MHz
+61.0 kCycles
+93.8 μs
+5.80 μJ
+```
+
+而论文重点对比的 [22]：
+
+```text
+28 nm
+581k gates
+24.75 KB SRAM
+540 MHz
+72.2 kCycles
+133.7 μs
+7.78 μJ
+```
+
+作者据此说 ARV-Q 在 Kyber：
+
+* latency 好 **1.43×**
+* energy 好 **1.34×**
+* area efficiency 好超过 **4.41×**
+
+Dilithium latency 是 **1.21×**。
+
+---
+
+# 10. 但这里出现了一个特别重要的现象
+
+Kyber 提升很好。
+
+到了 Dilithium：
+
+> ARV-Q 和 [22] 的 cycle 已经差不多。
+
+作者自己解释原因：
+
+# 数据量增加 → memory access 增加
+
+虽然 ARV-Q 能把：
+
+```text
+一个 polynomial
+```
+
+内部尽量留在 VRF，
+
+但处理：
+
+```text
+polynomial matrix/vector
+```
+
+时 VRF 放不下全部数据，所以 polynomial 与 polynomial 之间还是要去 memory。
+
+而竞争方案 [22] 有较大的 SRAM，可以把整个 polynomial matrix/vector 放进去。
+
+这段我觉得对我们特别重要。
+
+---
+
+# 11. 因为这已经预演了 FHE 会遇到的问题
+
+他们从：
+
+```text
+Kyber N=256
+```
+
+换到数据量更大的 Dilithium，就开始出现：
+
+```text
+VRF capacity
+      ↓
+inter-polynomial memory access
+      ↓
+算术加速收益被 memory 吃掉
+```
+
+而我们：
+
+```text
+N=4096
+SEW=64
+RNS 多 limb
+```
+
+数据规模比他们大得多。
+
+所以这篇论文自己其实已经暴露了 shared-VRF strategy 的边界：
+
+> **当 working set 大到不能 resident in VRF 时，custom arithmetic 再强，也会逐渐受到 memory hierarchy 限制。**
+
+这不是我们猜，是作者在 Dilithium evaluation 里自己观察到的。
+
+---
+
+# 12. 再看一个非常有意思的 power breakdown
+
+跑 Kyber-512 时：
+
+```text
+VCPU                     37.3%
+LSU                      17.8%
+其他
+```
+
+而 VCPU 里面：
+
+```text
+FFAC = 55.3% of VCPU
+```
+
+换成整个 system：
+
+[
+FFAC = 20.7%
+]
+
+
+
+也就是说做完一大套：
+
+```text
+Montgomery
+BFU
+custom modular arithmetic
+```
+
+以后：
+
+**LSU 仍然是系统里第二大的 power consumer。**
+
+作者后面做 side-channel 分析时甚至再次指出：
+
+> memory access 的 LSU 是重要 power source。
+
+从 architecture 角度看，这再次说明：
+
+```text
+crypto arithmetic
++
+data movement
+```
+
+必须一起看。
+
+---
+
+# 13. 所以这篇论文的 evaluation 真正证明了什么？
+
+我会分成“证明了”和“没证明”。
+
+### 它证明得比较扎实的
+
+**A. 这套 extension 可以真实综合、布局布线。**
+
+不是 simulator-only：
+
+```text
+22 nm
+650 MHz
+0.167 mm² cell logic
+```
+
+
+
+**B. shared existing RF 的确避免了额外 SRAM。**
+
+这个 architecture decision 有明确 area 后果。
+
+**C. register-centric optimization 确实重要。**
+
+完整 Kyber/Dilithium：
+
+[
+21.4%-24.6%
+]
+
+cycle reduction。
+
+**D. 数据量增大之后 memory 会重新成为限制。**
+
+作者在 Dilithium 上直接观察到了。
+
+---
+
+# 14. 但它没有回答我们最想知道的几个问题
+
+这几个我建议你直接记下来，因为以后读其他 ISA paper 也可以这样查。
+
+### 缺少 1：标准 RVV baseline
+
+我们想要：
+
+```text
+C908 + pure RVV NTT
+vs
+C908 + BFU NTT
+```
+
+没有很清楚。
+
+---
+
+### 缺少 2：per-instruction / per-kernel attribution
+
+没有告诉我们：
+
+```text
+vmod.mul saved X cycles
+vwbutterfly saved Y cycles
+sampling extension saved Z cycles
+```
+
+所以无法精确知道各 custom instruction 的价值。
+
+---
+
+### 缺少 3：没有 dependency-level explanation
+
+例如：
+
+```text
+普通 RVV butterfly：
+
+vmul
+→ reduction
+→ add/sub
+
+到底 stall 在哪里？
+
+fusion 消除了多少 RAW edge？
+```
+
+论文没有像我们现在做的那样追到这一层。
+
+---
+
+### 缺少 4：没有 VRF traffic attribution
+
+他们证明了 register-centric 有用，却没有把收益进一步拆成：
+
+```text
+减少多少 vector loads
+减少多少 vector stores
+减少多少 VRF WB
+减少多少 bytes
+```
+
+所以解释仍然偏 end-to-end。
+
+---
+
+# 15. 这反而让我更明确我们能从它那里学什么、不能学什么
+
+能学的是：
+
+```text
+RVV
++
+shared VRF
++
+custom macro instruction
++
+µop split
++
+matching datapath bandwidth
++
+reusable modular arithmetic FU
+```
+
+这个 architecture framework 很好。
+
+但**custom instruction 是否值得做的论证方法，我们不应该照抄它。**
+
+我们更应该继续现在这种：
+
+```text
+标准 RVV baseline
+        ↓
+primitive ceiling
+        ↓
+dependency graph
+        ↓
+software scheduling / multi-stream
+        ↓
+VRF/memory effects
+        ↓
+best-software baseline
+        ↓
+最后才评价 fusion
+```
+
+然后真正报告：
+
+```text
+cycles
+vector instruction count
+VRF R/W
+dependency edges
+FU utilization
+area
+```
+
+这样最后如果我们说：
+
+> `vmodmul` 或 butterfly 值得增加，
+
+证据会比“完整算法比 Cortex-M4 快 24×”强得多。
+
+---
+
+到这里其实这篇论文和我们 FHE 最相关的部分基本读完了。**下一件最值得做的不是继续读它的 side-channel，而是回头看 Table IV 里的 `[20] [21] [22]`：尤其 [22]，因为 ARV-Q 自己承认在 Dilithium 上被对方的大 SRAM 抵消了很多优势。**那篇可能能帮助我们理解：在“shared VRF”和“专用 local memory”之间，FHE 这种大 working set 到底更应该站哪边。

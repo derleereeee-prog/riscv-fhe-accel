@@ -1,0 +1,13 @@
+bundle	root	content	taxonomy	ready	blocker	action
+legacy_ntt_m5out	ntt	ntt/m5out/	existing phase taxonomy required	DEFERRED	historical provenance/date binding not closed	do not move/delete in Goal 3H
+legacy_ntt_bin	ntt	ntt/bin/	existing phase taxonomy required	DEFERRED	historical provenance/date binding not closed	do not move/delete in Goal 3H
+legacy_pmul_m5out	pmul	pmul/m5out/	existing phase taxonomy required	DEFERRED	historical provenance/date binding not closed	do not move/delete in Goal 3H
+legacy_pmul_bin	pmul	pmul/bin/	existing phase taxonomy required	DEFERRED	historical provenance/date binding not closed	do not move/delete in Goal 3H
+legacy_automorph_m5out	automorph	automorph/m5out/	existing phase taxonomy required	DEFERRED	historical provenance/date binding not closed	do not move/delete in Goal 3H
+legacy_automorph_results	automorph	automorph/results/	existing phase taxonomy required	DEFERRED	historical provenance/date binding not closed	do not move/delete in Goal 3H
+legacy_automorph_bin	automorph	automorph/bin/	existing phase taxonomy required	DEFERRED	historical provenance/date binding not closed	do not move/delete in Goal 3H
+legacy_decomp_bin	decomp	decomp/bin/	existing phase taxonomy required	DEFERRED	historical provenance/date binding not closed	do not move/delete in Goal 3H
+legacy_benchmark_m5out	benchmark	benchmark/m5out/	existing phase taxonomy required	DEFERRED	historical provenance/date binding not closed	do not move/delete in Goal 3H
+legacy_benchmark_logs	benchmark	benchmark/logs/	existing phase taxonomy required	DEFERRED	historical provenance/date binding not closed	do not move/delete in Goal 3H
+legacy_benchmark_bin	benchmark	benchmark/bin/	existing phase taxonomy required	DEFERRED	historical provenance/date binding not closed	do not move/delete in Goal 3H
+legacy_ntt	ntt	source variants	phase archive known but active dependency must remain explicit	DEFERRED	benchmark still links ntt objects	keep active root

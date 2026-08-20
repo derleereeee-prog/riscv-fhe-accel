@@ -1,0 +1,14 @@
+step	family_or_path	operation	result	timestamp	notes
+PREFLIGHT	G15	manifest/rebuild/reference validation	PASS	2026-08-18T19:39:50	exact family only
+PREFLIGHT	G16	manifest/rebuild/reference validation	PASS	2026-08-18T19:39:50	exact family only
+DELETE	example-ofhe-app/build/m5out/citations.bib	unlink exact G15/G16 path	PASS	2026-08-18T19:40:06	authorized generated output cleanup
+DELETE	example-ofhe-app/build/m5out/config.ini	unlink exact G15/G16 path	PASS	2026-08-18T19:40:06	authorized generated output cleanup
+DELETE	example-ofhe-app/build/m5out/config.json	unlink exact G15/G16 path	PASS	2026-08-18T19:40:06	authorized generated output cleanup
+DELETE	example-ofhe-app/build/m5out/stats.txt	unlink exact G15/G16 path	PASS	2026-08-18T19:40:06	authorized generated output cleanup
+DELETE	example-ofhe-app/build-scalar/m5out/citations.bib	unlink exact G15/G16 path	PASS	2026-08-18T19:40:06	authorized generated output cleanup
+DELETE	example-ofhe-app/build-scalar/m5out/config.ini	unlink exact G15/G16 path	PASS	2026-08-18T19:40:06	authorized generated output cleanup
+DELETE	example-ofhe-app/build-scalar/m5out/config.json	unlink exact G15/G16 path	PASS	2026-08-18T19:40:06	authorized generated output cleanup
+DELETE	example-ofhe-app/build-scalar/m5out/stats.txt	unlink exact G15/G16 path	PASS	2026-08-18T19:40:06	authorized generated output cleanup
+PARENT_CLEANUP	example-ofhe-app/build{,-scalar}/m5out	rmdir empty family dirs	PASS	2026-08-18T19:40:06	build parents retained
+POSTCHECK	G15/G16	protected-family hash scan and reference audit	PASS	2026-08-18T19:40:00+08:00	current live=0 unknown=0
+

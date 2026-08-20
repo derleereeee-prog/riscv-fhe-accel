@@ -1,0 +1,8 @@
+consumer	original_reference	replacement	reference_role	rewrite_required	portable	validation
+PROJECT_INDEX.md	research/ara_ntt_final_closeout/runs/n4096/BEST/source/	archives/phase/2026-08-15/ntt_closeout/experiment/runs/n4096/BEST/source/	CURRENT_LIVE_REFERENCE	YES	YES	resolves
+PROJECT_INDEX.md	research/ara_ntt_final_closeout/scripts/run_all.sh	external_repos/ara/apps/fhe_ntt_openfhe_n4096/run_active.sh	CURRENT_LIVE_REFERENCE	YES	YES	current runner exists
+worklog/ACTIVE_CAPABILITY_MAP.tsv	research/ara_ntt_final_closeout/scripts/run_all.sh	external_repos/ara/apps/fhe_ntt_openfhe_n4096/run_active.sh	CURRENT_LIVE_REFERENCE	YES	YES	current runner exists
+worklog/SCRIPT_CAPABILITY_MAP.tsv	research/ara_ntt_final_closeout/scripts/run_all.sh	external_repos/ara/apps/fhe_ntt_openfhe_n4096/run_active.sh	CURRENT_LIVE_REFERENCE	YES	YES	current runner exists
+worklog/SCRIPT_CAPABILITY_MAP.tsv	research/ara_ntt_final_closeout/scripts/collect_results.py	archives/phase/2026-08-15/ntt_closeout/experiment/scripts/collect_results.py	CURRENT_NAVIGATION	YES	YES	archive validator exists
+worklog/SCRIPT_CAPABILITY_MAP.tsv	research/ara_ntt_final_closeout/scripts/verify_closeout.py	archives/phase/2026-08-15/ntt_closeout/experiment/scripts/verify_closeout.py	CURRENT_NAVIGATION	YES	YES	archive validator exists
+analysis/ntt/closeout/README.md	research/ara_ntt_final_closeout/	archives/phase/2026-08-15/ntt_closeout/experiment/	CURRENT_NAVIGATION	YES	YES	archive layout documented

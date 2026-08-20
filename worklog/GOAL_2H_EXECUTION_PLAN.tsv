@@ -1,0 +1,14 @@
+bundle_id	step	source	target	operation	excluded	reason	status
+B2G-MD	PREFLIGHT	research/ara_moddown_full_branchless_v2	archives/phase/2026-08-15/moddown_a2/experiment	verify source/target/writer	NO	target absent; current writer NO	PASS
+B2G-MAC	PREFLIGHT	research/ara_modular_mac_full_branchless_v1	archives/phase/2026-08-15/modular_mac_m1/experiment	verify source/target/writer	NO	target absent; current writer NO	PASS
+B2G-ILP	PREFLIGHT	research/ara_ntt_cross_butterfly_ilp	archives/phase/2026-08-15/ntt_ilp/experiment	verify source/target/writer	NO	target absent; current writer NO	PASS
+B2G-DEP	PREFLIGHT	research/ara_ntt_dependency_closure	archives/phase/2026-08-15/ntt_dependency/experiment	verify source/target/writer	NO	target absent; current writer NO	PASS
+B2G-BAR	PREFLIGHT	research/ara_barrett_vminu_correction	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment	SKIP	YES	promoted analysis hardcodes old research runs path; prohibited to modify analysis	SKIPPED
+B2G-MD	STAGE_COPY	research/ara_moddown_full_branchless_v2	archives/phase/2026-08-15/moddown_a2/experiment	exact hierarchy copy	NO	diff -qr clean	PASS
+B2G-MAC	STAGE_COPY	research/ara_modular_mac_full_branchless_v1	archives/phase/2026-08-15/modular_mac_m1/experiment	exact hierarchy copy	NO	diff -qr clean	PASS
+B2G-ILP	STAGE_COPY	research/ara_ntt_cross_butterfly_ilp	archives/phase/2026-08-15/ntt_ilp/experiment	exact hierarchy copy	NO	diff -qr clean	PASS
+B2G-DEP	STAGE_COPY	research/ara_ntt_dependency_closure	archives/phase/2026-08-15/ntt_dependency/experiment	exact hierarchy copy	NO	diff -qr clean	PASS
+B2G-MD	REFERENCE_REWRITE	current metadata/archive reports	current metadata/archive reports	approved path rewrites	NO	portable archive targets only	PASS
+B2G-MAC	REFERENCE_REWRITE	current metadata/archive reports	current metadata/archive reports	approved path rewrites	NO	portable archive targets only	PASS
+B2G-ILP	REFERENCE_REWRITE	current metadata/archive reports	current metadata/archive reports	approved path rewrites	NO	portable archive targets only	PASS
+B2G-DEP	REFERENCE_REWRITE	current metadata/archive reports	current metadata/archive reports	approved path rewrites	NO	portable archive targets only	PASS

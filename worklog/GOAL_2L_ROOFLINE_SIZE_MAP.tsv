@@ -1,0 +1,9 @@
+path	bytes	file_count	measurement_method	ownership	notes
+report/roofline_ara_fhe/	7420730164	2084	du/find	mixed; split below	No physical migration performed.
+report/roofline_ara_fhe/logs/	7101395484	1591	du/find	FROZEN_CANONICAL_EVIDENCE	Preserve; no deletion.
+report/roofline_ara_fhe/data/	317119850	185	du/find	FROZEN_SUPPORTING_EVIDENCE	Preserve; no global rebuildable claim.
+report/roofline_ara_fhe/figures/	909250	85	du/find	FROZEN_SUPPORTING_EVIDENCE	Preserve supporting plots.
+report/roofline_ara_fhe/graphs/	322601	8	du/find	FROZEN_SUPPORTING_EVIDENCE	Preserve observer graphs.
+report/roofline_ara_fhe/scripts/ (real files)	537380	89	du/find	HISTORICAL_TOOLING	No current writer promotion.
+report/roofline_ara_fhe/scripts/__pycache__/	539364	36	du/find	CACHE_TEMPORARY	Not deleted in this goal.
+report/roofline_ara_fhe/*.md	~0.5M	90	du/find	FROZEN_CANONICAL_EVIDENCE	Root report set.

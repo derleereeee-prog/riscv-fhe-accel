@@ -1,0 +1,13 @@
+scope	input_runs_root	check	expected	observed_old	observed_archive	status	notes
+OLD_ROOT	research/ara_barrett_vminu_correction/runs	analyzer invocation	V13_STATUS=PASS	V13_STATUS=PASS	NOT_APPLICABLE	PASS	read-only semantic baseline performed from frozen trace copy
+OLD_ROOT	research/ara_barrett_vminu_correction/runs	baseline full-kernel cycles	83457	83457	NOT_APPLICABLE	PASS	monitor and V12 off/on agree
+OLD_ROOT	research/ara_barrett_vminu_correction/runs	Candidate S full-kernel cycles	68610	68610	NOT_APPLICABLE	PASS	monitor and V12 off/on agree
+OLD_ROOT	research/ara_barrett_vminu_correction/runs	cycle delta	14847	14847	NOT_APPLICABLE	PASS	baseline minus Candidate S
+OLD_ROOT	research/ara_barrett_vminu_correction/runs	full-kernel reduction pct	17.79	17.79	NOT_APPLICABLE	PASS	frozen trace result
+ARCHIVE_ROOT	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/runs	analyzer invocation	V13_STATUS=PASS	NOT_APPLICABLE	V13_STATUS=PASS	PASS	explicit --runs-root invocation
+ARCHIVE_ROOT	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/runs	baseline full-kernel cycles	83457	NOT_APPLICABLE	83457	PASS	monitor and V12 off/on agree
+ARCHIVE_ROOT	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/runs	Candidate S full-kernel cycles	68610	NOT_APPLICABLE	68610	PASS	monitor and V12 off/on agree
+ARCHIVE_ROOT	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/runs	cycle delta	14847	NOT_APPLICABLE	14847	PASS	baseline minus Candidate S
+ARCHIVE_ROOT	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/runs	full-kernel reduction pct	17.79	NOT_APPLICABLE	17.79	PASS	frozen trace result
+CROSS_ROOT	old vs archive v13_data	output file set and bytes	identical	identical	identical	PASS	all generated CSV outputs byte-identical; no benchmark rerun
+CROSS_ROOT	old vs archive v13_data	Candidate S attribution	UNPROVEN_CURRENT_EQUIVALENCE preserved	preserved	preserved	PASS	analyzer portability does not assert source equivalence

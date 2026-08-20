@@ -1,0 +1,9 @@
+consumer	original_reference	replacement	reference_role	rewrite_required	portable	validation
+PROJECT_INDEX.md	research/ara_barrett_vminu_correction/runs/v13_candidate_s/app.elf	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/runs/v13_candidate_s/app.elf	CURRENT_LIVE_REFERENCE	YES	YES	resolves
+PROJECT_INDEX.md	research/ara_barrett_vminu_correction/RESULTS.md	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/RESULTS.md	CURRENT_LIVE_REFERENCE	YES	YES	resolves
+worklog/ACTIVE_CAPABILITY_MAP.tsv	research/ara_barrett_vminu_correction/RESULTS.md	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/RESULTS.md	CURRENT_LIVE_REFERENCE	YES	YES	resolves
+worklog/SCRIPT_CAPABILITY_MAP.tsv	research/ara_barrett_vminu_correction/run_ab.sh	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/run_ab.sh	CURRENT_NAVIGATION	YES	YES	historical runner now archive-located
+worklog/SCRIPT_CAPABILITY_MAP.tsv	research/ara_barrett_vminu_correction/analyze_v13.py	analysis/barrett/candidate_s/analyze_v13.py	CURRENT_NAVIGATION	YES	YES	canonical analyzer
+analysis/barrett/candidate_s/README.md	research/ara_barrett_vminu_correction/RESULTS.md	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/RESULTS.md	CURRENT_LIVE_REFERENCE	YES	YES	resolves
+CANONICAL_ASSET_MAP.tsv	research/ara_barrett_vminu_correction/	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/	CURRENT_NAVIGATION	YES	YES	canonical result entry resolves
+CURRENT_PROJECT_MAP.tsv	research/ara_barrett_vminu_correction	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment	CURRENT_NAVIGATION	YES	YES	current project entry resolves

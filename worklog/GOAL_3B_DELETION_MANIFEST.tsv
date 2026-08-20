@@ -1,0 +1,5 @@
+item_id	path	classification	size_before	file_count_before	producer	rebuild_validation	current_readers	deletion_authorized	deleted_bytes	deleted_files	root_removed	status
+R01	.venv-ara	GENERATED_REBUILDABLE	82271263	2349	Python 3.12 + numpy 2.5.1	PASS_WITH_RECREATE_PRECONDITION	hardware_baseline and NTT observer scripts	NO	0	0	NO	ROLLED_BACK; current scripts require existing path and do not auto-create
+R02	.venv-roofline	GENERATED_REBUILDABLE	175198939	4384	Python 3.12 + exact 11-package freeze	PASS	no current path reader; analysis uses python3	YES	175198939	4384	NO	PASS
+C01	research/ara_barrett_vminu_correction/__pycache__	EXCLUDED_CACHE	27235	1	Python import bytecode	PASS	none	YES	27235	1	YES	PASS; empty legacy root removed
+C02	report/roofline_ara_fhe/scripts/__pycache__	EXCLUDED_CACHE	539364	36	Python import bytecode	PASS	none	YES	539364	36	YES	PASS; empty legacy root removed

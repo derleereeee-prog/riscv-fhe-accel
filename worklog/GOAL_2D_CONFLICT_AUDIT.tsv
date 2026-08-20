@@ -1,0 +1,9 @@
+capability	field	source_document_a	value_a	source_document_b	value_b	resolution	authoritative_value	status
+Barrett	development_source	PROJECT_INDEX.md	external_repos/ara/apps/fhe_barrett/	ACTIVE_CAPABILITY_MAP.tsv	external_repos/ara/apps/fhe_barrett	confirmed; frozen Candidate S remains separate	external_repos/ara/apps/fhe_barrett/	RESOLVED
+Barrett	observer	PROJECT_INDEX.md	V8/V12/V6c/V10	OBSERVER_CAPABILITY_MAP.tsv	V8,V12,V6c,V10	use question-specific mapping	V8 RAW; V12 cadence; V6c VLSU/WB; V10 gating	RESOLVED
+NTT N=1024	canonical_result	PROJECT_INDEX.md	I4 archive	ACTIVE_CAPABILITY_MAP.tsv	previously legacy software	corrected to I4 archive	archives/phase/2026-08-15/ntt_ilp/RESULTS.md	RESOLVED
+NTT N=4096	source_relation	PROJECT_INDEX.md	current app plus evidence	CANONICAL_SOURCE_TRUTH_MAP.tsv	IDENTICAL_HASH for main/kernel/data	added explicit hash relation	IDENTICAL_HASH	RESOLVED
+ModDown	development_source	PROJECT_INDEX.md	worktree plus frozen source	CANONICAL_SOURCE_TRUTH_MAP.tsv	NONE	remove unsupported current claim	NONE / NO_CANONICAL_WRITABLE_SOURCE	RESOLVED
+MAC	development_source	PROJECT_INDEX.md	worktree plus frozen source	CANONICAL_SOURCE_TRUTH_MAP.tsv	NONE	remove unsupported current claim	NONE / NO_CANONICAL_WRITABLE_SOURCE	RESOLVED
+all	historical provenance	GOAL_2C_FINAL_REPORT.md	partial/open blockers	CANONICAL_SOURCE_TRUTH_MAP.tsv	layer status	retain blocker status; source truth is authoritative here	layer map plus explicit gaps	RESOLVED
+all	canonical classification	DOCUMENT_RELATION_MAP.tsv	historical/current index rows	CANONICAL_SOURCE_TRUTH_MAP.tsv	new source-layer model	Goal 2D map supersedes ambiguous source wording; historical map untouched	CANONICAL_SOURCE_TRUTH_MAP.tsv	RESOLVED

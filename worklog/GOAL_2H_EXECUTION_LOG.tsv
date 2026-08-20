@@ -1,0 +1,28 @@
+bundle_id	step	operation	source	target	pre_hash	post_hash	result	timestamp	notes
+B2G-MD	PREFLIGHT	verify	research/ara_moddown_full_branchless_v2	archives/phase/2026-08-15/moddown_a2/experiment	NA	NA	PASS	2026-08-17T21:26:06+08:00	target absent; source exists; writer NO
+B2G-MD	STAGE_COPY	copy	research/ara_moddown_full_branchless_v2	archives/phase/2026-08-15/moddown_a2/experiment	NA	NA	PASS	2026-08-17T21:26:06+08:00	file hierarchy and diff verified
+B2G-MD	REFERENCE_REWRITE	rewrite approved live references	current metadata	archive report/new target	NA	NA	PASS	2026-08-17T21:26:06+08:00	portable; no historical literals changed
+B2G-MD	VALIDATE	validate staged	archives/phase/2026-08-15/moddown_a2/experiment	archives/phase/2026-08-15/moddown_a2/experiment	NA	NA	PASS	2026-08-17T21:26:06+08:00	critical files, links, counts verified
+B2G-MAC	PREFLIGHT	verify	research/ara_modular_mac_full_branchless_v1	archives/phase/2026-08-15/modular_mac_m1/experiment	NA	NA	PASS	2026-08-17T21:26:06+08:00	target absent; source exists; writer NO
+B2G-MAC	STAGE_COPY	copy	research/ara_modular_mac_full_branchless_v1	archives/phase/2026-08-15/modular_mac_m1/experiment	NA	NA	PASS	2026-08-17T21:26:06+08:00	file hierarchy and diff verified
+B2G-MAC	REFERENCE_REWRITE	rewrite approved live references	current metadata	archive report/new target	NA	NA	PASS	2026-08-17T21:26:06+08:00	portable; no historical literals changed
+B2G-MAC	VALIDATE	validate staged	archives/phase/2026-08-15/modular_mac_m1/experiment	archives/phase/2026-08-15/modular_mac_m1/experiment	NA	NA	PASS	2026-08-17T21:26:06+08:00	critical files, links, counts verified
+B2G-ILP	PREFLIGHT	verify	research/ara_ntt_cross_butterfly_ilp	archives/phase/2026-08-15/ntt_ilp/experiment	NA	NA	PASS	2026-08-17T21:26:06+08:00	target absent; source exists; writer NO
+B2G-ILP	STAGE_COPY	copy	research/ara_ntt_cross_butterfly_ilp	archives/phase/2026-08-15/ntt_ilp/experiment	NA	NA	PASS	2026-08-17T21:26:06+08:00	file hierarchy and diff verified
+B2G-ILP	REFERENCE_REWRITE	rewrite approved live references	current metadata	archive report/new target	NA	NA	PASS	2026-08-17T21:26:06+08:00	portable; no historical literals changed
+B2G-ILP	VALIDATE	validate staged	archives/phase/2026-08-15/ntt_ilp/experiment	archives/phase/2026-08-15/ntt_ilp/experiment	NA	NA	PASS	2026-08-17T21:26:06+08:00	critical files, links, counts verified
+B2G-DEP	PREFLIGHT	verify	research/ara_ntt_dependency_closure	archives/phase/2026-08-15/ntt_dependency/experiment	NA	NA	PASS	2026-08-17T21:26:06+08:00	target absent; source exists; writer NO
+B2G-DEP	STAGE_COPY	copy	research/ara_ntt_dependency_closure	archives/phase/2026-08-15/ntt_dependency/experiment	NA	NA	PASS	2026-08-17T21:26:06+08:00	file hierarchy and diff verified
+B2G-DEP	REFERENCE_REWRITE	rewrite approved live references	current metadata	archive report/new target	NA	NA	PASS	2026-08-17T21:26:06+08:00	portable; no historical literals changed
+B2G-DEP	VALIDATE	validate staged	archives/phase/2026-08-15/ntt_dependency/experiment	archives/phase/2026-08-15/ntt_dependency/experiment	NA	NA	PASS	2026-08-17T21:26:06+08:00	critical files, links, counts verified
+B2G-BAR	PREFLIGHT	skip	research/ara_barrett_vminu_correction	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment	NA	NA	SKIPPED	2026-08-17T21:26:06+08:00	analysis/barrett/candidate_s/analyze_v13.py hardcodes old root; no analysis modification authorized
+B2G-MD	REMOVE_SOURCE	delete authorized old bundle	research/ara_moddown_full_branchless_v2	archives/phase/2026-08-15/moddown_a2/experiment	NA	NA	PASS	2026-08-17T21:27:19+08:00	all files removed after staged diff/link/hash validation
+B2G-MAC	REMOVE_SOURCE	delete authorized old bundle	research/ara_modular_mac_full_branchless_v1	archives/phase/2026-08-15/modular_mac_m1/experiment	NA	NA	PASS	2026-08-17T21:27:19+08:00	all files removed after staged diff/link/hash validation
+B2G-ILP	REMOVE_SOURCE	delete authorized old bundle	research/ara_ntt_cross_butterfly_ilp	archives/phase/2026-08-15/ntt_ilp/experiment	NA	NA	PASS	2026-08-17T21:27:19+08:00	all files removed after staged diff/link/hash validation
+B2G-DEP	REMOVE_SOURCE	delete authorized old bundle	research/ara_ntt_dependency_closure	archives/phase/2026-08-15/ntt_dependency/experiment	NA	NA	PASS	2026-08-17T21:27:19+08:00	all files removed after staged diff/link/hash validation
+B2G-BAR	SKIP	no mutation	research/ara_barrett_vminu_correction	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment	NA	NA	SKIPPED	2026-08-17T21:27:19+08:00	canonical analysis hardcoded old root; prohibited to modify analysis
+B2G-MD	POST_VALIDATE	current navigation scan	PROJECT_INDEX.md; worklog/*.tsv	PROJECT_INDEX.md; worklog/*.tsv	NA	NA	PASS	2026-08-17T21:35:00+08:00	zero stale live references; target links resolve
+B2G-MAC	POST_VALIDATE	current navigation scan	PROJECT_INDEX.md; worklog/*.tsv	PROJECT_INDEX.md; worklog/*.tsv	NA	NA	PASS	2026-08-17T21:35:00+08:00	zero stale live references; target links resolve
+B2G-ILP	POST_VALIDATE	canonical report links	archives/phase/2026-08-15/ntt_ilp/RESULTS.md	archives/phase/2026-08-15/ntt_ilp/RESULTS.md	NA	NA	PASS	2026-08-17T21:35:00+08:00	portable experiment links resolve
+B2G-DEP	POST_VALIDATE	canonical report links	archives/phase/2026-08-15/ntt_dependency/FINAL_REPORT.md	archives/phase/2026-08-15/ntt_dependency/FINAL_REPORT.md	NA	NA	PASS	2026-08-17T21:35:00+08:00	portable experiment links resolve
+B2G-BAR	POST_VALIDATE	blocker confirmation	analysis/barrett/candidate_s/analyze_v13.py	analysis/barrett/candidate_s/analyze_v13.py	NA	NA	SKIPPED	2026-08-17T21:35:00+08:00	old runs path intentionally retained; bundle not moved

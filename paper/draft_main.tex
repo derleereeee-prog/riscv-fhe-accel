@@ -1,0 +1,182 @@
+% ============================================================
+% Paper draft — main body (Methodology + Evaluation + Discussion)
+% Front matter (abstract / intro / background / related work) deferred.
+% All numbers are gem5 O3CPU measurements (VLEN=512, OpenFHE 1.3.1).
+% ============================================================
+\documentclass[conference]{IEEEtran}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+\begin{document}
+
+% ------------------------------------------------------------
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Vectorized FHE Primitives}
+We accelerate the dominant compute kernels on the CKKS and TFHE hot paths of
+OpenFHE using RISC-V Vector (RVV~1.0) intrinsics, \emph{without modifying the
+OpenFHE algorithms}. For the forward/inverse NTT we \emph{reuse} the
+Korn--Lambiotte/Pease vectorized formulation of Rodrigues~et~al.~\cite{rodrigues2025},
+which is the de-facto state of the art for RVV NTT; our contribution is not the
+NTT kernel itself but its integration into the operator- and end-to-end paths
+evaluated here. The primitives we design and vectorize ourselves are:
+(i)~Barrett modular multiplication (Shoup variant);
+(ii)~the RNS basis conversion \texttt{ApproxSwitchCRTBasis};
+(iii)~the automorphism (Galois) permutation;
+(iv)~modular add/sub; and
+(v)~the TFHE-specific signed digit (gadget) decomposition, which has no analogue
+in prior CKKS/BGV/BFV-focused work.
+Each kernel operates on 64-bit residues with \texttt{LMUL} tuned per kernel.
+
+\subsection{Non-intrusive Runtime Replacement}
+Rather than forking OpenFHE, we inject our kernels through three link-/compile-time
+mechanisms that require no change to the library's call sites:
+(a)~\emph{header COMDAT weak-symbol override} for template/inline functions
+(NTT, Barrett, modadd), realized by adding an \texttt{if constexpr} 64-bit branch
+in the installed headers;
+(b)~\emph{strong-symbol override} via a separate object linked ahead of the static
+archive with \texttt{-Wl,--allow-multiple-definition}, used for
+\texttt{ApproxSwitchCRTBasis} and the TFHE signed digit decomposition; and
+(c)~\emph{undefined-reference resolution}, where a symbol called from inside the
+archive is satisfied by our object at final link.
+This lets a single benchmark be linked against either a scalar build or our RVV
+build, isolating the effect of vectorization.
+
+\subsection{Three Baselines}
+\label{sec:baselines}
+A central methodological point is that ``the speedup'' is ambiguous unless the
+\emph{scalar baseline} is pinned down. We therefore report against three baselines,
+all verified at the binary level with \texttt{llvm-objdump}:
+\begin{itemize}
+  \item \textbf{Pure scalar} (\texttt{-march=rv64gc}): the V extension is absent
+        from the ISA, so the compiler emits \emph{zero} vector instructions. This
+        is the ``total benefit of vectorization'' reference.
+  \item \textbf{Auto-vectorized} (\texttt{-march=rv64gcv}, pristine source): the
+        same compiler is free to auto-vectorize. The speedup over this baseline is
+        the \emph{marginal} gain of hand-written RVV over the compiler.
+  \item \textbf{Hand-written scalar control}: a hand-coded scalar NTT compiled with
+        auto-vectorization disabled, used as a kernel-level reference comparable to
+        prior work.
+\end{itemize}
+We confirmed that the pure-scalar library and binaries contain $0$ vector
+instructions, that the scalar binaries never call our injected symbols, and that
+the RVV binaries do.
+
+\subsection{Measuring Key-Generation-Heavy Operations}
+\label{sec:split}
+End-to-end TFHE gate bootstrapping requires bootstrapping-key generation
+(Gaussian sampling of ${\sim}503$ keys), which is infeasible to simulate in gem5.
+We split the workload: key generation, encryption, and serialization run on the
+host under \texttt{qemu-user} (functional emulation, ${\sim}1$\,min), and gem5
+deserializes the context, keys, and ciphertexts and times \emph{only} the
+homomorphic computation. The same scheme is used for CKKS matrix--vector
+multiplication, whose rotation-key generation is likewise prohibitive in gem5.
+This yields true end-to-end cycle counts rather than component extrapolations.
+
+% ------------------------------------------------------------
+\section{Evaluation}
+\label{sec:eval}
+
+\subsection{Setup}
+All measurements use the gem5~v24.1 out-of-order RISC-V core
+(\texttt{RV64GCV}, VLEN${=}512$, 12-wide issue) with \texttt{rdcycle} timing,
+OpenFHE~1.3.1, \texttt{MATHBACKEND}${=}4$. CKKS uses $N{=}4096$; TFHE uses the
+STD128 parameter set ($N{=}1024$, $n{=}503$).
+
+\subsection{Per-Operator Speedups}
+Table~\ref{tab:main} reports cycle counts and speedups against all three
+baselines. Kernel- and operator-level results are direct gem5 measurements;
+all end-to-end operations (EvalRotate, EvalMult, MatVec, TFHE gate bootstrap)
+are measured end to end via the split scheme of Sec.~\ref{sec:split}.
+
+\begin{table}[t]
+\centering
+\caption{Cycle counts and speedups across three baselines (gem5, VLEN${=}512$).
+``Auto'' is the auto-vectorizing compiler baseline; ``Scalar'' is pure scalar
+(no V). NTT is one forward$+$inverse transform.}
+\label{tab:main}
+\small
+\begin{tabular}{lrrrcc}
+\toprule
+\textbf{Operation} & \textbf{Scalar} & \textbf{Auto} & \textbf{RVV}
+ & \textbf{\(\frac{\text{Scalar}}{\text{RVV}}\)}
+ & \textbf{\(\frac{\text{Auto}}{\text{RVV}}\)} \\
+\midrule
+NTT$^{\dagger}$ ($N{=}1024$) & 109{,}780 & 47{,}001  & 6{,}678  & 16.4$\times$ & 7.04$\times$ \\
+NTT$^{\dagger}$ ($N{=}4096$) & 527{,}431 & 213{,}981 & 31{,}849 & 16.6$\times$ & 6.72$\times$ \\
+EvalAdd            & 740{,}685      & 157{,}704      & 159{,}301     & 4.65$\times$ & 1.0$\times$  \\
+EvalMult (ct,pt)   & 16{,}025{,}855 & 5{,}669{,}669  & 1{,}934{,}585 & 8.28$\times$ & 2.93$\times$ \\
+EvalRotate         & 45{,}151{,}281 & 20{,}848{,}532 & 6{,}805{,}362 & 6.63$\times$ & 3.06$\times$ \\
+MatVec-64          & 1{,}575{,}693{,}536 & 620{,}043{,}488 & 220{,}713{,}354 & 7.14$\times$ & 2.81$\times$ \\
+TFHE gate boot.    & 718{,}599{,}423 & 283{,}824{,}229 & 93{,}382{,}571 & 7.70$\times$ & 3.04$\times$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize $^{\dagger}$ NTT rows use the reused kernel of~\cite{rodrigues2025};
+they are reported for context and are not a contribution of this work. All other
+kernels and all end-to-end operations are vectorized and integrated by us.}
+\end{table}
+
+Against the pure-scalar baseline, vectorization yields $16.4\text{--}16.6\times$
+on the NTT, $8.28\times$ on \texttt{EvalMult}, $7.14\times$ on CKKS MatVec, and
+$7.70\times$ on a full TFHE gate bootstrap. Against the stronger
+auto-vectorizing compiler, the hand-written kernels still gain $7.04\times$ on the
+NTT and $2.81\text{--}3.06\times$ end to end.
+
+\subsection{Hand-Written RVV vs.\ the Auto-Vectorizing Compiler}
+\label{sec:vsauto}
+A natural question is whether these gains are simply what
+\texttt{-march=rv64gcv} provides for free. They are not. The compiler is in fact
+aggressive: on \texttt{EvalMult} it auto-vectorizes $676$ loop regions versus
+$731$ for our build, and on the trivial element-wise \texttt{ModAdd} it matches
+us ($1.0\times$). The advantage of explicit RVV concentrates on the
+compute-bound kernels the compiler handles poorly. On Barrett modular
+multiplication---one of the kernels we vectorize---the compiler partially
+vectorizes the multiply but does not fold the full 128-bit Shoup reduction
+pipeline into vector form, leaving a $2.32\times$ gap that our branch-free masked
+reduction closes. For completeness we note the same effect on the reused NTT
+kernel~\cite{rodrigues2025}: the compiler does emit vector code for the butterfly,
+but relies on register-shuffle instructions
+(\texttt{vslidedown}/\texttt{vslideup}) to gather the permuted operands, limiting
+it to $2.3\times$ over pure scalar, whereas the unit-stride Korn--Lambiotte
+formulation reaches $7.04\times$ over the auto-vectorized version. In both cases
+the gain comes from a data-flow restructuring that the loop vectorizer does not
+perform, not from the compiler being unable to emit vector instructions.
+
+\subsection{Amdahl Attribution}
+The end-to-end speedup is governed by the compute-bound kernels the compiler
+handles poorly (NTT, Barrett) rather than by trivial or memory-bound code.
+\texttt{ModAdd} is fully handled by the compiler ($1.0\times$ over auto), and the
+TFHE LWE key-switch is memory-bound: it gathers, by a data-dependent index, from
+a ${\sim}400$\,MB key-switching key, so its cost is dominated by cache misses.
+Explicitly vectorizing the key-switch inner loop produced no benefit (a
+$3.9\%$ regression from per-call overhead), confirming it is not a useful target.
+Consequently the end-to-end TFHE speedup ($3.04\times$ over auto) is lower than a
+kernel-only extrapolation would suggest, because the LWE key-switch and the
+per-iteration framework overhead of the $503$-step blind rotation are not
+amenable to vectorization.
+
+% ------------------------------------------------------------
+\section{Discussion}
+\label{sec:disc}
+We position this work explicitly relative to the RVV NTT kernel of
+Rodrigues~et~al.~\cite{rodrigues2025}, which we reuse rather than reinvent. Our
+contributions are orthogonal to the NTT kernel and threefold. First, we extend
+RVV vectorization \emph{beyond} the CKKS/BGV/BFV scope of prior work to TFHE gate
+bootstrapping, contributing the vectorized TFHE-specific signed digit
+decomposition and, to our knowledge, the first end-to-end RVV measurement of a
+TFHE gate bootstrap. Second, we vectorize and integrate operator-level kernels
+that prior NTT-only work leaves scalar---most importantly the RNS basis
+conversion \texttt{ApproxSwitchCRTBasis}, which dominates the CKKS key-switch
+cost---raising end-to-end CKKS rotation well above what NTT vectorization alone
+achieves. Third, we contribute a measurement methodology: a three-baseline
+protocol (pure scalar, auto-vectorizing compiler, hand-written control), verified
+at the binary level, and a qemu/gem5 split scheme that makes key-generation-heavy
+operations end-to-end measurable. We argue that the auto-vectorized baseline is
+the most conservative and defensible figure to report, and we present it
+alongside the larger pure-scalar numbers.
+
+\end{document}

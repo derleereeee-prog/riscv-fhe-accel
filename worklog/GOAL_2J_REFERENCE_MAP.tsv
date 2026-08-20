@@ -1,0 +1,8 @@
+consumer	old_reference	replacement	reference_role	rewrite_required	portable	validation
+PROJECT_INDEX.md	research/poly_mac/	external_repos/ara/apps/fhe_fastks_direct/	CURRENT_LIVE_REFERENCE	YES	YES	canonical source resolves
+PROJECT_INDEX.md	phase scripts	external_repos/ara/apps/fhe_fastks_direct/run_active.sh --check|--build|--run	CURRENT_LIVE_REFERENCE	YES	YES	current runner resolves
+worklog/ACTIVE_CAPABILITY_MAP.tsv	research/poly_mac	external_repos/ara/apps/fhe_fastks_direct/	CURRENT_LIVE_REFERENCE	YES	YES	canonical source resolves
+worklog/ACTIVE_CAPABILITY_MAP.tsv	phase runners	external_repos/ara/apps/fhe_fastks_direct/run_active.sh --check|--build|--run	CURRENT_LIVE_REFERENCE	YES	YES	current runner resolves
+worklog/SCRIPT_CAPABILITY_MAP.tsv	research/poly_mac/scripts/run_held_acc_matrix.sh	research/poly_mac/scripts/run_held_acc_matrix.sh	HISTORICAL_LITERAL	NO	YES	retained frozen runner; not current tooling
+worklog/SCRIPT_CAPABILITY_MAP.tsv	research/poly_mac/scripts/run_real_modulus_correctness.sh	research/poly_mac/scripts/run_real_modulus_correctness.sh	HISTORICAL_LITERAL	NO	YES	retained frozen runner; not current tooling
+worklog/poly_mac/INDEX.md	research/poly_mac/INDEX.md	worklog/poly_mac/INDEX.md	CURRENT_NAVIGATION	YES	YES	current index resolves

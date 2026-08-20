@@ -1,0 +1,5 @@
+variant	prefix	file_count	logical_bytes	critical_hashes	package_metadata_old_prefix_literals	content_modifications	relocation_result
+current	openfhe-install	359	56398168	PREMOVE_HASHED	YES	0	RELOCATION_FAILED_NONRELOCATABLE
+baseline	openfhe-install-baseline	359	56392049	PREMOVE_HASHED	YES	0	RELOCATION_FAILED_NONRELOCATABLE
+clang18	openfhe-install-clang18	362	56605444	PREMOVE_HASHED	YES	0	RELOCATION_FAILED_NONRELOCATABLE
+purescalar	openfhe-install-purescalar	359	56050700	PREMOVE_HASHED	YES	0	RELOCATION_FAILED_NONRELOCATABLE

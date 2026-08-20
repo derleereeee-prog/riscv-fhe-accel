@@ -1,0 +1,3 @@
+[submodule "external_repos/ara"]
+	path = external_repos/ara
+	url = https://github.com/pulp-platform/ara.git

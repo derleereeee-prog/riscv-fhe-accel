@@ -1,0 +1,17 @@
+writer_path	target_path	writer_kind	current_or_historical	recommended_replacement	writes_frozen_by_default	canonical_successor	status
+report/roofline_ara_fhe/scripts/run_ara_fhe_ceilings_v1.sh	report/roofline_ara_fhe/logs/ceilings_v1/	runner	historical	future runner under analysis/roofline with explicit output-root	YES	analysis/roofline/ (runner not yet promoted)	HISTORICAL_ONLY
+report/roofline_ara_fhe/scripts/run_roofline_v2.sh	report/roofline_ara_fhe/figures/ and fixed V2 inputs	reproduction wrapper	historical	analysis/roofline/run_v2.sh	YES	analysis/roofline/run_v2.sh	REPLACED_FOR_CURRENT_USE
+report/roofline_ara_fhe/scripts/validate_roofline_v2.py	data/logs under report tree	validator	historical	analysis/roofline/validate_v2.py	YES	analysis/roofline/validate_v2.py	REPLACED_FOR_CURRENT_USE
+report/roofline_ara_fhe/scripts/plot_roofline_v2.py	figures under report tree	plotter	historical	analysis/roofline/plot_v2.py	YES	analysis/roofline/plot_v2.py	REPLACED_FOR_CURRENT_USE
+report/roofline_ara_fhe/scripts/analyze_barrett_v8_uid_critical_path.py	data under report tree	analyzer	historical V8	keep for provenance; use canonical analyzer	YES	analysis/barrett/raw_dependency/	HISTORICAL_TOOLING
+report/roofline_ara_fhe/scripts/analyze_ara_barrett_cadence_v12.py	data under report tree	analyzer	historical V12	keep for provenance; use canonical analyzer	YES	analysis/barrett/cadence/	HISTORICAL_TOOLING
+report/roofline_ara_fhe/scripts/analyze_ara_barrett_v6c.py	data under report tree	analyzer	historical V6c	keep for provenance; use canonical analyzer	YES	analysis/barrett/vlsu_wb/	HISTORICAL_TOOLING
+report/roofline_ara_fhe/scripts/analyze_ara_barrett_gating_v10.py	data under report tree	analyzer	historical V10	keep for provenance; use canonical analyzer	YES	analysis/barrett/operand_gating/	HISTORICAL_TOOLING
+report/roofline_ara_fhe/scripts/analyze_ara_barrett_v13_cross_group_overlap.py	data under historical paths	analyzer	historical V13	keep for provenance; Candidate S analyzer is canonical	YES	analysis/barrett/candidate_s/	HISTORICAL_TOOLING
+report/roofline_ara_fhe/scripts/analyze_ara_barrett_v5.py through analyze_ara_barrett_v17.py	versioned data/log paths	analyzer/builder/plotter	historical	no new use; preserve until Goal 2M	YES	analysis/barrett/* where explicitly mapped	HISTORICAL_TOOLING
+report/roofline_ara_fhe/scripts/run_* / build_* / plot_* remaining	versioned logs/data/figures	legacy runner/tool	historical	no new use; preserve until family archive	YES	NONE unless listed above	HISTORICAL_TOOLING
+report/roofline_ara_fhe/scripts/__pycache__/*	none	bytecode cache	historical residue	no action in Goal 2L	NO	NONE	CACHE_TEMPORARY
+analysis/barrett/raw_dependency/analyze_v8_uid_critical_path.py	input-root/logs/barrett_v8; output-root/data	canonical analyzer	CURRENT_CANONICAL	analysis/barrett/raw_dependency/	NO	self; explicit output-root	DECOUPLED
+analysis/barrett/cadence/analyze_v12_cadence.py	input-root/logs/barrett_v12; output-root CSVs	canonical analyzer	CURRENT_CANONICAL	analysis/barrett/cadence/	NO	self; explicit output-root	DECOUPLED
+analysis/barrett/vlsu_wb/analyze_v6c.py	input-root/logs/barrett_v6c; output-root/data	canonical analyzer	CURRENT_CANONICAL	analysis/barrett/vlsu_wb/	NO	self; explicit output-root	DECOUPLED
+analysis/barrett/operand_gating/analyze_v10_gating.py	input CSV; output-root CSV/JSON	canonical analyzer	CURRENT_CANONICAL	analysis/barrett/operand_gating/	NO	self; explicit output path	DECOUPLED

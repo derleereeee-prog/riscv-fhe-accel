@@ -1,0 +1,9 @@
+scope	command	result	validation_boundary	log
+standalone/kernels/ntt	make -n all	PASS	dry build graph only	/tmp/goal3t_sanity/standalone_kernels_ntt.out
+standalone/kernels/pmul	make -n all	PASS	dry build graph only	/tmp/goal3t_sanity/standalone_kernels_pmul.out
+standalone/kernels/automorph	make -n all	PASS	dry build graph only	/tmp/goal3t_sanity/standalone_kernels_automorph.out
+standalone/kernels/decomp	make -n all	PASS	dry build graph only	/tmp/goal3t_sanity/standalone_kernels_decomp.out
+standalone/benchmark	make -n all	PASS	dry build graph only	/tmp/goal3t_sanity/standalone_benchmark.out
+standalone/benchmark	run_active.sh --check	PASS	no build/run output generated	/tmp/goal3t_sanity/benchmark_check.out
+tools/gem5	run_gem5.sh --check --workload standalone/benchmark/bin/small/bench_add --run-id goal3t_path_check	PASS	path-only check; no simulation	/tmp/goal3t_sanity/gem5_check.out
+tools/openfhe	check_prefix.sh <each of four openfhe-install* prefixes>	PASS_4_OF_4	read-only installed-prefix configuration check; no relocation or rebuild	/tmp/goal3t_sanity/openfhe_all_variants.out

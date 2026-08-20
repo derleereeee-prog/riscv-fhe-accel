@@ -1,0 +1,72 @@
+ M Bender.yml
+ M hardware/Makefile
+ M hardware/include/ara_pkg.sv
+ M hardware/src/ara_dispatcher.sv
+ M hardware/src/cva6_accel_first_pass_decoder.sv
+ M hardware/src/lane/simd_mul.sv
+ M hardware/src/lane/vmfpu.sv
+ M hardware/tb/ara_tb_verilator.sv
+ M hardware/tb/verilator/ara_tb.cpp
+?? apps/common/util.c.o.spike
+?? apps/fhe_auto_2d/
+?? apps/fhe_auto_precomp/
+?? apps/fhe_auto_precomp_gem5_like/
+?? apps/fhe_barrett/
+?? apps/fhe_barrett_attribution/
+?? apps/fhe_barrett_gem5_like/
+?? apps/fhe_barrett_regonly/
+?? apps/fhe_barrett_schedule_v2/
+?? apps/fhe_barrett_schedule_v2_reg/
+?? apps/fhe_copy_layout/
+?? apps/fhe_copy_schedule/
+?? apps/fhe_copy_schedule_asm/
+?? apps/fhe_evaladd_like/
+?? apps/fhe_evalmult_pt_like/
+?? apps/fhe_evalrotate_like/
+?? apps/fhe_fastks_direct/
+?? apps/fhe_fastks_inner/
+?? apps/fhe_g2_tail_proto/
+?? apps/fhe_matvec_like/
+?? apps/fhe_modadd_direct/
+?? apps/fhe_moddown_full_branchless_a2/
+?? apps/fhe_moddown_step/
+?? apps/fhe_modular_mac_full_branchless_m1/
+?? apps/fhe_ntt_bfly/
+?? apps/fhe_ntt_full/
+?? apps/fhe_ntt_kl_pease/
+?? apps/fhe_ntt_openfhe_n1024/
+?? apps/fhe_ntt_openfhe_n4096/
+?? apps/fhe_operand_provenance_v4/
+?? apps/fhe_poly_mac_direct/
+?? apps/fhe_roofline_ceilings/
+?? apps/fhe_roofline_v2_permute/
+?? apps/fhe_signed_decomp_direct/
+?? apps/fhe_switch_crt_basis_direct/
+?? apps/fhe_tfhe_bootstrap_like/
+?? apps/fhe_vminu_microbench/
+?? apps/riscv-tests/benchmarks/common/crt.S.o.spike
+?? apps/riscv-tests/benchmarks/common/syscalls.c.o.spike
+?? apps/sim.fst
+?? config/1_lanes_512.mk
+?? config/2_lanes_512.mk
+?? hardware/build_barrett_v15_fu_monitor/
+?? hardware/build_barrett_v2_monitor/
+?? hardware/build_barrett_v3_monitor/
+?? hardware/build_g2_proto/
+?? hardware/build_g2_qstate/
+?? hardware/build_ntt_dependency_v1/
+?? hardware/build_ntt_hw_closure_fast_v1/
+?? hardware/build_ntt_hw_closure_h4_v1/
+?? hardware/build_ntt_hw_closure_k0_v1/
+?? hardware/build_ntt_hw_closure_v1/
+?? hardware/build_ntt_v21_edge/
+?? hardware/build_ntt_v2_identity/
+?? hardware/build_ntt_v2_identity_check/
+?? hardware/build_ntt_v4_trace/
+?? hardware/build_ntt_v5_one_shot/
+?? hardware/build_ntt_v5_refactor_trace/
+?? hardware/build_ntt_v5_trace/
+?? hardware/build_operand_v4_monitor/
+?? hardware/build_roofline_v2_monitor/
+?? hardware/tb/ara_ntt_dependency_closure_v1.sv
+?? hardware/tb/ara_ntt_hw_closure_v1.sv

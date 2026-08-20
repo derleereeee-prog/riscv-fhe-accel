@@ -1,0 +1,11 @@
+document	relation_type	target	resolved	notes
+archives/phase/2026-08-15/ntt_closeout/README.md	canonical_entry	archives/phase/2026-08-15/ntt_closeout/README.md	YES	migrated canonical report (M004)
+archives/phase/2026-08-15/ntt_closeout/AUDIT.md	canonical_entry	archives/phase/2026-08-15/ntt_closeout/AUDIT.md	YES	migrated canonical report (M005)
+archives/phase/2026-08-15/ntt_ilp/RESULTS.md	canonical_entry	archives/phase/2026-08-15/ntt_ilp/RESULTS.md	YES	migrated canonical report (M006)
+archives/phase/2026-08-15/ntt_dependency/FINAL_REPORT.md	canonical_entry	archives/phase/2026-08-15/ntt_dependency/FINAL_REPORT.md	YES	migrated canonical report (M007)
+archives/phase/2026-07-13_to_07-18/poly_mac/STAGE_CONCLUSIONS.md	canonical_entry	archives/phase/2026-07-13_to_07-18/poly_mac/STAGE_CONCLUSIONS.md	YES	migrated canonical report (M010)
+archives/phase/2026-07-07_to_07-12/ara2_baseline/ARA2_BENCH_SYNTHESIS_AND_EXTENSION_CANDIDATES.md	canonical_entry	archives/phase/2026-07-07_to_07-12/ara2_baseline/ARA2_BENCH_SYNTHESIS_AND_EXTENSION_CANDIDATES.md	YES	migrated canonical report (M011)
+archives/phase/2026-07-27_to_08-10/roofline_barrett/ARA_FHE_ROOFLINE_V2.md	canonical_entry	archives/phase/2026-07-27_to_08-10/roofline_barrett/ARA_FHE_ROOFLINE_V2.md	YES	migrated canonical report (M012)
+archives/phase/2026-08-15/ntt_closeout/AUDIT.md	sibling_of	archives/phase/2026-08-15/ntt_closeout/README.md	YES	M004/M005 coordinated siblings
+archives/phase/2026-08-15/ntt_ilp/RESULTS.md	historical_broken_reference	ara_ntt_branchless_correction/runs/v1_20260814/S3	NO	pre-existing broken provenance preserved
+archives/phase/2026-08-15/ntt_dependency/FINAL_REPORT.md	evidence	external_repos/ara/hardware/tb/ara_ntt_dependency_closure_v1.sv	YES	portable outbound reference

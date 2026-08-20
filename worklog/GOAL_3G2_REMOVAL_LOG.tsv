@@ -1,0 +1,2 @@
+timestamp	command	exit_code	stdout_stderr
+2026-08-18T18:43:45+08:00	git -C external_repos/ara worktree remove --force .worktrees/ara-roofline-v2-baseline	0	

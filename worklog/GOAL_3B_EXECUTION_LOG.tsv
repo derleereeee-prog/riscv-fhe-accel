@@ -1,0 +1,10 @@
+item_id	step	path	operation	pre_hash_or_manifest	post_hash_or_state	result	timestamp	notes
+R01	PREFLIGHT	.venv-ara	validated exact size/file count and content manifest	b419d6e848d788cea919ab3581a298bf7bff2756ee5ed350d32b4140baed0094	READY	PASS	2026-08-18	temporary rebuild passed; active readers require recreate-before-use
+R02	PREFLIGHT	.venv-roofline	validated exact package freeze and representative workflow	3e527a200b738ae4dc9234b341a6d42f8cbe118b6659328033d21f1096c7274e	READY	PASS	2026-08-18	current Roofline validation/plot passed in temporary environment
+C01	PREFLIGHT	research/ara_barrett_vminu_correction/__pycache__	verified cache-only parent	15f90f7e97f58fd4c1624e738b2bb2392ad50049ede4d1fa9830cc2d1e155251	READY	PASS	2026-08-18	no non-cache files
+C02	PREFLIGHT	report/roofline_ara_fhe/scripts/__pycache__	verified cache-only parent	36 file hashes recorded in preflight	READY	PASS	2026-08-18	no non-cache files
+R01	DELETE	.venv-ara	removed exact generated environment after temporary rebuild validation	b419d6e848d788cea919ab3581a298bf7bff2756ee5ed350d32b4140baed0094	ABSENT	PASS	2026-08-18	active scripts retain path contract; recreate with documented command before use
+R01	ROLLBACK	.venv-ara	rebuilt exact Python 3.12 + numpy environment after current-reader scan	b419d6e848d788cea919ab3581a298bf7bff2756ee5ed350d32b4140baed0094	RESTORED; 82271263 bytes; 2349 files	PASS	2026-08-18	current Ara scripts hardcode path and do not auto-create; deletion not safe
+R02	DELETE	.venv-roofline	removed exact generated environment after temporary rebuild and workflow validation	3e527a200b738ae4dc9234b341a6d42f8cbe118b6659328033d21f1096c7274e	ABSENT	PASS	2026-08-18	no current hardcoded reader found
+C01	DELETE	research/ara_barrett_vminu_correction/__pycache__	deleted one confirmed .pyc and empty parent root	15f90f7e97f58fd4c1624e738b2bb2392ad50049ede4d1fa9830cc2d1e155251	ABSENT	PASS	2026-08-18	no non-cache files
+C02	DELETE	report/roofline_ara_fhe/scripts/__pycache__	deleted 36 confirmed .pyc and empty report/scripts roots	36 file hashes recorded in preflight	ABSENT	PASS	2026-08-18	no non-cache files

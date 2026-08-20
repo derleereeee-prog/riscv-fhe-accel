@@ -1,0 +1,17 @@
+root	role	paths	canonical_status	notes
+ntt	ACTIVE_SOURCE	ntt/Makefile;ntt/batch_ntt_rvv.c;ntt/bench_ntt_ref.cpp;ntt/ntt-rvv.cpp;ntt/ntt-rvv.h;ntt/ntt_j_vec_rvv.c;ntt/test.cpp	EXPLICIT	hand-authored source/config candidates; benchmark consumes legacy objects
+ntt	ACTIVE_BUILD_RECIPE	ntt/Makefile	EXPLICIT	dry-run validated
+ntt	HISTORICAL_OR_GENERATED_CONTENT	ntt/m5out/;ntt/bin/	FROZEN_OR_GENERATED	not moved or deleted in Goal 3H
+pmul	ACTIVE_SOURCE	pmul/Makefile;pmul/barrett_rvv.c;pmul/barrett_rvv.h;pmul/barrett_scalar_backup.c;pmul/barrett_scalar_rvv.c;pmul/bench_barrett.c;pmul/bench_barrett_ara_compat.c;pmul/bench_barrett_fused.c;pmul/bench_poly_mac.c;pmul/modadd_rvv.c;pmul/modadd_rvv.h;pmul/poly_mac_rvv.c;pmul/poly_mac_rvv.h;pmul/test_barrett_rvv_backup.c;pmul/test_mulhu_backup.c	EXPLICIT	hand-authored source/config candidates; benchmark consumes legacy objects
+pmul	ACTIVE_BUILD_RECIPE	pmul/Makefile	EXPLICIT	dry-run validated
+pmul	HISTORICAL_OR_GENERATED_CONTENT	pmul/m5out/;pmul/bin/	FROZEN_OR_GENERATED	not moved or deleted in Goal 3H
+automorph	ACTIVE_SOURCE	automorph/Makefile;automorph/automorph.h;automorph/automorph_naive_rvv_backup.c;automorph/automorph_precomp_rvv.c;automorph/automorph_rvv.c;automorph/automorph_rvv_stride_backup.c;automorph/automorph_scalar.c;automorph/bench_automorph.c;automorph/bench_precomp_ara_compat.c;automorph/profile_counters.h	EXPLICIT	hand-authored source/config candidates; benchmark consumes legacy objects
+automorph	ACTIVE_BUILD_RECIPE	automorph/Makefile	EXPLICIT	dry-run validated
+automorph	HISTORICAL_OR_GENERATED_CONTENT	automorph/m5out/;automorph/results/;automorph/bin/	FROZEN_OR_GENERATED	not moved or deleted in Goal 3H
+decomp	ACTIVE_SOURCE	decomp/Makefile;decomp/dcrtpoly_approx_moddown_prof_override.cpp;decomp/dcrtpoly_approx_switch_rvv_override.cpp;decomp/keyswitch_prof_override.cpp;decomp/lwe_keyswitch_rvv_override.cpp;decomp/signed_decomp_rvv.c;decomp/signed_decomp_rvv.h;decomp/signed_decomp_rvv_override.cpp;decomp/switch_crt_basis_rvv.c;decomp/switch_crt_basis_rvv.h	EXPLICIT	hand-authored source/config candidates; benchmark consumes legacy objects
+decomp	ACTIVE_BUILD_RECIPE	decomp/Makefile	EXPLICIT	dry-run validated
+decomp	ACTIVE_CONFIG	decomp/Makefile	EXPLICIT	KEEP_ROOT_ACTIVE; current supporting source
+decomp	HISTORICAL_OR_GENERATED_CONTENT	decomp/bin/	FROZEN_OR_GENERATED	not moved or deleted in Goal 3H
+benchmark	ACTIVE_SOURCE	benchmark/Makefile;benchmark/analyze.py;benchmark/bench_add.cpp;benchmark/bench_blindrotate.cpp;benchmark/bench_blindrotate_load.cpp;benchmark/bench_ks_profile.cpp;benchmark/bench_matvec.cpp;benchmark/bench_matvec_load.cpp;benchmark/bench_matvec_profile.cpp;benchmark/bench_ntt_j_vec.cpp;benchmark/bench_ntt_native.cpp;benchmark/bench_pmul.cpp;benchmark/bench_pmul_fused_smoke.cpp;benchmark/bench_rotate.cpp;benchmark/bench_signed_decomp.cpp;benchmark/bench_tfhe_batch_ntt.cpp;benchmark/bench_tfhe_core.cpp;benchmark/common.h;benchmark/gen_matvec_data.cpp;benchmark/gen_tfhe_data.cpp;benchmark/probe_fastks_params.cpp;benchmark/profile_runtime.cpp;benchmark/run_active.sh	EXPLICIT	hand-authored source/config candidates; benchmark consumes legacy objects
+benchmark	ACTIVE_BUILD_RECIPE	benchmark/Makefile	EXPLICIT	dry-run validated
+benchmark	HISTORICAL_OR_GENERATED_CONTENT	benchmark/m5out/;benchmark/logs/;benchmark/bin/	FROZEN_OR_GENERATED	not moved or deleted in Goal 3H

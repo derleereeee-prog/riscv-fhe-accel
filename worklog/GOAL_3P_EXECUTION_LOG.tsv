@@ -1,0 +1,11 @@
+step	path	operation	result	timestamp	notes
+STAGE_COPY	ntt/ -> standalone/kernels/ntt/	cp -a	PASS	2026-08-18T20:53:12	complete source/payload copy hash verified
+STAGE_COPY	pmul/ -> standalone/kernels/pmul/	cp -a	PASS	2026-08-18T20:53:12	complete source/payload copy hash verified
+STAGE_COPY	automorph/ -> standalone/kernels/automorph/	cp -a	PASS	2026-08-18T20:53:12	complete source/payload copy hash verified
+STAGE_COPY	decomp/ -> standalone/kernels/decomp/	cp -a	PASS	2026-08-18T20:53:12	complete source/payload copy hash verified
+STAGE_COPY	benchmark/ -> standalone/benchmark/	cp -a	PASS	2026-08-18T20:53:12	complete source/payload copy hash verified
+REMOVE_OLD_ROOT	ntt/	find -depth -delete	PASS	2026-08-18T20:53:12	deleted only after validation
+REMOVE_OLD_ROOT	pmul/	find -depth -delete	PASS	2026-08-18T20:53:12	deleted only after validation
+REMOVE_OLD_ROOT	automorph/	find -depth -delete	PASS	2026-08-18T20:53:12	deleted only after validation
+REMOVE_OLD_ROOT	decomp/	find -depth -delete	PASS	2026-08-18T20:53:12	deleted only after validation
+REMOVE_OLD_ROOT	benchmark/	find -depth -delete	PASS	2026-08-18T20:53:12	deleted only after validation

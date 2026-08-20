@@ -1,0 +1,10 @@
+bundle_id	reference_owner	reference_text	reference_type	current_target	target_inside_bundle	target_moves_with_bundle	current_live_consumer	rewrite_needed	proposed_target	blocker
+B2G-MD	PROJECT_INDEX.md	research/ara_moddown_full_branchless_v2/RESULTS.md	INBOUND_LIVE	RESULTS.md	YES	YES	PROJECT_INDEX	YES	archives/phase/2026-08-15/moddown_a2/experiment/RESULTS.md	
+B2G-MD	recipe	a2/app.elf;source/	INTERNAL_RELATIVE	same tree	YES	YES	recipe	NO	preserve relative	
+B2G-MAC	PROJECT_INDEX.md	research/ara_modular_mac_full_branchless_v1/RESULTS.md	INBOUND_LIVE	RESULTS.md	YES	YES	PROJECT_INDEX	YES	archives/phase/2026-08-15/modular_mac_m1/experiment/RESULTS.md	
+B2G-ILP	archive RESULTS	runs/v1_20260815/	INTERNAL_RELATIVE	runs	YES	YES	archive report	NO	preserve relative	
+B2G-DEP	archive FINAL_REPORT	K0/app.elf;H4/app.elf;CSV	INTERNAL_RELATIVE	artifacts	YES	YES	archive report	NO	preserve relative	
+B2G-CLOSE	PROJECT_INDEX.md	research/ara_ntt_final_closeout/scripts/run_all.sh	INBOUND_LIVE	run_all.sh	YES	YES	PROJECT_INDEX	YES	keep in place	B2G-CLOSE-WRITER
+B2G-BAR	PROJECT_INDEX.md	research/ara_barrett_vminu_correction/RESULTS.md	INBOUND_LIVE	RESULTS.md	YES	YES	PROJECT_INDEX	YES	archives/phase/2026-07-27_to_08-10/barrett_candidate_s/experiment/RESULTS.md	
+B2G-POLY	active script	research/poly_mac/logs/	CURRENT_WRITER	logs	YES	NO	active script	NO	keep active	B2G-POLY-MIXED
+B2G-ROOF	active scripts	data/figures/logs/	CURRENT_WRITER	generated tree	YES	NO	active scripts	NO	split first	B2G-ROOF-MIXED

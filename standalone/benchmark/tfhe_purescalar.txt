@@ -1,0 +1,2 @@
+Warmup gate done
+BENCH TFHE gate bootstrap (EvalBinGate AND) cycles: 718599423

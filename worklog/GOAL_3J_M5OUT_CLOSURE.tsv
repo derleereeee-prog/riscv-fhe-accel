@@ -1,0 +1,8 @@
+path_family	historical_owner	current_writer	current_reader	status	file_count	bytes	ownership_unknown	action
+root m5out	historical gem5 default output	0	0	FROZEN_HISTORICAL_OUTPUT	7	485781	NO_UNKNOWN_OWNER	retained; no current writer
+pmul/m5out	historical PMUL gem5 output	0	0	FROZEN_HISTORICAL_OUTPUT	4	377122	NO_UNKNOWN_OWNER	retained; no current writer
+automorph/m5out	historical Automorph gem5 output	0	0	FROZEN_HISTORICAL_OUTPUT	4	371523	NO_UNKNOWN_OWNER	retained; no current writer
+benchmark/m5out	historical Benchmark gem5 output	0	0	FROZEN_HISTORICAL_OUTPUT	4	391907	NO_UNKNOWN_OWNER	retained; no current writer
+example-ofhe-app/m5out	historical OpenFHE example output	0	0	FROZEN_HISTORICAL_OUTPUT	4	126585	NO_UNKNOWN_OWNER	retained; no current writer
+example-ofhe-app/build/m5out	generated example build output	0	0	REBUILDABLE_NONCANONICAL	4	127358	NO_UNKNOWN_OWNER	retained; no current writer
+example-ofhe-app/build-scalar/m5out	generated scalar build output	0	0	REBUILDABLE_NONCANONICAL	4	127386	NO_UNKNOWN_OWNER	retained; no current writer

@@ -1,0 +1,6 @@
+worktree	consumer_or_reference	dependency_type	classification	current_reader	current_writer	evidence	action
+.worktrees/ara-roofline-v2-baseline	worklog/ACTIVE_RUNNER_MAP.tsv	historical recipe literal	MIGRATION_METADATA	NO	NO	rows explicitly say CANONICAL_RECIPE_ONLY and preserve old worktree path	retain metadata; does not block by itself
+.worktrees/ara-roofline-v2-baseline	worklog/SOURCE_LAYER_RELATION_MAP.tsv	provenance mapping	MIGRATION_METADATA	NO	NO	SNAPSHOT_OF rows for ModDown/MAC	retain provenance
+.worktrees/ara-roofline-v2-baseline	external_repos/ara/apps/*/PROVENANCE.md	historical provenance	HISTORICAL_LITERAL	NO	NO	PROVENANCE files name worktree as origin	retain literal
+.worktrees/ara-roofline-v2-baseline	PROJECT_INDEX.md / active tools	current navigation	CURRENT_READER	NO	NO	no direct path under current executable workflows	no rewrite required
+.worktrees/ara-roofline-v2-baseline	external_repos/ara/.git/worktrees/ara-roofline-v2-baseline/gitdir	Git registration	REGISTERED_METADATA	NO	NO	linked gitdir resolves to worktree	future removal must use git worktree remove
