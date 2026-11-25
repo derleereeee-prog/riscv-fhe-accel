@@ -1,0 +1,11 @@
+# CHAM MNIST server deployment and first timing point
+
+The deployment uses a shallow Git checkout of `artifact/cham-paper-reproduction-20261125` at `73d95a8d0207ad2f0455afecfd5e809cf58b3d06`, transferred with its Git metadata. No history from the local development main was transferred.
+
+- Remote directory is `~/cham-mnist-20261125`. The checkout, external assets and runtime are sibling directories. The measured guest and fixtures are bound by the checkout's asset manifest.
+- Frozen gem5 SHA-256 is `2ca3912dd1c753850239d9345d17324d25692887aa11916954ff62538e25b7f5`. The repaired commit is `332b86bdbf744570060ab5624ae32425032dfc49`.
+- The userspace is from the tested Ubuntu 24.04 image `sha256:4e7eb899806acf1363190ff14060b511a325565f118c175605dfaa6e3ce08420`. The minimal runtime was extracted with the image's Python 3.12, standard library, static RISC-V QEMU, loader and transitive libraries reported by ldd. Its archive SHA-256 is `8c665d7fd2eaae294e7dfd506fd2ca9f18d04d78ee1c9a10b125fb691b81e699`. The server checked both the runtime archive and gem5 hashes.
+- Run `L1-preflight-v2` passed the remote QEMU measurement entry and matched the accepted baseline's instantiated hardware configuration. The first attempt stopped before the guest because the read-only runtime needed a mount placeholder at `runtime/sim/gem5.opt`.
+- Run `L1-measure-v1` was launched on 2026-11-25 at 20:33 CST under `/usr/bin/tmux`, session `cham-mnist-L1-20261125`. The launcher holds an exclusive lock for each full measurement. It records stdout, exit code and GNU time peak resident memory. The result gate requires the accepted model configuration, normal exit, final stats, output and count identity, and matching phase total. Layers 2 and 3 were not dispatched.
+
+The unresolved measurement is the complete online cycle and phase split for 64×784. Existing 64×64 timings keep the same 69 KeySwitch calls but have two row products rather than 32. If row work drives the change, the row window should account for most of the increase. A packing or extraction increase would require examining those windows and their unchanged call counts. The run also measures the server wall time and peak memory before any further dispatch.
