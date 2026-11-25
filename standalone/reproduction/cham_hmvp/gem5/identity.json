@@ -1,0 +1,7 @@
+{
+  "upstream_gem5_base": "186a913a48f13bdd484fcdef17ac3e28d2b8b4c9",
+  "repaired_commit": "332b86bdbf744570060ab5624ae32425032dfc49",
+  "repaired_binary_sha256": "2ca3912dd1c753850239d9345d17324d25692887aa11916954ff62538e25b7f5",
+  "performance_rerun": "NOT_PERFORMED_BY_THIS_ARTIFACT_ENTRY",
+  "scalar_cycle_equivalence": "Author-confirmed; original scalar data retained separately"
+}

@@ -1,0 +1,15 @@
+{
+  "ALLOPT_BACKEND": "paired_shoup_resident_v1",
+  "N": "4096",
+  "rows": "10",
+  "columns": "64",
+  "OUTPUT_FINGERPRINT": "11081624731240736230",
+  "keySwitches": "23",
+  "rowProducts": "2",
+  "ALL_DECODED_COEFFICIENTS": "PASS",
+  "EXACT_SEAL_CIPHERTEXT": "PASS",
+  "PLAN_OBSERVED_COUNTS": "PASS",
+  "REPEAT_IMMUTABLE_PREPARED": "PASS",
+  "ALLOPT_NODE_ORACLE": "PASS",
+  "original_log_sha256": "825e08aa0e8b8f22e9c9e55172e0c919c50987aa884952da82195cb308f4284e"
+}

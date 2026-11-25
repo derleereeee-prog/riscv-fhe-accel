@@ -1,0 +1,41 @@
+{
+  "base_archive_sha256": "4127e8854462cbcfee3d8e3c71e042bfc10371edbfd6cbb9c9f3e1710bd65441",
+  "frozen_guest": {
+    "root": "1dc0614fca2985b4137e244b44271d19e78a6839",
+    "ara": "117553ee9f139f0a8c0a5bf0a3487f9f9cacd62d",
+    "cham": "1.2.0",
+    "seal": "3.7.2"
+  },
+  "gem5_sha256": "2ca3912dd1c753850239d9345d17324d25692887aa11916954ff62538e25b7f5",
+  "files_sha256": {
+    "analysis/network_application/reproduce_mnist.py": "0bf76cbc5de4e843126660df8a65766e0c233bc23b8b79fabfa42797d7b265c9",
+    "analysis/network_application/measure_mnist_layers.py": "0a435f80df2141ba238bfe174b0e0c79cf95bbf5382b736a91bd1b0da4c4bd21",
+    "analysis/network_application/prepare_mnist_layers.py": "604aaa58869baabf29f2e6bfb155f7bb0e7114f09b61c03c08f941a4462b3b76",
+    "tools/gem5/measurement_system.py": "416a58b5bccda4164ceb1a6b69f82f82fbf9f90207ea080a422edd2694e56204",
+    "MNIST_README.md": "33990556ea3c81b65002976e59089c045bf13106725fd1afa47eba7fadb8f697",
+    "Dockerfile.mnist": "4027b83a79dfff013d4a4d06a976204418a6d25ea4000721c59bc058be492bc0",
+    "source/standalone/benchmark/hmvp_common_dataset.h": "37ac4827ab25cdb1b06837e02d7392bb4df043d8e9cbbf184f2073b798ded9a8",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_seal_reference.cpp": "b5ccdc6b3c8aeb678dd167c52d88b432b37444b4db069e6e9bc6b8c5c597e17e",
+    "gem5/main.py": "730552edcdf13bb8ca94ef79a5629b4fc64b584a10a23896c422fbffefd235f9",
+    "gem5/caches.py": "f7ddfbe1c5e0308cc329fcc9fe6a4469aba913ede4db9699c07082afafa635a7",
+    "gem5/func_units.py": "94de326ad8d93326c616933a54bc65825f2b229612463389434e35e53dc1c2d1",
+    "mnist/bin/allopt": "d55b2a354a4f069ede3b833fd34bc007af7f88a74d57d9d317ded127d6e3e08b",
+    "mnist/inputs/L1-expected.txt": "be6e772b7ccf5f469f8f6a2b5dba1b532a2b10f86e743e5e4badeb371c4fd559",
+    "mnist/inputs/L1.bin": "2ff57f851c02c384ab311d35701bb1e025b026ce5ee7e08a86e3326a023418f2",
+    "mnist/inputs/L1.txt": "63bd2d1726a4a2fd363c90db27fae44f69d7ca2b1c965c28aa32c112665e3d0d",
+    "mnist/inputs/L2-expected.txt": "b67faf02ca9e098674d012a823861e3549f5583e264b21b5a6c5849b126ceaba",
+    "mnist/inputs/L2.bin": "c85eaefe318da00ca713898145eab14d395e97b14c65a51ef36de492c0595709",
+    "mnist/inputs/L2.txt": "7edc9b7ef01b6101848c9167d5e669bdc63f5b193942e41346a4019ccab69b70",
+    "mnist/inputs/L3-expected.txt": "c2f0e59b6cdcf561ddbff03a799a894d78912520a2d9ff06ded27cf6dc30c27d",
+    "mnist/inputs/L3.bin": "8b3b9bb175d5f511499d466788aabf3a998d03e228d66b8473946dc67b68d9f0",
+    "mnist/inputs/L3.txt": "07846a6af5f7ad74066f4c2aa57023a7676402c967f629b370b9c3f1f2c73d13",
+    "mnist/inputs/model.json": "b797da66096bd6277edf5dea481a1c60b474500f43ffc1f2366bae8f60e0c215",
+    "mnist/inputs/model.npz": "eea3958f61170cee7d92079bb7df5ad62e5ce125e98d01d50d82d5cea068a5be",
+    "mnist/evidence/input-provenance.json": "8b01b36d496402bd4339d493073c91029be6449186c9e17dd163681bff148fd0",
+    "mnist/evidence/hardware.json": "103719b0c84ff17398e27ea39f5b2cc6879594fa8d8b5c10337ce22e7171d0e4",
+    "mnist/evidence/L3-gem5/accepted.json": "32f1f574acfc8c9f3527f41f51767efc522b08c7e2499acdf89de534edcd2785",
+    "mnist/evidence/L1-verify.json": "7eb4b15c0c491247afd9c168637adc395c6b9b3c7c2b5ec3626b273cd8a1daae",
+    "mnist/evidence/L2-verify.json": "80c315a74c031bb9f72d2eb7b7c528f2b0eda92f4c3f5def9cd187ec115ead36",
+    "mnist/evidence/L3-verify.json": "7ffe6146c5f1208632c0c54bad7d3648b08775e38864e599e88608e9fc170a5e"
+  }
+}

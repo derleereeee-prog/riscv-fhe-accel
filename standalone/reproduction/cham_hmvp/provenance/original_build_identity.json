@@ -1,0 +1,10 @@
+{
+  "root_head": "1dc0614fca2985b4137e244b44271d19e78a6839",
+  "ara_head": "117553ee9f139f0a8c0a5bf0a3487f9f9cacd62d",
+  "CHAM": "v1.2.0/8d56340c907d54191dac9455a5f03129b53e3c8d",
+  "SEAL": "3.7.2/79234726053c45eede688400aa219fdec0810bd8",
+  "OpenFHE": "NOT_LINKED",
+  "security": "NO_SECURITY_ALIGNMENT",
+  "backend": "paired_shoup_resident_v1 port; not identical to Ara slice ELF",
+  "scope": "single O3 VLEN512 mem8GiB; N256 8x8 and N4096 64x64; no ablation sweep"
+}

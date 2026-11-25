@@ -1,0 +1,37 @@
+{
+  "state": "PASS",
+  "exit_code": 0,
+  "command": [
+    "/usr/bin/qemu-riscv64-static",
+    "-cpu",
+    "rv64,v=true,vlen=512",
+    "<PROJECT_ROOT>/runs/validation/coefficient_hmvp/20261028-paper-review-frozen-build-export-v1/build/allopt",
+    "<PROJECT_ROOT>/runs/validation/coefficient_hmvp/20260928-public-cham-n4096-d64-reference-v1/fixture.bin",
+    "verify",
+    "fused",
+    "direct",
+    "7",
+    "0",
+    "0",
+    "0"
+  ],
+  "checks": {
+    "EXACT_SEAL_CIPHERTEXT=PASS": true,
+    "ALL_DECODED_COEFFICIENTS=PASS": true,
+    "PLAN_OBSERVED_COUNTS=PASS": true,
+    "REPEAT_IMMUTABLE_PREPARED=PASS": true,
+    "ALLOPT_NODE_ORACLE=PASS": true,
+    "ALLOPT_VERIFIED_NODES=207": true
+  },
+  "build_elf_sha256": {
+    "allopt": "d55b2a354a4f069ede3b833fd34bc007af7f88a74d57d9d317ded127d6e3e08b",
+    "oracle": "46a1c8c4ddd88bc971abe9777f2cc4d333ed3361a84f6b06cc157be0c2707359"
+  },
+  "historical_elf_matches": {
+    "allopt": true,
+    "oracle": true
+  },
+  "fixture_sha256": "29e9577abe07b9806ab93b004e65cd5a4d9138fee29a1d9fe107df6026a2d3f3",
+  "log_sha256": "846490daed6ea57ccf151b738fe280f88e9b15f206109d09ca3bb1db80c6f7f6",
+  "performance_measurement": false
+}

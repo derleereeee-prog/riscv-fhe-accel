@@ -1,0 +1,14 @@
+{
+  "compile_exit_code": 0,
+  "link_exit_code": 0,
+  "run_exit_code": 0,
+  "state": "PASS",
+  "sha256": {
+    "run.log": "839fcb9b507e1cb6d6201ec6f2220c7efd7ecc666ae674e48c4ee7c700568fbe",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sparse": "f7c7564f269088eda00220f9d2f71843bb213bf805e4625a9eb56e7ac48db7a3",
+    "manifest.json": "f88c2384adca19a23ec4b09e2f1ad4cefee63cb3453a92c3b8a85f45a557ec5d",
+    "sparse.o": "0d4d0cb8117037ce6d792ebf22c3c0a7b95905d291ff64d97b095589ac24e63b",
+    "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

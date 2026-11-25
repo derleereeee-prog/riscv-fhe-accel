@@ -1,0 +1,118 @@
+diff --git a/src/arch/riscv/insts/vector.cc b/src/arch/riscv/insts/vector.cc
+index 89d952e..0bc548e 100644
+--- a/src/arch/riscv/insts/vector.cc
++++ b/src/arch/riscv/insts/vector.cc
+@@ -881,6 +881,10 @@ VPinVdMicroInst::VPinVdMicroInst(ExtMachInst _machInst, uint32_t _microIdx,
+     RegId Vd = destRegIdx(0);
+     Vd.setNumPinnedWrites(_numVdPins);
+     setDestRegIdx(0, Vd);
++    // A pinned destination alone does not order its writers. Publish a
++    // separate readiness token so lane loads cannot race this initialization.
++    setDestRegIdx(_numDestRegs++, vecRegClass[VecMemPinReg0 + _microIdx]);
++    _numTypedDestRegs[VecRegClass]++;
+ }
+ 
+ Fault
+@@ -908,6 +912,9 @@ VPinVdMicroInst::execute(ExecContext* xc, trace::InstRecord* traceData) const
+         vd.set(0xff);
+     }
+ 
++    vreg_t token;
++    token.set(0);
++    xc->setRegOperand(this, 1, &token);
+     if (traceData) {
+         traceData->setData(vecRegClass, &vd);
+     }
+diff --git a/src/arch/riscv/insts/vector.hh b/src/arch/riscv/insts/vector.hh
+index 6be9bce..ba99a59 100644
+--- a/src/arch/riscv/insts/vector.hh
++++ b/src/arch/riscv/insts/vector.hh
+@@ -753,7 +753,7 @@ class VPinVdMicroInst : public VectorArithMicroInst
+ {
+     private:
+         RegId srcRegIdxArr[1];
+-        RegId destRegIdxArr[1];
++        RegId destRegIdxArr[2];
+         bool hasVdOffset;
+ 
+     public:
+diff --git a/src/arch/riscv/isa/formats/vector_arith.isa b/src/arch/riscv/isa/formats/vector_arith.isa
+index dc0b902..c8e4338 100644
+--- a/src/arch/riscv/isa/formats/vector_arith.isa
++++ b/src/arch/riscv/isa/formats/vector_arith.isa
+@@ -578,8 +578,8 @@ def format VectorGatherFormat(code, category, *flags) {{
+         error("not supported category for VectorIntFormat: %s" % category)
+     src2_reg_id = "vecRegClass[_machInst.vs2 + vs2_idx]"
+ 
+-    # vtmp0 as dummy src reg to create dependency with pin vd micro
+-    src3_reg_id = "vecRegClass[VecMemInternalReg0 + vd_idx]"
++    # Wait for the matching destination initialization, not mask scratch.
++    src3_reg_id = "vecRegClass[VecMemPinReg0 + vd_idx]"
+ 
+     set_dest_reg_idx = setDestWrapper(dest_reg_id)
+ 
+diff --git a/src/arch/riscv/isa/templates/vector_mem.isa b/src/arch/riscv/isa/templates/vector_mem.isa
+index ca5ff03..0fd02e0 100644
+--- a/src/arch/riscv/isa/templates/vector_mem.isa
++++ b/src/arch/riscv/isa/templates/vector_mem.isa
+@@ -893,8 +893,8 @@ def template VlStrideMicroConstructor {{
+     _numTypedDestRegs[VecRegClass]++;
+     setSrcRegIdx(_numSrcRegs++, intRegClass[_machInst.rs1]);
+     setSrcRegIdx(_numSrcRegs++, intRegClass[_machInst.rs2]);
+-    // vtmp0 as dummy src reg to create dependency with pin vd micro
+-    setSrcRegIdx(_numSrcRegs++, vecRegClass[VecMemInternalReg0]);
++    // Wait for this destination register to be initialized before any lane load.
++    setSrcRegIdx(_numSrcRegs++, vecRegClass[VecMemPinReg0 + _regIdx]);
+     if (!_machInst.vm) {
+         setSrcRegIdx(_numSrcRegs++, vecRegClass[0]);
+     }
+@@ -1275,8 +1275,8 @@ template<typename ElemType>
+ class %(class_name)s : public %(base_class)s
+ {
+ private:
+-    // rs1, vs2, vm
+-    RegId srcRegIdxArr[3];
++    // rs1, vs2, destination initialization token, vm
++    RegId srcRegIdxArr[4];
+     RegId destRegIdxArr[1];
+ public:
+     %(class_name)s(ExtMachInst _machInst,
+@@ -1309,6 +1309,7 @@ template<typename ElemType>
+     _numTypedDestRegs[VecRegClass]++;
+     setSrcRegIdx(_numSrcRegs++, intRegClass[_machInst.rs1]);
+     setSrcRegIdx(_numSrcRegs++, vecRegClass[VecMemInternalReg0 + _vs2RegIdx]);
++    setSrcRegIdx(_numSrcRegs++, vecRegClass[VecMemPinReg0 + _vdRegIdx]);
+     if (!_machInst.vm) {
+         setSrcRegIdx(_numSrcRegs++, vecRegClass[0]);
+     }
+diff --git a/src/arch/riscv/regs/vector.hh b/src/arch/riscv/regs/vector.hh
+index 60c8403..d0b60ca 100644
+--- a/src/arch/riscv/regs/vector.hh
++++ b/src/arch/riscv/regs/vector.hh
+@@ -52,7 +52,8 @@ using vreg_t = VecRegContainer;
+ 
+ 
+ const int NumVecStandardRegs = 32;
+-const int NumVecInternalRegs = 8; // Used by vector uop
++// Eight scratch registers and eight per-destination initialization tokens.
++const int NumVecInternalRegs = 16; // Used by vector uop
+ const int NumVecRegs = NumVecStandardRegs + NumVecInternalRegs;
+ 
+ const std::vector<std::string> VecRegNames = {
+@@ -60,11 +61,15 @@ const std::vector<std::string> VecRegNames = {
+     "v8",   "v9",   "v10",  "v11",  "v12",  "v13",  "v14",  "v15",
+     "v16",  "v17",  "v18",  "v19",  "v20",  "v21",  "v22",  "v23",
+     "v24",  "v25",  "v26",  "v27",  "v28",  "v29",  "v30",  "v31",
+-    "vtmp0", "vtmp1", "vtmp2", "vtmp3", "vtmp4", "vtmp5", "vtmp6", "vtmp7"
++    "vtmp0", "vtmp1", "vtmp2", "vtmp3", "vtmp4", "vtmp5", "vtmp6", "vtmp7",
++    "vpin0", "vpin1", "vpin2", "vpin3", "vpin4", "vpin5", "vpin6", "vpin7"
+ };
+ 
+ // vector index
+ const int VecMemInternalReg0 = NumVecStandardRegs;
++const int VecMemInternalReg1 = NumVecStandardRegs + 1;
++// Distinct from mask and index scratch registers (vtmp0..7).
++const int VecMemPinReg0 = NumVecStandardRegs + 8;
+ 
+ static inline TypedRegClassOps<RiscvISA::VecRegContainer> vecRegClassOps;
+ 

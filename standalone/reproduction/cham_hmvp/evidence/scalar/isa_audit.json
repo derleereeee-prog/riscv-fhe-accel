@@ -1,0 +1,42 @@
+{
+  "gates": "PASS",
+  "kind": "e02-scalar",
+  "scope": "N4096_64x64_single_run_only_no_cross_run_ratio",
+  "run": "<PROJECT_ROOT>/runs/development/coefficient_hmvp/20261001-public-cham-e02-base3-n4096-d64-retry1/gem5/scalar",
+  "online_cycles": 2351614696,
+  "phases": {
+    "onlineCycles": 2351614696,
+    "rowCycles": 55578178,
+    "extractionCycles": 80407125,
+    "packingCycles": 2215611495,
+    "otherCycles": 17898,
+    "rowModDownCycles": 2693333,
+    "keyModDownCycles": 92476409,
+    "keySwitchCycles": 2104694802,
+    "treeCycles": 2028875020,
+    "traceCycles": 186736258
+  },
+  "active_cpus": [
+    "system.cpu"
+  ],
+  "metrics": {
+    "simTicks": 4602091717000,
+    "simInsts": 11238961122,
+    "hostSeconds": 54033.51
+  },
+  "source_commit": "eafb5af",
+  "ara_commit": null,
+  "elf_sha256": "2b00077422f1a372f3f6b3d74e4df3297fd5c1d200beaf68cc938ce3902bcf82",
+  "model_sha256": {
+    "main": "25b01e28f1647803cb60c0b3c5b76765e82a34cfb68ad5ad798991eb716005da",
+    "caches": "f7ddfbe1c5e0308cc329fcc9fe6a4469aba913ede4db9699c07082afafa635a7",
+    "func_units": "dcf81f8b158c3d8757991c4177004022efcc2eda05e2ca4c4ffc3fa4fe330155"
+  },
+  "console_sha256": "7abb438c176b0d942c66ceab0a8ab8434307747cb284c50e1c18d254ce059b0b",
+  "runner_manifest_sha256": "707e340cb8cd85630975b4b0c0845d786b3f0b4876a7a7400a05017f1e6498df",
+  "config_sha256": "755e266c6e1a062ea80f730ca6bd0c17462ac961c2b0f15f12bf05c708947a0c",
+  "stats_sha256": "055df8db2a9a25431832440ed902ca78ccf1cdbe8cf6827a5542ff37d0e20923",
+  "campaign_sha256": "48dac592836679bd1e43ba9cc830a348c5a080118c5e87f62e3a70186d7d6ab1",
+  "auditor_sha256": "d6df05085729079eaa844c8bf83955efe8cc929ea2d1e258f5ea150ae63858ad",
+  "auditor_commit": "0bc289f"
+}

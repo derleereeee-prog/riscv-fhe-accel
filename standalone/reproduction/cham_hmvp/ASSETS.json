@@ -1,0 +1,18 @@
+{
+  "files_sha256": {
+    "inputs/fixture.bin": "29e9577abe07b9806ab93b004e65cd5a4d9138fee29a1d9fe107df6026a2d3f3",
+    "mnist/bin/allopt": "d55b2a354a4f069ede3b833fd34bc007af7f88a74d57d9d317ded127d6e3e08b",
+    "mnist/inputs/L1-expected.txt": "be6e772b7ccf5f469f8f6a2b5dba1b532a2b10f86e743e5e4badeb371c4fd559",
+    "mnist/inputs/L1.bin": "2ff57f851c02c384ab311d35701bb1e025b026ce5ee7e08a86e3326a023418f2",
+    "mnist/inputs/L1.txt": "63bd2d1726a4a2fd363c90db27fae44f69d7ca2b1c965c28aa32c112665e3d0d",
+    "mnist/inputs/L2-expected.txt": "b67faf02ca9e098674d012a823861e3549f5583e264b21b5a6c5849b126ceaba",
+    "mnist/inputs/L2.bin": "c85eaefe318da00ca713898145eab14d395e97b14c65a51ef36de492c0595709",
+    "mnist/inputs/L2.txt": "7edc9b7ef01b6101848c9167d5e669bdc63f5b193942e41346a4019ccab69b70",
+    "mnist/inputs/L3-expected.txt": "c2f0e59b6cdcf561ddbff03a799a894d78912520a2d9ff06ded27cf6dc30c27d",
+    "mnist/inputs/L3.bin": "8b3b9bb175d5f511499d466788aabf3a998d03e228d66b8473946dc67b68d9f0",
+    "mnist/inputs/L3.txt": "07846a6af5f7ad74066f4c2aa57023a7676402c967f629b370b9c3f1f2c73d13",
+    "mnist/inputs/model.json": "b797da66096bd6277edf5dea481a1c60b474500f43ffc1f2366bae8f60e0c215",
+    "mnist/inputs/model.npz": "eea3958f61170cee7d92079bb7df5ad62e5ce125e98d01d50d82d5cea068a5be"
+  },
+  "gem5_sha256": "2ca3912dd1c753850239d9345d17324d25692887aa11916954ff62538e25b7f5"
+}

@@ -1,0 +1,19 @@
+{
+  "layer": 3,
+  "cycles": {
+    "onlineCycles": 24402648,
+    "rowCycles": 2341199,
+    "extractionCycles": 7933186,
+    "packingCycles": 14120660,
+    "otherCycles": 7603
+  },
+  "key_switches": 23,
+  "row_products": 2,
+  "host_exit": 0,
+  "original_sha256": {
+    "console.log": "2f5746787a70d11313894e1e9a279c14549ee986200b76951b816e7a342a3513",
+    "config.ini": "c4c749234449e1543dc88fce3c605978bff03ec1bcca99b9e01cecb4e15886d2",
+    "stats.txt": "5b28491d0f756aadcda43ebc81563d33744d66d952239016904c0a1d7bdc1f7a",
+    "L3.bin": "8b3b9bb175d5f511499d466788aabf3a998d03e228d66b8473946dc67b68d9f0"
+  }
+}

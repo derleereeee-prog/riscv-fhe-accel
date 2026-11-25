@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "host_exit_code": 0,
+  "errors": [],
+  "command": [
+    "<PROJECT_ROOT>/runs/development/gem5/20261009-cham-o3-inverse-repair-v1/gather-repair-v2/simulator/build/RISCV/gem5.opt",
+    "-d",
+    "<PROJECT_ROOT>/runs/development/gem5/20261009-cham-o3-inverse-repair-v1/gather-repair-v2/recovery-20261011-v1/validation/full-n4096-o3",
+    "<PROJECT_ROOT>/gem5-model/legacy_24_1/main.py",
+    "--cpu-type",
+    "o3",
+    "--vlen",
+    "512",
+    "--mem-size",
+    "8GiB",
+    "<PROJECT_ROOT>/runs/development/coefficient_hmvp/20261009-public-cham-allopt-v2/build/allopt",
+    "<PROJECT_ROOT>/runs/validation/coefficient_hmvp/20260928-public-cham-n4096-d64-reference-v1/fixture.bin",
+    "verify",
+    "fused",
+    "direct",
+    "7",
+    "0",
+    "0",
+    "0"
+  ],
+  "hardware_fields": 1308,
+  "hardware_differences": [],
+  "sha256": {
+    "<PROJECT_ROOT>/runs/development/gem5/20261009-cham-o3-inverse-repair-v1/gather-repair-v2/recovery-20261011-v1/validation/full-n4096-o3/console.log": "ed51aa95f023d3091c6c90c578c60a48a7808e81e265e70a9f3afef4175131d7",
+    "<PROJECT_ROOT>/runs/development/gem5/20261009-cham-o3-inverse-repair-v1/gather-repair-v2/recovery-20261011-v1/validation/full-n4096-o3/stats.txt": "fa02ec4ed8085bd9b100c6e9f7cae8dd3029f48d5a3470e68faf057a544931ce",
+    "<PROJECT_ROOT>/runs/development/gem5/20261009-cham-o3-inverse-repair-v1/gather-repair-v2/recovery-20261011-v1/validation/full-n4096-o3/config.ini": "6ca85119dbd961ed0a6f49ee06c9d6a1a4aa09700ed64d4013afb95bf62e2afa"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "format": "anonymous-source-and-functional-fixture-v1",
+  "scope": "N4096_64x64_single_core_VLEN512",
+  "security": "NO_SECURITY_ALIGNMENT",
+  "files_sha256": {
+    "source/standalone/kernels/pmul/barrett_scalar_rvv.c": "78a1ed2f0d804be348ce242124f339e005828f56269edc8a5983d8e57a5ffc2f",
+    "source/standalone/kernels/pmul/barrett_rvv.h": "3041f2eec4f4e976516486d719a4e028ab7aec7fa9e3352af44aa2c216ec1ec5",
+    "source/standalone/kernels/pmul/barrett_rvv.c": "05f5d4fd81a6ba42f16437947f3ceab7940a63461009e54a03cdf42291816ee6",
+    "source/standalone/benchmark/coefficient_hmvp/raw_cham_hmvp.cpp": "15a91c153453292f2e97b121705d9257ebfb178eaa3eb98a6f2ffabdd7abe0cb",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_priv_signed_scaled.h": "c14067d9b2251a26e32baf93ad94db52f7b243f7bf52819ec0aa8d78bb410f22",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_priv_scaled.h": "ec160b453705b1651fe6752271b0cc68152db062e67011efa45a4e3dbd60ed2a",
+    "source/standalone/benchmark/coefficient_hmvp/raw_cham_hmvp.h": "8b144a53c8251f0b8f0d9d79ae14040acdab1f5426e0e6b93f88f224399b6b78",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_ara_profile.h": "0d2ead333a5df5392022914031cca30c529eca501df31298a5074bc337295985",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_allopt.cpp": "9d6e78450d9296678d5ea20fb19ca48a0275ce478fa0f6dd033292f7d0373bdf",
+    "source/standalone/benchmark/coefficient_hmvp/raw_ntt_rvv.c": "1a12573b2a34e66fc7a25c82e1a1c6c55e7afa6dd3b2a7086b7e4d57b5594ec6",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_h4_adapter.c": "758c1c29f6f79325234f87dd40436b7fb66ff7d654b6e1c7ba99e8a38c2489bf",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_inverse_moddown_rvv.c": "869522646f16bf63cb40d95d31235b7bf27432bb89c8e104b7e8a8af5e000f66",
+    "source/standalone/benchmark/coefficient_hmvp/raw_qp_rescale.h": "d9ad7bfc013c3d4f813371161c4beb8ac3e95ad7fedf8221c26e68824c791c50",
+    "source/standalone/benchmark/coefficient_hmvp/raw_qp_rescale_rvv.c": "1c1348b981401eb0af929e04fa8adf131beca72d23460397f3d4fbcde5b82247",
+    "source/standalone/benchmark/coefficient_hmvp/raw_coefficient_adapter.h": "ed0e9005470da039bda8b85003a06895e4bf16195001712a20b0f38abc65b3c5",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_inverse_moddown_rvv.h": "0a022365a3aa0e8d8cc10a578b62542653bd5cb1641ae8a52279f4e70ad03c08",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham.cpp": "ae899686f7fc5bfbf92fda750d18f50ee218c905693dd00adfc21691cbfa2b81",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_kernel4_adapter.h": "71920a89d5b546d8b52cbf2d1dd754a4ea6e372216d20c369a51bdbc8325d5a2",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_allopt.h": "6c8cef02f1aefcc765603c8d5bbcf74315d2e65cfb93b6f917f306f32afd801f",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_allopt_rvv.c": "30677b52c03b0d3eeddb0d0607888303a3fc37ce70b348caa9310691d2e35361",
+    "source/standalone/benchmark/coefficient_hmvp/extract_coefficient_rvv.h": "caf613def0299ad1b926183bb106833321448417018ab39789954e95159ecd2b",
+    "source/standalone/benchmark/coefficient_hmvp/raw_ntt_scalar.cpp": "6bff6638337fe59ecbb124cbaa0950326a37e5f4dc2413c89da411752b58be19",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_mac_rvv.c": "8207b2595667fa34737f6d3d43fb8c85cd815ff8760f675b8b2c9f034ec23893",
+    "source/standalone/benchmark/coefficient_hmvp/raw_packing_rvv.h": "30ded13e54f471d2997c44091680a1c1a27352c84b025d73ac13d39cb6c0d59e",
+    "source/standalone/benchmark/coefficient_hmvp/raw_ntt_rvv.h": "e1e2187b38af9947d487ee2df49bcd65abac06fceab98e4c74eea8c8e8887246",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_wavefront_rvv.h": "e17cc3b4eb7a7899d944997eb8273878266dd8b2b207818c2d5d1b76aec895d5",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_ntt_f1.c": "54c13eef6fd3e4a475ad606388f7b37e953f262212037e55bd124a1b8cb6627d",
+    "source/standalone/benchmark/coefficient_hmvp/bench_public_cham.cpp": "66b691d8196f243e88f1e287869e6a11c276211ed687c9d0fcb0d43c16293dce",
+    "source/standalone/benchmark/coefficient_hmvp/raw_coefficient_adapter.cpp": "6dc731d679ae34b7231a4218bb7d5db582076558139e20184cd92a0185283d71",
+    "source/standalone/benchmark/coefficient_hmvp/raw_packing_rvv.c": "89c7645613fbd9ac324a566e9da2c38ddd2dc9a60c98bdd6e833c8adedeacf3e",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_wavefront_rvv.c": "d23658a090550735cea5286f1dd52f87ac25cd3f5a40ec363311f50e3c61eec1",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_ntt_f1.h": "892e8d47bd15b0c4b32716a649b9165a835b9c3e9beeecb3a3c8ef6196e78a71",
+    "source/standalone/benchmark/coefficient_hmvp/extract_coefficient_scalar.c": "a5f6f93b53b924027c553108160554f10ded66b2266991824b4680a39b4a8bd3",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham.h": "cbdc968929e7aa0abeba8530a59f87c0e4bf3bbda014acc70daee4cc9810c0a8",
+    "source/standalone/benchmark/coefficient_hmvp/extract_coefficient_scalar.h": "71059cae01e8836b6e9529b53397f9e0c5400f857e50ea712c3bfb54e23d6351",
+    "source/standalone/benchmark/coefficient_hmvp/extract_coefficient_rvv.c": "b1cbf76dd0a5c64b05a3c1c66432d5f5e026f18b06c9d2549662e11dc4e1317f",
+    "source/standalone/benchmark/coefficient_hmvp/raw_qp_rescale_rvv.h": "ab747b0645fadacdad46f3ae7af759ac88e737f22b9db139bef49b9114636981",
+    "source/standalone/benchmark/coefficient_hmvp/bench_public_cham_allopt_check.cpp": "c0bc575acf2e0832a0dd7005d14b3a5da5c0937a350306662cd57a12d00fc54f",
+    "source/standalone/benchmark/coefficient_hmvp/raw_qp_rescale.cpp": "197d89718b3518d49ddca1eb40fb9957f5b625f76b56e85c7e5e1082d6cb68e0",
+    "source/standalone/benchmark/coefficient_hmvp/raw_ntt_scalar.h": "e65dada26e1c8fbcf2bcb8f55da37e9a6e9dafec040e79546057876193fdfcee",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_mac_rvv.h": "b5f865353760b28e19d517b970cda93df6c6668852db46282130554eb98d1c00",
+    "source/standalone/benchmark/coefficient_hmvp/public_cham_priv_adapter.c": "17711301fc47d5dedc3af3d228c5027e1ffc887b9917e73c9ff9d6c27d3ae878",
+    "source/external_repos/ara/apps/fhe_cham_packing/cham_modular_core.h": "68ccb469a527b66f881f7f2579903072fdbc31802d26d3366cdca8504b3197ad",
+    "source/external_repos/ara/apps/fhe_cham_packing/inverse_a2_group2.h": "4a0570b897a78336f9a35b36326abd3583f9e1fa19f4caf92f3800a24e1c83a4",
+    "source/external_repos/ara/apps/fhe_cham_packing/ntt_m1_boundary.h": "4cb103c3ddcbc94c9337acb5829ac3bf9f92604a0e60a0b6eb03c9026aa50959",
+    "source/external_repos/ara/apps/fhe_ntt_kl_pease/kernel/ntt_kl_pease.c": "fd914569faa1e48d44728c4b7f66d8410e2ef10749ab52f895bfdf34010f8f0e",
+    "source/external_repos/ara/apps/fhe_ntt_kl_pease/kernel/ntt_kl_pease.h": "6f7bb42c24b1ab717afe0bd2b5ed94fbea78b71443ca6e58dd28be778cfb9574",
+    "source/external_repos/ara/apps/fhe_modular_mac_full_branchless_m1/kernel/poly_mac_vector_core.h": "b83dce088bbea02c39f3d0f4cd075d6b46a19850c40999fde4a888aae655f0bf",
+    "source/external_repos/ara/apps/fhe_modular_mac_full_branchless_m1/kernel/poly_mac_rvv.h": "8ed711767a0c3defefce9180f825b33ea2ba4154456a6df94fd1643abd176076",
+    "source/external_repos/ara/apps/fhe_modular_mac_full_branchless_m1/kernel/poly_mac_rvv.c": "f7d6b16030c5cc127311b734cad7d55c67d78f6e615526370d4726254bba4fcc",
+    "source/external_repos/ara/apps/fhe_ntt_openfhe_n4096/kernel/ntt_kl_pease_u64.c": "949d155eb785fda16859a25d509b45df2f474a0af35d0af5d51ce0df2e64541d",
+    "source/external_repos/ara/apps/fhe_ntt_openfhe_n4096/kernel/ntt_kl_pease_u64.h": "af37a1b29493b58f47bf5f35959009da96c60bd1b500931a194c42d729f07077",
+    "source/external_repos/ara/apps/fhe_auto_wf_priv/kernel/auto_compare.h": "29746b9ac2ac8ec6129efd08ed8a1155304d27789a7d5c8890b87b026155e392",
+    "source/external_repos/ara/apps/fhe_auto_wf_priv/kernel/auto_compare.c": "926d9a1650c5ee651036dc3726359d492348b9c6cd695b2fe10068535db00298",
+    "source/external_repos/ara/apps/fhe_moddown_full_branchless_a2/kernel/moddown_step.c": "cc92624168e6a8b1d02fc412811eea7e3bb2898288c3e21d0fdfa8a6f5d247b6",
+    "source/external_repos/ara/apps/fhe_moddown_full_branchless_a2/kernel/moddown_step.h": "582bf5ce5a1dd97411f4832bc96a36acfae72292c5653107fc48014555fedb27",
+    "source/external_repos/ara/apps/fhe_moddown_full_branchless_a2/kernel/moddown_vector_core.h": "9ec29e8b51760ee6db81ce7fa4d2c0562d1fa8038c1f397ae614f59ad7f9bfcf",
+    "recipe.json": "6753975c059bc70949ef86eee48a670145a50d6531e849ecae9d74e78a0a600e",
+    "rebuild.py": "5c21acfe3c8c946586e4719420baf6364f3b47e089a8ef1d1a91e26d75d46ebe",
+    "inputs/fixture.bin": "29e9577abe07b9806ab93b004e65cd5a4d9138fee29a1d9fe107df6026a2d3f3",
+    "tests/range.c": "b9874c06b9438d3411623a3b6821b05d1abed7924a01b4a37c07396aa95f59db",
+    "tests/sparse.cpp": "d704eb2634405e6328c6a314d898823eeb6a7088c7781d5eaa57837377fe470a",
+    "functional_phases.json": "8e2bf09219e1eeaf3c887b8495a782b71b94748f30e9dad81fa155fa466448c5",
+    "reproduce.py": "8dd9efedbc5cef74e5cfd51ce3a478afde6e07f638893f03d9019c158615d658",
+    "provenance/original_build_identity.json": "a5a3c9dcb43b3f087318ccf111b7769d62bc32644042dc70229ced3fbee09aa8",
+    "evidence/ntt-only/result.json": "4b1f1f66a2656cd48f1a3e7ffaad218a23772d71a9cc10b157aedb07da91d035",
+    "evidence/rvv/result.json": "2ce1edea9af7f578e1fd88092460e7ad5e4a116a384efbc04daf62fdda6066c6",
+    "evidence/allopt/result.json": "2247a89cd7b18c6c6eb9b0a9dac07e48c315ff77fe4254bf371866d735874913",
+    "gem5/repair.patch": "2346f7eddf2398f8d290e0b705b74bd354a8a03a504f4f3bdc2183baf3941a2e",
+    "gem5/main.py": "730552edcdf13bb8ca94ef79a5629b4fc64b584a10a23896c422fbffefd235f9",
+    "gem5/caches.py": "f7ddfbe1c5e0308cc329fcc9fe6a4469aba913ede4db9699c07082afafa635a7",
+    "gem5/func_units.py": "94de326ad8d93326c616933a54bc65825f2b229612463389434e35e53dc1c2d1",
+    "gem5/identity.json": "ce11f3219f5dfa3a3dea5b75732d7a613d55bde3b518358a54e166a73926ed58",
+    "README.md": "c36db9d19ef93a770ffa4d0da30928626e3b3c2229631c1df85f7c464200217f",
+    "validation-evidence/range/result.json": "3a4fd37da2a9bc34f80e8bf5d12fce8cf72a39294435ea8d4127af2b9e7739ea",
+    "validation-evidence/sparse/result.json": "9bd21fa7a76732f204c33bf92945bd379e8585edc2606f8fd84729a3a3df4c0e",
+    "validation-evidence/rebuilt-full/result.json": "6b1dc7482e74d7f70e76be9783474d11c44d7d47cb98f6d4350f3a015d76c2a7",
+    "gem5/regression-functional-result.json": "86bf0d0d607ae8825e01d2ae87339843d9e997a117a238f98d05d76860571110",
+    "evidence/scalar/isa_audit.json": "54622b75c4be876d6d31f73ab827c410cd11a4403dcae93c6a0d6f9884e13adb",
+    "evidence/main_comparison.json": "fcf07008a79172f1a72757db3b02a73eafbb34f94d4f022a039bc943f73c7933",
+    "MAIN_COMPARISON.md": "eea6359ff4552fcc9a9d26bc246b72a2f3bb0359d24c0020c694a65ef5e30ef8",
+    "REVIEW_RESPONSE.md": "ac10d8ea6f275baa56f84c4ca5a490ce535e5a7834fca1a76f32bf88e191e8e3"
+  },
+  "derived_evidence_exports": [
+    {
+      "path": "evidence/scalar/config.ini",
+      "original_sha256": "755e266c6e1a062ea80f730ca6bd0c17462ac961c2b0f15f12bf05c708947a0c",
+      "export_sha256": "41e9cde18b870f89203f125b8c792d684bdcc635960a5081fe5dfe1f68b12b2f",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "evidence/scalar/stats.txt",
+      "original_sha256": "055df8db2a9a25431832440ed902ca78ccf1cdbe8cf6827a5542ff37d0e20923",
+      "export_sha256": "055df8db2a9a25431832440ed902ca78ccf1cdbe8cf6827a5542ff37d0e20923",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "evidence/scalar/console.log",
+      "original_sha256": "7abb438c176b0d942c66ceab0a8ab8434307747cb284c50e1c18d254ce059b0b",
+      "export_sha256": "9fd67bdbc664a192104e78c3065f1d7e6edf039ea3ea2759681471531877ca4a",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "evidence/ntt-only/config.ini",
+      "original_sha256": "f19bd3ff19edf5977100a1cc25e14300e27108eb149abb093271422fa417b1d9",
+      "export_sha256": "e2f682ab9db6d230d35bf0785d6c19f1775ab3878bdb5080059f1ed64ab620bd",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "evidence/ntt-only/stats.txt",
+      "original_sha256": "5f1dd45f83316cf9384e9aff18743bca033be0dad7a571677d4d08ee6289b350",
+      "export_sha256": "5f1dd45f83316cf9384e9aff18743bca033be0dad7a571677d4d08ee6289b350",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "evidence/ntt-only/console.log",
+      "original_sha256": "877ddc2067fb449a92d28b8063927250b39e0d657b211d4f0645c46031533b34",
+      "export_sha256": "642b7eef3d7e4d98f60181067cc046ed5feea64eec8193085fe0954ad6cadb08",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "evidence/ntt-only/result.json",
+      "original_sha256": "a86535ff5fe13668300248356e582a59b9971fa243b2a323e5a9139bdb173174",
+      "export_sha256": "4b1f1f66a2656cd48f1a3e7ffaad218a23772d71a9cc10b157aedb07da91d035",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "evidence/rvv/config.ini",
+      "original_sha256": "a439f67ccb16a7bd9dbdc959c00f0ed451a8543ea5fdd973ebf5b58c45b7d252",
+      "export_sha256": "58973f1a92894909dfc16b7e3ef1bc4b52380b628fc089db0b49bbf8cd6f204c",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "evidence/rvv/stats.txt",
+      "original_sha256": "e1ade0330558b75f2254c1767de16ecfdef9be9106182545ea2ed7a6d6b362a4",
+      "export_sha256": "e1ade0330558b75f2254c1767de16ecfdef9be9106182545ea2ed7a6d6b362a4",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "evidence/rvv/console.log",
+      "original_sha256": "bcda73ebcac5a36c68ff56ea8c9215cf9c875b8b411eac79ce64d822b735ed7f",
+      "export_sha256": "c35feb8fd199f2a82b5a69c73fe97608242cda158c072092638b94a78ac4199b",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "evidence/rvv/result.json",
+      "original_sha256": "093131136cd7684ca08aca985b807314ffa40892256706ae5fe4f9b8815ca795",
+      "export_sha256": "2ce1edea9af7f578e1fd88092460e7ad5e4a116a384efbc04daf62fdda6066c6",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "evidence/allopt/config.ini",
+      "original_sha256": "04fcf4adf1c14c5d58758673a958bccea94ca33e5fee417b1694292f592f2ea1",
+      "export_sha256": "9ed4c00271c2fc5bdf425f2ffb6a148dcb9e3a1e699ff56963b37484d1153626",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "evidence/allopt/stats.txt",
+      "original_sha256": "0ba6e170e6ce47a20cabf604ce5b3a0b09cffa61729fcca298287d3e70447739",
+      "export_sha256": "0ba6e170e6ce47a20cabf604ce5b3a0b09cffa61729fcca298287d3e70447739",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "evidence/allopt/console.log",
+      "original_sha256": "e0f9ed5d3d6d585394594b78339171c6e68efb942c6228d59ad7b82fc1073128",
+      "export_sha256": "32eedd56b488c23253a57557fc038d8419e4d3fcfb15571c074ec269d3595d40",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "evidence/allopt/result.json",
+      "original_sha256": "aaff26b60da8f3167deb6a8680ecabb57c87ee8fc1fb13de730a49058f38c1e1",
+      "export_sha256": "2247a89cd7b18c6c6eb9b0a9dac07e48c315ff77fe4254bf371866d735874913",
+      "transform": "Personal absolute path prefixes replaced; numeric records unchanged."
+    },
+    {
+      "path": "validation-evidence/range/result.json",
+      "original_sha256": "50b5aa0b6940bd2f073d7771aae034d09ee1635b8cc3d36ec7602d6d958906db",
+      "export_sha256": "3a4fd37da2a9bc34f80e8bf5d12fce8cf72a39294435ea8d4127af2b9e7739ea",
+      "transform": "Personal path prefixes only"
+    },
+    {
+      "path": "validation-evidence/range/run.log",
+      "original_sha256": "1a4afd0f301c1cd166db8599903f255e5f886b4d4aeafca1a54ec76568087938",
+      "export_sha256": "1a4afd0f301c1cd166db8599903f255e5f886b4d4aeafca1a54ec76568087938",
+      "transform": "Personal path prefixes only"
+    },
+    {
+      "path": "validation-evidence/sparse/result.json",
+      "original_sha256": "9bd21fa7a76732f204c33bf92945bd379e8585edc2606f8fd84729a3a3df4c0e",
+      "export_sha256": "9bd21fa7a76732f204c33bf92945bd379e8585edc2606f8fd84729a3a3df4c0e",
+      "transform": "Personal path prefixes only"
+    },
+    {
+      "path": "validation-evidence/sparse/run.log",
+      "original_sha256": "839fcb9b507e1cb6d6201ec6f2220c7efd7ecc666ae674e48c4ee7c700568fbe",
+      "export_sha256": "839fcb9b507e1cb6d6201ec6f2220c7efd7ecc666ae674e48c4ee7c700568fbe",
+      "transform": "Personal path prefixes only"
+    },
+    {
+      "path": "validation-evidence/rebuilt-full/result.json",
+      "original_sha256": "924df2b1200c5cb733987f966b17c4f998ca0f41a1fc4cd1426d92cd8d0d579c",
+      "export_sha256": "6b1dc7482e74d7f70e76be9783474d11c44d7d47cb98f6d4350f3a015d76c2a7",
+      "transform": "Personal path prefixes only"
+    },
+    {
+      "path": "validation-evidence/rebuilt-full/run.log",
+      "original_sha256": "846490daed6ea57ccf151b738fe280f88e9b15f206109d09ca3bb1db80c6f7f6",
+      "export_sha256": "846490daed6ea57ccf151b738fe280f88e9b15f206109d09ca3bb1db80c6f7f6",
+      "transform": "Personal path prefixes only"
+    },
+    {
+      "path": "gem5/regression-functional-result.json",
+      "original_sha256": "eb2a56f933795de24e0707e7c1733c48458e8a90c72131a516d1ad8e7692ffae",
+      "export_sha256": "86bf0d0d607ae8825e01d2ae87339843d9e997a117a238f98d05d76860571110",
+      "transform": "Personal path prefixes only"
+    },
+    {
+      "path": "gem5/regression-functional-console.log",
+      "original_sha256": "ed51aa95f023d3091c6c90c578c60a48a7808e81e265e70a9f3afef4175131d7",
+      "export_sha256": "2da6a576c40c95f95df221e56944aad6b48bcc190c53a3c99142f6269a6c8a0a",
+      "transform": "Personal path prefixes only"
+    },
+    {
+      "path": "evidence/scalar/isa_audit.json",
+      "original_sha256": "b6820dfd278d49b90b22a69ca8e950f920acda682503ce353ec78cf4990f07d2",
+      "export_sha256": "54622b75c4be876d6d31f73ab827c410cd11a4403dcae93c6a0d6f9884e13adb",
+      "transform": "Personal absolute path prefixes only"
+    }
+  ],
+  "build_root_commit": "1dc0614fca2985b4137e244b44271d19e78a6839",
+  "build_ara_commit": "117553ee9f139f0a8c0a5bf0a3487f9f9cacd62d",
+  "source_closure_files": 57,
+  "archived_binary_ELF": false,
+  "performance_experiments_launched": false,
+  "review_revision": "20261028_V1_V6",
+  "parent_archive_sha256": "82d4c0978b0d8aa7117917ba3559947404ce37210020eae4c61c927b687d6e97"
+}
