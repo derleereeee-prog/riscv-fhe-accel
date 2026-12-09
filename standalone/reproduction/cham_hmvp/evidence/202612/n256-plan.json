@@ -1,0 +1,33 @@
+{
+  "assets": {
+    "/extra/bin/scalar": "2b00077422f1a372f3f6b3d74e4df3297fd5c1d200beaf68cc938ce3902bcf82",
+    "/extra/bin/ntt-only": "b158797f27a371a8b70eddf96f9d9247c6e9a648b508af5a4ce1d9e28e780eaa",
+    "/extra/inputs/N256.bin": "78386845d03c73a1839be96fd3cc9da160a2526620473f6c8a099b95db501073"
+  },
+  "tasks": [
+    {
+      "id": "S01-N256-scalar",
+      "method": "scalar",
+      "n": 256,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N256.bin"
+    },
+    {
+      "id": "S01-N256-ntt-only",
+      "method": "ntt-only",
+      "n": 256,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N256.bin"
+    },
+    {
+      "id": "S01-N256-allopt",
+      "method": "allopt",
+      "n": 256,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N256.bin"
+    }
+  ]
+}

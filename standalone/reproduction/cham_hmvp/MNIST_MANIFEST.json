@@ -12,7 +12,7 @@
     "analysis/network_application/measure_mnist_layers.py": "0a435f80df2141ba238bfe174b0e0c79cf95bbf5382b736a91bd1b0da4c4bd21",
     "analysis/network_application/prepare_mnist_layers.py": "604aaa58869baabf29f2e6bfb155f7bb0e7114f09b61c03c08f941a4462b3b76",
     "tools/gem5/measurement_system.py": "416a58b5bccda4164ceb1a6b69f82f82fbf9f90207ea080a422edd2694e56204",
-    "MNIST_README.md": "33990556ea3c81b65002976e59089c045bf13106725fd1afa47eba7fadb8f697",
+    "MNIST_README.md": "6fa06ee25d0c9a6c2b71b902a60df057473176c63549789b073549456593f7e8",
     "Dockerfile.mnist": "4027b83a79dfff013d4a4d06a976204418a6d25ea4000721c59bc058be492bc0",
     "source/standalone/benchmark/hmvp_common_dataset.h": "37ac4827ab25cdb1b06837e02d7392bb4df043d8e9cbbf184f2073b798ded9a8",
     "source/standalone/benchmark/coefficient_hmvp/public_cham_seal_reference.cpp": "b5ccdc6b3c8aeb678dd167c52d88b432b37444b4db069e6e9bc6b8c5c597e17e",

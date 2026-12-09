@@ -1,0 +1,970 @@
+\documentclass[journal=tches,submission]{iacrtrans}
+\usepackage{xeCJK}
+\setCJKmainfont{STSONG.TTF}[Path=C:/Windows/Fonts/,BoldFont=simhei.ttf]
+\setCJKsansfont{simhei.ttf}[Path=C:/Windows/Fonts/,BoldFont=simhei.ttf]
+\setCJKmonofont{simfang.ttf}[Path=C:/Windows/Fonts/]
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{booktabs,tabularx,multirow,array,longtable}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+% The single-column version keeps tables and algorithms at their source position.
+\makeatletter
+\let\drafttwosingletable\table
+\let\enddrafttwosingletable\endtable
+\renewenvironment{table}[1][H]{\drafttwosingletable[H]}{\enddrafttwosingletable}
+\renewenvironment{table*}[1][H]{\def\@captype{table}\drafttwosingletable[H]}{\endtable}
+\let\drafttwosinglealgorithm\algorithm
+\let\enddrafttwosinglealgorithm\endalgorithm
+\renewenvironment{algorithm}[1][H]{\drafttwosinglealgorithm[H]}{\enddrafttwosinglealgorithm}
+\makeatother
+\newcommand{\method}{RVV-FHE}
+\newcommand{\todo}[1]{\textcolor{black}{[待填：#1]}}
+\newcommand{\rvv}{RISC-V RVV}
+\newcommand{\rvvinst}[1]{\mathord{\colorbox{black!8}{$\displaystyle #1$}}}
+\newcommand{\rvvline}[1]{\colorbox{black!8}{\strut #1}}
+\providecommand{\Description}[1]{}
+\providecommand{\balance}{}
+\title{\method{}：面向端侧隐私推理的 RISC-V 向量同态矩阵向量计算}
+\author{Anonymous Authors}
+\institute{Anonymous Institution, Anonymous City, Anonymous Country}
+
+% Compare against draft6_single.tex. Red marks the revisions in this draft.
+\begin{document}
+\hypersetup{hidelinks}
+\raggedbottom
+
+\keywords{同态加密 \and RISC-V \and RVV \and 数论变换 \and 矩阵向量乘法 \and 隐私保护推理}
+\maketitle
+
+\begin{abstract}
+\begingroup\color{black}
+全同态加密允许服务端在密文上执行计算，但同态矩阵向量乘法（HMVP）需要串联多项式变换、系数提取、密钥切换和打包，单个算子的向量化难以消除整条计算链的数据搬移开销。本文提出 \method{}，在标准 \rvv{} 上实现公开 CHAM 系数编码 HMVP。实现沿连续系数组织向量计算，复用输入变换，并通过成对蝶形、匹配变换位序的密钥预排和相邻算子的直接交接减少中间结果读写。在 gem5 单核 O3、VLEN=512 的 $N=4096$、$64\times64$ 任务上，完整在线求值为81045892周期；采用标量周期等值条件时，相对标量加速 $29.02\times$。阶段分解显示，周期下降主要来自打包及其中的 KeySwitch，优化后系数提取占在线时间的39.40\%。评价使用机制验证参数，尚未建立目标安全等级或完整网络推理性能。
+\par\endgroup
+
+\end{abstract}
+
+\section{引言}
+
+\begingroup\color{black}
+隐私保护推理需要在使用远端算力的同时保护用户输入。全同态加密（FHE）使客户端能够加密输入，由服务端直接计算密文，再由客户端解密结果，从而避免向求值端暴露明文数据~\cite{gentry2009fhe,cheon2017ckks,giladbachrach2016cryptonets,juvekar2018gazelle}。其中，明文矩阵与加密向量的乘法是加密线性层和逻辑回归中的基本计算，本文以这一同态矩阵向量乘法（HMVP）为研究对象。
+\par\endgroup
+
+\begingroup\color{black}
+HMVP 的执行成本来自多种多项式运算及其衔接。现代 RLWE/RNS 型 FHE 系统依赖 NTT/INTT、模算术、自同构、密钥切换和模数转换；这些操作除了计算，还需要重排、保存和重新读取中间结果。专用加速器通过定制算术单元与存储层次加速这些过程~\cite{feldmann2021f1,geelen2022basalisc,ren2023cham,chen2025safe}。对于已有通用处理器的端侧和边缘计算环境，标准向量指令提供了另一种软件实现途径。
+\par\endgroup
+
+
+\begingroup\color{black}
+RISC-V Vector Extension（RVV）以向量长度无关的编程模型支持数据并行~\cite{riscvvector2021}。Rodrigues 等人在 OpenFHE 中优化 NTT/INTT，在 $N=1024$ 的 gem5 OoO INTT 配置中获得最高 $27.05\times$ 加速，并进一步评价了自举和神经网络应用~\cite{rodrigues2025rvvntt}。这些结果表明标准 RVV 能够加速 FHE 计算，也说明需要同时考察基础算子和使用它们的完整任务。
+\par\endgroup
+
+\begingroup\color{black}
+系数编码 HMVP 为研究算子之间的衔接提供了具体任务。CHAM 将矩阵行编码为多项式，通过多项式乘法计算内积，再经系数提取、自同构和 KeySwitch 将各行结果重新打包~\cite{ren2023cham}。SAFE 进一步利用压缩和串接编码支持可扩展 HMVP，并在 CPU--FPGA 系统中评价垂直联邦逻辑回归训练~\cite{chen2025safe}。在标准 RVV 软件中，这些步骤之间的存储顺序、取值范围和缓冲区读写仍需共同安排；仅缩短 NTT 的执行时间，并不能消除后续打包和密钥切换的开销。
+\par\endgroup
+
+
+\begingroup\color{black}
+本文提出 \method{}，以公开 CHAM 算法为基础，在标准 RVV 上实现完整 HMVP。实现沿系数维度向量化，并使变换输出、预排密钥和后续计算采用匹配的数据排列，减少算子之间的重复读写。本文贡献如下：
+\par\endgroup
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textcolor{black}{我们实现并描述公开 RNS/multirow 系数编码 HMVP 的 RVV 算子链：输入 NTT 跨权重块复用、行块频域累加与固定 QP-to-Q、系数提取/提升，以及含两项 RNS KeySwitch 的 PACKLWES 和 trace。}
+  \begingroup\color{black}
+\item 我们以分量--模数--系数布局组织向量计算，结合成对变换、密钥预排、频域乘累加和逆变换末级的模数转换，减少 KeySwitch 的中间结果读写。
+\par\endgroup
+\item \textcolor{black}{我们以标量为基线评价完整 HMVP，并通过阶段分解、独立算子和矩阵形状实验分析执行成本。主任务加速后，打包成本显著下降，系数提取成为新的主要开销。}
+\end{enumerate}
+
+\section{背景与相关工作}
+
+\textcolor{black}{RISC-V 是可扩展的开放指令集，RVV 是其标准向量扩展。RVV 以 VLEN 表示单个向量寄存器的位宽，以 SEW 和 LMUL 分别指定元素宽度与向量寄存器分组倍率，对应的最大向量元素数为 $VLMAX=LMUL\times VLEN/SEW$。软件根据剩余元素数请求设置向量长度，并按返回的实际元素数 $vl$ 推进循环，使同一段代码能够适应支持所需元素宽度和指令的不同 VLEN 实现~\cite{riscvvector2021}。VLEN 描述寄存器容量，物理 lane 数反映执行单元的并行宽度，二者属于不同层面的参数。本文将各 RNS 模数下的系数存储为 64 位整数，沿系数维度执行模算术、蝶形和置换，并在各模数间复用相同的循环结构。}
+
+\subsection{同态矩阵向量乘法}
+
+在 CKKS、BFV 和 BGV 等主流同态方案中，明文和密文通常表示为多项式或多项式元组，RNS 表示\textcolor{black}{在多个机器字宽的互素模数下分别表示系数}，NTT/INTT 则用于高效完成多项式乘法~\cite{cheon2017ckks,albadawi2022openfhe,chen2017seal,halevi2020helib}。同态加密标准化工作进一步给出了面向不同安全等级的参数选择原则，使 $N$、密文模数链和安全级别之间的权衡可以被系统化地约束~\cite{albrecht2022standard}。对于隐私保护推理，线性层常可规约为密文向量与明文矩阵的 HMVP。CHAM 的\textcolor{black}{系数编码 HMVP 将矩阵行编码为明文多项式，与输入向量的密文相乘，使对应明文的常数项表示该行与输入向量的内积；随后通过 RLWE 到 LWE 的系数提取和二叉树打包，将多个加密标量结果重新打包为一个 RLWE 密文}~\cite{ren2023cham}。SAFE 则\textcolor{black}{面向垂直联邦学习训练加速系数编码 HMVP，表明 HMVP 是其所研究训练应用中的性能瓶颈}~\cite{chen2025safe}。\textcolor{black}{系数编码 HMVP 除了通过 NTT/INTT 完成多项式乘法，还需要模数转换，以及打包过程中的单项式乘法、自同构和密钥切换，因此其执行效率取决于多个算子的计算与衔接。}
+
+\subsection{FHE 加速路线}
+
+\textcolor{black}{与本文相关的 FHE 加速工作主要沿专用硬件、通用处理器 SIMD、编译器优化和 RISC-V 平台展开}~\cite{zhang2024sokaccelerators}。\textcolor{black}{专用硬件方面，HEAX 利用密文级至模算术级的多层并行加速同态计算}~\cite{riazi2020heax}；\textcolor{black}{F1 通过可编程向量架构和编译器调度执行 FHE 程序}~\cite{feldmann2021f1}；\textcolor{black}{BASALISC 则面向 BGV，支持包括自举在内的同态计算}~\cite{geelen2022basalisc}。CHAM 将设计目标聚焦到 HMVP，并在 FPGA 上构建全流水数据通路~\cite{ren2023cham}；SAFE \textcolor{black}{进一步面向垂直联邦学习中的可扩展 HMVP}~\cite{chen2025safe}。\textcolor{black}{通用处理器 SIMD 方面，Intel HEXL 利用 AVX-512 指令，包括 IFMA52，优化 NTT 和模算术}，并被多个 FHE 库采用~\cite{boemer2021hexl}。\textcolor{black}{编译器方面，EVA 提供加密向量运算语言及优化编译器，降低生成高效同态程序的复杂性}~\cite{dathathri2020eva}。\textcolor{black}{RISC-V 平台方面，RANTT 通过微体系结构定制加速格密码中的 NTT，保持原生指令集}~\cite{karabulut2020rantt}，\textcolor{black}{Rodrigues 等人则在 OpenFHE 中实现标准 RVV 的 NTT/INTT 优化，展示了通用向量指令对 FHE 基础算子的加速能力}~\cite{rodrigues2025rvvntt}。
+
+\begin{table}[t]
+\color{black}
+\centering
+\scriptsize
+\caption{相关工作的研究边界与本文定位}
+\label{tab:related-position}
+\begin{tabularx}{\columnwidth}{@{}p{0.17\columnwidth}p{0.13\columnwidth}p{0.08\columnwidth}p{0.22\columnwidth}X@{}}
+\toprule
+工作 & 平台 & 标准ISA & 范围 & 定位 \\
+\midrule
+\shortstack[l]{HEAX/F1/\\ BASALISC} & 专用架构 & No & Full FHE primitives & 极高性能，但依赖专用硬件和工具链 \\
+CHAM/SAFE & FPGA & No & HMVP/VFL HMVP pipeline & 证明 HMVP 是应用级关键 workload，并覆盖 VFL 训练场景，但硬件定制化强 \\
+Intel HEXL & x86 AVX512 & Yes & NTT/modular arithmetic & 代表通用 SIMD 库级优化路线 \\
+EVA & 编译器/库 & Yes & FHE vector arithmetic compilation & 面向可编程性和参数隐藏，但不直接分析 RVV 微体系结构 \\
+RVV-NTT & RISC-V RVV & Yes & NTT/INTT及应用 & \textcolor{black}{以 NTT/INTT 优化为中心，并评价 OpenFHE 应用} \\
+\method{} & RISC-V RVV & Yes & \textcolor{black}{NTT、置换、密钥切换、模数转换及 HMVP} & \textcolor{black}{标准 ISA 上的多算子同态矩阵向量乘} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begingroup\color{black}
+已有工作分别展示了标准向量指令的算子加速能力，以及系数编码 HMVP 的完整计算流程。本文把二者结合：在 RVV 上让变换、密钥乘累加和模数转换按一致的数据排列连续计算，使前一步产生的向量能直接用于下一步，减少独立重排和中间数组读写。
+\par\endgroup
+
+\section{方法}
+
+\subsection{整体流程}
+
+图~\ref{fig:pipeline} 展示 \method{} 的端到端流程。客户端把输入向量加密为密文；服务端持有明文矩阵，并执行 coefficient-encoded HMVP。矩阵行与密文向量的多项式乘法主要由 NTT/INTT 和点乘组成；中间结果经过 coefficient extraction 后，由 automorphism、KeySwitch 和 ModSwitch 支撑 packing/repacking；最终得到打包后的密文输出。
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize, node distance=9mm and 4mm,
+  block/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, minimum width=17mm, fill=black!6},
+  op/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, minimum width=17mm, fill=black!8},
+  sched/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, minimum width=21mm, fill=black!10},
+  arr/.style={-{Latex[length=2mm]}, thick}
+]
+\node[block] (input) {Encrypted\\vector};
+\node[block, right=of input] (matrix) {Plaintext\\matrix rows};
+\node[op, right=of matrix] (mul) {Polynomial\\products};
+\node[op, right=of mul] (extract) {Coefficient\\extraction};
+\node[op, right=of extract] (pack) {Packing /\\repacking};
+\node[block, right=of pack] (output) {Encrypted\\result};
+\node[sched, below=of mul] (ntt) {NTT/INTT\\RVV kernels};
+\node[sched, below=of extract] (auto) {Automorphism\\permute kernels};
+\node[sched, below=of pack] (ks) {KeySwitch +\\ModSwitch};
+\node[sched, below=13mm of auto, minimum width=72mm] (scheduler) {RVV-aware data layout and cross-operator scheduling};
+\draw[arr] (input) -- (matrix);
+\draw[arr] (matrix) -- (mul);
+\draw[arr] (mul) -- (extract);
+\draw[arr] (extract) -- (pack);
+\draw[arr] (pack) -- (output);
+\draw[arr] (ntt) -- (mul);
+\draw[arr] (auto) -- (pack);
+\draw[arr] (ks) -- (pack);
+\draw[arr] (scheduler) -- (ntt);
+\draw[arr] (scheduler) -- (auto);
+\draw[arr] (scheduler) -- (ks);
+\end{tikzpicture}
+\caption{\textcolor{black}{\method{} 的完整 HMVP 流程。NTT/INTT 支撑多项式乘法，自同构、KeySwitch 与模数转换用于打包计算。}}
+\Description{A pipeline from encrypted vector and plaintext matrix rows to polynomial products, coefficient extraction, packing, and encrypted result, with RVV kernels for NTT, automorphism, key switching, modulus switching, and a scheduler.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{RVV 算子库}
+
+NTT/INTT 是同态多项式乘法的核心。\textcolor{black}{不同 NTT 变体的访存模式会影响向量化效率}~\cite{rodrigues2025rvvntt}。在此基础上，本文将\textcolor{black}{RVV }算子库扩展到 HMVP \textcolor{black}{所需的}其他操作。\textcolor{black}{Automorphism 对多项式系数执行指数置换和符号调整，通过 RVV 索引访问实现。}KeySwitch 包含 RNS 分解、基转换、模乘累加和多项式组合，\textcolor{black}{可沿系数维度执行向量计算。模数转换则对各系数进行模算术与舍入；本文的 CHAM 路径通过 QP-to-Q 去除特殊模数 $P$。以下分别介绍各算子的计算过程与 RVV 实现。}
+
+\begingroup\color{black}
+\textbf{负循环多项式乘法。} CHAM 的行乘积与打包 KeySwitch 都在 $R_q=\mathbb Z_q[X]/(X^N+1)$ 中计算。对具有\textcolor{black}{本原} $2N$ 次单位根 $\psi$ 的模数 $q$，核先将两个输入的第 $i$ 个系数分别乘以 $\psi^i$，以 $\omega=\psi^2$ 执行正向 NTT，再逐点相乘、执行逆向 NTT，最后乘以 \textcolor{black}{$\psi^{-i}N^{-1}$} 返回系数域；各 RNS 模数独立执行这一过程。每级 radix-2 蝶形对\textcolor{black}{两支输入 $u,v$} 和旋转因子 $w$ 计算 $t=[vw]_q$，并写回 $[u+t]_q$ 与 $[u-t]_q$。算法~\ref{alg:rvv-ntt-stage} 给出基本阶段计算：RVV 按一个蝶形半块内连续的系数设置 \texttt{vl}，分别加载\textcolor{black}{两支输入}和旋转因子，\textcolor{black}{将模乘结果直接用于两路模加减。}
+\par\endgroup
+
+\begin{algorithm}[H]
+\color{black}\small
+\caption{\textcolor{black}{RVV radix-2 NTT/INTT 的基本执行流程}}
+\label{alg:rvv-ntt-stage}
+\begin{algorithmic}[1]
+\Require \textcolor{black}{$N=2^n$，$z\in[0,q)^N$，$q$ 满足算法~\ref{alg:rvv-barrett-mac} 的机器字前提，SEW=64，LMUL=1，本原 $2N$ 次单位根 $\psi$，$\omega=\psi^2$，\texttt{inverse}}
+\Require \textcolor{black}{预计算正逆旋转因子表 $W^+,W^-$，$T_i=\psi^i$，$S_i=\psi^{-i}N^{-1}$（均模 $q$）}
+\If{\textcolor{black}{非逆变换}}
+  \State \textcolor{black}{$z\gets\Call{Scale}{z,T,q}$}
+\EndIf
+\State $z\gets\operatorname{BitReverse}(z)$
+\State \textcolor{black}{$W\gets W^-$（逆变换）或 $W\gets W^+$（正变换）}
+\For{$\ell=2,4,\ldots,N$}
+  \State \textcolor{black}{$h\gets\ell/2$；$w\gets W[\ell]$（读取该阶段预计算表）}
+  \For{$b=0,\ell,2\ell,\ldots,N-\ell$}
+    \State $j\gets0$
+    \While{$j<h$}
+      \State \rvvline{$\texttt{vl}\gets\operatorname{vsetvl}(h-j)$}
+      \State \rvvline{$u\gets\operatorname{vle}(z+b+j,\texttt{vl})$}
+      \State \rvvline{$v\gets\operatorname{vle}(z+b+h+j,\texttt{vl})$}
+      \State \textcolor{black}{\rvvline{$r\gets\operatorname{vle}(w+j,\texttt{vl})$；$\boldsymbol q\gets\operatorname{vmv}(q,\texttt{vl})$}}
+      \State \textcolor{black}{\rvvline{$t\gets\operatorname{VMul}_q(v,r)$（算法~\ref{alg:rvv-barrett-mac}）}}
+      \State \textcolor{black}{\rvvline{$a\gets\operatorname{vadd}(u,t)$；$M\gets\operatorname{vmsgeu}(a,\boldsymbol q)$}}
+      \State \textcolor{black}{\rvvline{$a\gets\operatorname{vsub}_{M}(a,\boldsymbol q)$（未选中元素保留原值）}}
+      \State \textcolor{black}{\rvvline{$d\gets\operatorname{vsub}(\operatorname{vadd}(u,\boldsymbol q),t)$}}
+      \State \textcolor{black}{\rvvline{$M\gets\operatorname{vmsgeu}(d,\boldsymbol q)$；$d\gets\operatorname{vsub}_{M}(d,\boldsymbol q)$}}
+      \State \textcolor{black}{\rvvline{$\operatorname{vse}(z+b+j,a)$；$\operatorname{vse}(z+b+h+j,d)$}}
+      \State $j\gets j+\texttt{vl}$
+    \EndWhile
+  \EndFor
+\EndFor
+\If{\texttt{inverse}}
+  \State \textcolor{black}{$z\gets\Call{Scale}{z,S,q}$（归一化与解 twist）}
+\EndIf
+\State \Return $z$
+\Function{\textcolor{black}{Scale}}{\textcolor{black}{$z,s,q$}}
+  \State \textcolor{black}{$o\gets0$}
+  \While{\textcolor{black}{$o<N$}}
+    \State \textcolor{black}{\rvvline{$\texttt{vl}\gets\operatorname{vsetvl}(N-o)$}}
+    \State \textcolor{black}{\rvvline{$u\gets\operatorname{vle}(z+o)$；$v\gets\operatorname{vle}(s+o)$}}
+    \State \textcolor{black}{\rvvline{$u\gets\operatorname{VMul}_q(u,v)$；$\operatorname{vse}(z+o,u)$}}
+    \State \textcolor{black}{$o\gets o+\texttt{vl}$}
+  \EndWhile
+  \State \textcolor{black}{\Return $z$}
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\textcolor{black}{算法中的每个向量元素对应一组独立蝶形；当前 $vl$ 根据半块的剩余系数数目确定。$\operatorname{VMul}_q$ 是向量 Barrett 模乘，比较掩码和条件减法把两路结果约减到 $[0,q)$。旋转因子、twist 和逆归一化表在准备阶段生成，在线执行只读取这些表。伪代码展示基本变换顺序；实现还可将位逆序与首级蝶形合并，并将逆变换末级与归一化、解 twist 合并，局部融合在 3.3 节说明。}
+
+% H4 provenance: archives/phase/2026-08-15/ntt_closeout/README.md:53-88;
+% active source: external_repos/ara/apps/fhe_ntt_kl_pease/kernel/ntt_kl_pease.c;
+% OpenFHE binding: standalone/benchmark/Makefile:319-325.
+\textcolor{black}{\textbf{按阶段组织的 NTT 调度。} Ara 独立核及 OpenFHE 对照路径采用 KL/Pease 数据布局。在 $N=4096$、SEW=64、LMUL=1、VLEN=512 的正向 H4 实现中，阶段编号从 0 开始：阶段 0 广播旋转因子，阶段 1--2 用 \texttt{vrgather} 组织旋转因子；阶段 3--9 复用已加载的旋转因子，对四组独立向量蝶形采用 I4 交错调度；最后阶段 10--11 的复用次数分别降至 2 和 1，采用串行蝶形调度。I4 交错推进独立蝶形的指令，以覆盖模乘依赖。系数编码 HMVP 的基础版本采用前述 radix-2 变换；本文方法的 KeySwitch 则采用成对 KL/Pease 阶段，在同一向量计算中连续完成相邻两级蝶形，再与密钥乘累加或模数转换衔接。该实现与 H4 的 I4 阶段调度分别对应不同的执行后端。}
+
+\begin{figure}[t]
+\color{black}
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.68cm,every node/.style={font=\scriptsize},arr/.style={-{Latex[length=1.4mm]}}]
+  \node[anchor=west] at (-1.4,7.1) {(a) SEW=64，LMUL=1：寄存器容量};
+  \node[anchor=east] at (-0.3,6.3) {VLEN=256};
+  \node[anchor=east] at (-0.3,5.5) {VLEN=512};
+  \foreach \j in {0,...,3} {
+    \node[draw,fill=black!8,minimum width=0.78cm,minimum height=0.4cm] at (\j,6.3) {$e_{\j}$};
+  }
+  \foreach \j in {0,...,7} {
+    \node[draw,fill=black!8,minimum width=0.78cm,minimum height=0.4cm] at (\j,5.5) {$e_{\j}$};
+  }
+  \node[anchor=west] at (4,6.3) {$VLMAX=4$};
+  \node[anchor=west] at (8,5.5) {$VLMAX=8$};
+  \node[anchor=west] at (-1.4,4.65) {$VLMAX=LMUL\times VLEN/SEW$；下例半块长 4，实际 $vl=4$};
+  \node[anchor=west] at (-1.4,3.9) {(b) 四组独立蝶形：加载、模乘、模加减与写回};
+  \foreach \j in {0,...,3} {
+    \node[draw,fill=black!8,minimum width=1.25cm] (u\j) at (1.5*\j,3) {$u_{\j}$};
+    \node[draw,fill=black!8,minimum width=1.25cm] (v\j) at (1.5*\j,2.2) {$v_{4+\j}$};
+    \node[draw,fill=black!12,minimum width=1.25cm] (t\j) at (1.5*\j,1.3) {$t_{\j}$};
+    \node[draw,fill=black!8,minimum width=1.25cm] (a\j) at (1.5*\j,0.15) {$[u_{\j}+t_{\j}]_q$};
+    \node[draw,fill=black!8,minimum width=1.25cm] (d\j) at (1.5*\j,-0.85) {$[u_{\j}-t_{\j}]_q$};
+    \draw[arr] (v\j)--node[right,inner sep=1pt] {$\times w_{\j}$}(t\j);
+    \draw[arr] (t\j)--(a\j);
+    \draw[arr] (t\j.east)--++(0.08,0)-|(d\j.east);
+    \draw[arr] (u\j.west)--++(-0.08,0)|-(a\j.west);
+    \draw[arr] (u\j.east)--++(0.16,0)|-(d\j.east);
+  }
+  \node[anchor=east] at (-0.85,3) {连续加载};
+  \node[anchor=east] at (-0.85,1.3) {向量模乘};
+  \node[anchor=east] at (-0.85,0.15) {加与校正};
+  \node[anchor=east] at (-0.85,-0.85) {减与校正};
+\end{tikzpicture}
+\caption{\textcolor{black}{RVV 寄存器容量与 radix-2 蝶形执行。容量面板按 64 位元素划分寄存器；执行面板中四列分别对应一次 $vl=4$ 迭代中的四组独立蝶形，两路结果分别写回原半块。元素格与蝶形列均不代表物理 lane；图不表示实测周期。}}
+\Description{Panel a compares four 64-bit elements at VLEN 256 with eight at VLEN 512 for LMUL 1. Panel b follows four independent butterfly pairs through vector modular multiplication, corrected addition and subtraction, and two separate output stores.}
+\label{fig:rvv-butterfly}
+\end{figure}
+
+\textcolor{black}{图~\ref{fig:rvv-butterfly} 把寄存器容量与一次向量迭代的独立工作对应起来。两路输入及旋转因子保持逐元素配对，模乘结果 $t_j=[v_{4+j}w_j]_q$ 同时用于模加和模减，两路结果分别写回。短半块可能使 $vl$ 小于 $VLMAX$。伪代码的浅灰底纹标出 RVV 指令或具体向量计算行；标量循环控制与算子调用保持普通底色。}
+
+\begingroup\color{black}
+\textbf{Barrett 模乘与模乘累加。} Barrett 核将两个规范残值的乘积拆为高、低机器字，用预计算倒数估计商，再对候选余数进行两次无符号校正。\textcolor{black}{RVV 沿同一模数下的连续系数并行计算，使用 \texttt{vmulhu}/\texttt{vmul} 取得乘积高、低字，通过向量移位和倒数乘法形成商估计。余数校正可采用无符号比较与掩码减法，也可在满足中间值范围和无溢出条件时采用 \texttt{vsub}+\texttt{vminu}。系数编码矩阵向量乘的基础实现采用前者，M1 优化实现采用后者；二者使用相同的 Barrett 计算流程。算法~\ref{alg:rvv-barrett-mac} 展示后一种校正方式。}独立模乘把余数写入输出数组；模乘累加则在写回前加载累加器，对 $a_i\leftarrow[a_i+x_i y_i]_q$ 再做一次模加校正。\textcolor{black}{基础 NTT 蝶形与行乘积使用相应的模乘、模乘累加核。本文方法的 KeySwitch 对旋转因子、评估密钥和转换常数采用下述预计算 Shoup 模乘。}
+\par\endgroup
+
+\begingroup\color{black}
+\begingroup\color{black}
+\textbf{固定乘数与取值范围。} 对已知的 $w\in[0,q)$，预计算 $w'=\lfloor w2^{64}/q\rfloor$。当 $0\le x<2^{64}$、$2q<2^{64}$ 时，Shoup 余数 $xw-\lfloor xw'/2^{64}\rfloor q\in[0,2q)$。成对正变换与密钥乘累加保持该范围；Q 逆变换末级向转换步骤传递 $[0,4q)$ 残值，P 逆变换输出 $[0,P)$。后端要求各塔 $q<2^{61}$，保留塔向目标塔的 digit 转换满足 $q_s\le2q_t$；范围推导见附录~\ref{sec:arithmetic-contracts}。
+\par\endgroup
+\par\endgroup
+
+\begin{algorithm}[H]
+\color{black}
+\caption{RVV Barrett 模乘与模乘累加}
+\label{alg:rvv-barrett-mac}
+\begin{algorithmic}[1]
+\Require \textcolor{black}{$x,y\in[0,q)^N$，可选 $a\in[0,q)^N$；$B=2^{64}$，$2q<B$；$\beta=\operatorname{bitlen}(q)$，$s=\beta-2$，$0<s<s+7<64$；$\lfloor(q-1)^2/2^s\rfloor<B$，$\mu=\lfloor2^{2\beta+3}/q\rfloor<B$}
+\State $\beta\gets\operatorname{bitlen}(q)$；$s\gets\beta-2$；$\mu\gets\lfloor2^{2\beta+3}/q\rfloor$
+\State $o\gets0$
+\While{$o<N$}
+  \State \rvvline{$\texttt{vl}\gets\operatorname{vsetvl}(N-o)$}
+  \State \rvvline{$X\gets\operatorname{vle}(x+o)$；$Y\gets\operatorname{vle}(y+o)$}
+  \State \rvvline{$H,L\gets\operatorname{vmulhu}(X,Y),\operatorname{vmul}(X,Y)$}
+  \State \rvvline{$U\gets\operatorname{low}_{64}((H{:}L)\gg s)$}
+  \State \rvvline{$\widehat u\gets\operatorname{low}_{64}((U\mu)\gg(s+7))$}
+  \State \rvvline{$R\gets(L-\widehat u q)\bmod 2^{64}$}
+  \State \rvvline{$R\gets\min_{\mathrm u}(R,(R-q)\bmod 2^{64})$；重复一次}
+  \If{提供累加器 $a$}
+    \State \rvvline{$A\gets\operatorname{vle}(a+o)$}
+    \State \rvvline{$Z\gets A+R$；$Z\gets\min_{\mathrm u}(Z,(Z-q)\bmod2^{64})$}
+    \State \rvvline{$\operatorname{vse}(a+o,Z)$}
+  \Else
+    \State \rvvline{$\operatorname{vse}(\mathrm{out}+o,R)$}
+  \EndIf
+  \State $o\gets o+\texttt{vl}$
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+\begingroup\color{black}
+\textbf{模数转换。} CKKS 的 \texttt{ApproxModDown} \textcolor{black}{在特殊模数分量转换完成后，对每个保留模数 $q_t$、系数 $i$ 执行 Q 分量组合：}
+\[
+o_{t,i}=\bigl[(s_{t,i}-w_{t,i})(P^{-1}\bmod q_t)\bigr]_{q_t},
+\]
+其中 $s_{t,i}$ 是原 $Q$ 残值，$w_{t,i}$ 是特殊模数分量转换到 $q_t$ 后的残值。RVV 对同一 $q_t$ 的连续系数加载两组残值，完成模减、常数 Barrett 模乘及写回；模数和预计算倒数在该轮系数处理中复用。\textcolor{black}{系数编码矩阵向量乘的行结果在全部列块乘积累加并逆变换后执行 QP-to-Q：}$\operatorname{center}_P(c_{P,i})$ 表示 $P$ 分量在 $[-P/2,P/2]$ 内的整数代表，再对每个 $q_t$ 计算
+\[
+c'_{t,i}=\bigl[(c_{t,i}-\operatorname{center}_P(c_{P,i}))(P^{-1}\bmod q_t)\bigr]_{q_t}.
+\]
+\textcolor{black}{算法~\ref{alg:rvv-qp-to-q} 的外层遍历密文分量和保留模数，内层以 SEW=64、LMUL=1 分块处理连续系数；一次向量迭代处理 $vl$ 个独立系数，各元素使用相同的模数和乘数。普通 QP-to-Q 实现分两遍处理：第一遍通过 \texttt{vle64} 加载对应的 Q、P 残值，用 \texttt{vmsleu} 比较 P 残值与半模数、\texttt{vmerge} 选择中心化残值的绝对值，再以无符号比较和掩码减法完成约减与模差计算；模差写回后，第二遍由向量 Barrett 核乘以预计算的 $P^{-1}\bmod q_t$，得到 Q 基输出。公开路径的 INTT 已归一化，此处不再乘 $N^{-1}$。基础 KeySwitch 在 QP 逆变换后执行相同的特殊模数转换；本文方法将保留模数的逆变换末级与该转换连接，直接消费末级向量结果，见第 3.3 节。}
+\par\endgroup
+
+\begin{algorithm}[H]
+\color{black}
+\caption{\textcolor{black}{RVV QP-to-Q 与 CKKS Q 分量组合}}
+\label{alg:rvv-qp-to-q}
+\begin{algorithmic}[1]
+\Require \textcolor{black}{QP-to-Q：系数域 $QP$ 基密文 $C$、特殊模数 $P$；CKKS：已完成特殊模数分量转换的残值 $s_t,w_t$；SEW=64、LMUL=1}
+\For{分量 $c\in\{0,1\}$ 与保留模数 $q_t$}
+  \State $\alpha_t\gets P^{-1}\bmod q_t$
+  \State \textcolor{black}{输入 INTT 已归一化；此处不再乘 $N^{-1}$}
+  \State $o\gets0$
+  \While{$o<N$}
+    \State \rvvline{$\texttt{vl}\gets\operatorname{vsetvl}(N-o)$}
+    \State $I\gets[o,o+\texttt{vl})$
+    \State \rvvline{$S,T\gets\operatorname{vle}(C_{c,P}[I]),\operatorname{vle}(C_{c,t}[I])$}
+    \State \rvvline{$M\gets\operatorname{select}(S\le P/2,S,P-S)$}
+    \State \rvvline{$M\gets M\bmod q_t$（执行 $\lfloor P/(2q_t)\rfloor$ 轮向量条件减法）}
+    \State \rvvline{$W\gets\operatorname{select}(S\le P/2,M,[-M]_{q_t})$}
+    \State \rvvline{$\operatorname{vse}(D[I],[T-W]_{q_t})$}
+    \State $o\gets o+\texttt{vl}$
+  \EndWhile
+  \State $C'_{c,t}\gets\operatorname{RVVBarrettMulScalar}(D,\alpha_t,q_t)$
+\EndFor
+\State \textcolor{black}{QP-to-Q 输出 $Q$ 基密文 $C'$}
+\For{CKKS 的每个保留模数 $q_t$ 和连续系数块 $I$}
+  \State \rvvline{$S,W\gets\operatorname{vle}(s_t[I]),\operatorname{vle}(w_t[I])$}
+  \State \rvvline{$D\gets[S-W]_{q_t}$（向量无符号模减）}
+  \State $o_t[I]\gets\operatorname{RVVBarrettMulScalar}(D,P^{-1}\bmod q_t,q_t)$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\begingroup\color{black}
+\textbf{Automorphism。} \textcolor{black}{置换 $\sigma_k:X\mapsto X^k$ 先将指数 $ik$ 对 $2N$ 取模，再将系数放入该指数对 $N$ 取模的位置；若前一步指数不小于 $N$，则取模负。}算法~\ref{alg:rvv-automorphism} 按连续输出位置计算 $k^{-1}\bmod 2N$ 对应的源索引，\textcolor{black}{以 SEW=64、LMUL=1 在一次迭代中处理 $vl$ 个输出系数。\texttt{vid} 生成输出索引，\texttt{vmul} 和 \texttt{vand} 计算源索引，\texttt{vloxei64} 按字节偏移加载源系数；比较掩码与 \texttt{vmerge} 完成符号选择，最后以 \texttt{vse64} 连续写回。按输出位置反求源索引使写出地址连续，读取则采用索引访问。伪代码中的 $8S$ 是 64 位系数的字节偏移，$[-V]_q$ 保持零映射到零。}\par\endgroup
+
+\begin{algorithm}[H]
+\color{black}
+\caption{\textcolor{black}{RVV 系数域 automorphism 置换}}
+\label{alg:rvv-automorphism}
+\begin{algorithmic}[1]
+\Require \textcolor{black}{64 位系数数组 $a\in[0,q)^N$，独立输出数组 $\mathrm{out}$；奇数 $k$，模数 $q$，$N=2^n$；SEW=64、LMUL=1}
+\State $k'\gets k^{-1}\bmod 2N$；$o\gets0$
+\While{$o<N$}
+  \State \rvvline{$\texttt{vl}\gets\operatorname{vsetvl}(N-o)$}
+  \State \rvvline{$J\gets o+\operatorname{vid}(\texttt{vl})$}
+  \State \rvvline{$E\gets(Jk')\mathbin{\&}(2N-1)$；$S\gets E\mathbin{\&}(N-1)$}
+  \State \rvvline{$V\gets\operatorname{vloxei}(a,8S)$}
+  \State \rvvline{$V\gets\operatorname{select}(E\ge N,[-V]_q,V)$}
+  \State \rvvline{$\operatorname{vse}(\mathrm{out}+o,V)$}
+  \State $o\gets o+\texttt{vl}$
+\EndWhile
+\State \Return $\mathrm{out}=\sigma_k(a)$
+\end{algorithmic}
+\end{algorithm}
+
+\begingroup\color{black}
+\textbf{二维预计算置换。} 针对 OpenFHE 的 EVALUATION 域置换，将 $N=4096$ 个元素按 $R=8$ 行、$C=512$ 列解释，而不搬移底层数组。令 $u=k^{-1}\bmod 2N$、$b=(u-1)/2$，自然索引下的映射为 $x\mapsto(ux+b)\bmod N$。预计算为每个源列保存目标列及行进位，并为各进位保存八元素行置换表；固定行跨度用于构造字节地址。在线执行以 SEW=64、LMUL=1、$vl=8$ 一次读取一列的八个元素，通过 \texttt{vloxei64} 完成列加载、\texttt{vrgather} 完成寄存器内行置换，再以 \texttt{vsoxei64} 写入目标列。PRIV 实现每次处理两列，为两列分别保留索引、源数据、置换结果和地址寄存器，避免复用同一寄存器组引入列间依赖；其顺序为第一列加载与置换、第二列加载与置换、两列写回。算法~\ref{alg:rvv-automorphism-2d} 展示该流程。OpenFHE 适配层在核的输入和输出两侧执行位反转存储序转换；这一过程与前述系数域的索引及模负操作分别实现。
+\par\endgroup
+
+\begin{algorithm}[H]
+\color{black}
+\caption{EVALUATION 域二维预计算与 PRIV 列置换}
+\label{alg:rvv-automorphism-2d}
+\begin{algorithmic}[1]
+\Require 位反转存储的输入 $a$，自同构指数 $k$；$N=4096$、$R=8$、$C=512$；VLEN=512、SEW=64、LMUL=1
+\State $u\gets k^{-1}\bmod 2N$；$b\gets(u-1)/2$
+\State 预计算行跨度 $B_r\gets8rC$，$0\le r<R$
+\For{$d,r\in\{0,\ldots,R-1\}$}
+  \State $H_{d,(ur+d)\bmod R}\gets r$
+\EndFor
+\For{源列 $\ell=0,\ldots,C-1$}
+  \State $v\gets u\ell+b$；$K_\ell\gets v\bmod C$；$G_\ell\gets\lfloor v/C\rfloor\bmod R$
+\EndFor
+\State $A\gets\operatorname{BitReverseCopy}(a)$ \Comment{适配层转换}
+\State \rvvline{$vl\gets\operatorname{vsetvl}(8)$；$B\gets\operatorname{vle64}(B_r)$}
+\For{$\ell=0,2,\ldots,C-2$}
+  \For{$z=0,1$（两列使用独立寄存器组）}
+    \State $j\gets\ell+z$
+    \State \rvvline{$I_z\gets\operatorname{vle64}(H_{G_j})$；$S_z\gets B+8j$}
+    \State \rvvline{$V_z\gets\operatorname{vloxei64}(A,S_z)$}
+    \State \rvvline{$D_z\gets\operatorname{vrgather}(V_z,I_z)$}
+  \EndFor
+  \For{$z=0,1$}
+    \State \rvvline{$T_z\gets B+8K_{\ell+z}$；$\operatorname{vsoxei64}(Y,T_z,D_z)$}
+  \EndFor
+\EndFor
+\State 完成向量存储后，$\mathrm{out}\gets\operatorname{BitReverseCopy}(Y)$
+\State \Return $\mathrm{out}$
+\end{algorithmic}
+\end{algorithm}
+
+\begingroup\color{black}
+\textbf{系数提取与提升。} QP-to-Q 后的行结果按算法~\ref{alg:rvv-extract-lift} 提取目标系数 $\tau$：取 $b=c_{0,\tau}$，\textcolor{black}{并按源索引 $(N+\tau-i)\bmod N$ 从 $c_1$ 构造 LWE 向量，其中 $i\le\tau$ 的元素取模负，其余元素保留原符号。提升时按源索引 $(-j)\bmod N$ 重排该向量，并对常数位置取模负，形成 RLWE 第二分量；第一分量仅在常数位置写入 $b$，其余系数置零。两步均以 SEW=64、LMUL=1 沿输出位置分块，用 \texttt{vid} 生成索引，\texttt{vrsub}/\texttt{vand} 计算源位置，\texttt{vloxei64} 读取系数，再用比较掩码与 \texttt{vmerge} 选择符号，以 \texttt{vse64} 连续写出；每次迭代处理 $vl$ 个输出元素，模负保持零为零。公开路径随后对提升所得密文的两个分量乘以 $N^{-1}\bmod q_t$，完成 PACKLWES 所需的叶节点归一化。算法~\ref{alg:rvv-extract-lift} 返回未缩放的提升结果，缩放在算法~\ref{alg:rvv-pack-ks} 中执行一次。}
+\par\endgroup
+
+\begin{algorithm}[H]
+\color{black}
+\caption{RVV 系数提取与 LWE-to-RLWE 提升}
+\label{alg:rvv-extract-lift}
+\begin{algorithmic}[1]
+\Require \textcolor{black}{一个 $Q$ 塔的64位系数数组 $(c_0,c_1)$，$0\le\tau<N$，模数 $q$，$N=2^n$；SEW=64、LMUL=1}
+\State $b\gets c_{0,\tau}$；$o\gets0$
+\While{$o<N$}
+  \State \rvvline{$\texttt{vl}\gets\operatorname{vsetvl}(N-o)$；$I\gets o+\operatorname{vid}(\texttt{vl})$}
+  \State \rvvline{$S\gets(N+\tau-I)\mathbin{\&}(N-1)$}
+  \State \rvvline{$V\gets\operatorname{vloxei}(c_1,8S)$}
+  \State \rvvline{$a[I]\gets\operatorname{select}(I\le\tau,[-V]_q,V)$}
+  \State $o\gets o+\texttt{vl}$
+\EndWhile
+\State $o\gets0$
+\While{$o<N$}
+  \State \rvvline{$\texttt{vl}\gets\operatorname{vsetvl}(N-o)$；$J\gets o+\operatorname{vid}(\texttt{vl})$}
+  \State \rvvline{$V\gets\operatorname{vloxei}(a,8((N-J)\mathbin{\&}(N-1)))$}
+  \State \rvvline{$A[J]\gets\operatorname{select}(J=0,[-V]_q,V)$}
+  \State $o\gets o+\texttt{vl}$
+\EndWhile
+\State $C'_0\gets(b,0,\ldots,0)$；$C'_1\gets A$
+\State \Return \textcolor{black}{未缩放的 RLWE 提升结果 $C'$（各 $Q$ 塔分别执行）}
+\end{algorithmic}
+\end{algorithm}
+
+\begingroup\color{black}
+\textbf{KeySwitch。} 自同构后，将密文第二分量在两个 $Q$ 模数下的残值数组分别作为 RNS 分解项 $d_0,d_1$。对每个目标塔 $t\in\{Q_0,Q_1,P\}$，先将各分解项逐系数约减为 $d_{t,j}=[d_j]_{q_t}$，其中 $q_t$ 为该塔模数，再执行正向 NTT；变换结果由两个输出分量共同使用。评估密钥预先置于 NTT 域，数学上计算
+\[
+s_{t,c}=\operatorname{INTT}_{t}\!\left(
+\sum_{j=0}^{1}\operatorname{NTT}_{t}(d_{t,j})\odot
+\mathrm{EK}_{k,j,t,c}\right).
+\]
+\textcolor{black}{采用解密相位 $c_0+c_1s$，令 $E_j\bmod q_i=\delta_{ij}$ 为 $Q$ 上的 CRT 幂等元。评估密钥满足 $\mathrm{EK}_{j,0}+\mathrm{EK}_{j,1}s=P E_j\sigma_k(s)+e_j\pmod{QP}$，CRT 权重已包含在密钥构造中，在线直接使用各保留塔的规范系数作为分解项。}
+
+\textcolor{black}{RVV 沿同一目标塔的系数执行模乘与累加，两个分解项的变换结果分别供两个输出分量使用。本文方法将首个分解项的乘积直接写入频域累加器，第二项再累加，省去独立清零及首轮累加器读取。每个输出分量完成频域求和后，先逆变换 $P$ 塔，再处理两个 $Q$ 塔；$Q$ 塔的逆变换末级直接执行 QP-to-Q，并仅向第一分量加回自同构后的 $c_0$。算法~\ref{alg:rvv-pack-ks} 给出数学计算顺序，融合边界和存储布局见第 3.3 节。}
+\par\endgroup
+
+\begingroup\color{black}
+\textbf{打包归并。} \textcolor{black}{将提升所得的行叶分别乘以 $N^{-1}\bmod q_t$，并以零叶补齐至二的幂。}打包树以偶、奇子节点 $E,O$ 形成 $U=E+X^sO$ 和 $V=E-X^sO$，输出 $U+\mathrm{KeySwitch}(\sigma_k(V))$。\textcolor{black}{单项式乘法按输出位置计算源索引，用 RVV 索引加载和符号选择完成负循环移位；两条分支的模加减按连续系数向量执行。归并得到根节点后，依次执行 trace，生成打包输出。算法~\ref{alg:rvv-pack-ks} 中的 AKS 封装自同构与随后的密钥切换，叶节点缩放仅执行一次。}
+\par\endgroup
+
+\begin{algorithm}[H]
+\color{black}
+\caption{\textcolor{black}{自同构密钥切换与密文打包树}}
+\label{alg:rvv-pack-ks}
+\begin{algorithmic}[1]
+\Require \textcolor{black}{未缩放的提升叶 $L_0,\ldots,L_{m-1}$，$1\le m\le N$；两项 RNS 分解的 $QP$ 评估密钥 $\mathrm{EK}_k$}
+\Function{AKS}{$C,k$}
+  \State $T\gets\sigma_k(C)$（算法~\ref{alg:rvv-automorphism} 作用于两个分量）
+  \color{black}
+  \State $d_0,d_1\gets T_1$ 在两个 $Q$ 模数下的 RNS 残值
+  \For{$t\in\{Q_0,Q_1,P\}$}
+    \For{$j\in\{0,1\}$}
+      \State $d_{t,j}\gets[d_j]_{q_t}$；$D_{t,j}\gets\operatorname{NTT}_t(d_{t,j})$（复用到两个输出分量）
+    \EndFor
+    \For{输出分量 $c\in\{0,1\}$}
+      \State \rvvline{\textcolor{black}{$S_{t,c}\gets D_{t,0}\odot\mathrm{EK}_{k,0,t,c}$（首项直接写入）}}
+      \State \rvvline{\textcolor{black}{$S_{t,c}\gets[S_{t,c}+D_{t,1}\odot\mathrm{EK}_{k,1,t,c}]_{q_t}$（后项累加）}}
+    \EndFor
+  \EndFor
+  \For{输出分量 $c\in\{0,1\}$}
+    \State \textcolor{black}{$S_{P,c}\gets\operatorname{INTT}_{P}(S_{P,c})$}
+    \For{$t\in\{Q_0,Q_1\}$}
+      \State \textcolor{black}{$O_{t,c}\gets\operatorname{QPtoQ}_t(\operatorname{INTT}_t(S_{t,c}),S_{P,c})$}
+      \If{$c=0$}
+        \State \rvvline{\textcolor{black}{$O_{t,0}\gets[O_{t,0}+T_{t,0}]_{q_t}$}}
+      \EndIf
+    \EndFor
+  \EndFor
+  \State \textcolor{black}{NTT 末级与密钥乘累加融合；Q 塔 INTT 末级与 QP-to-Q、第一分量合并融合}
+  \State \Return $O$
+  \color{black}
+\EndFunction
+\Function{Pack}{$L,h$}
+  \If{$h=0$} \State \Return $L_0$ \EndIf
+  \State $E\gets\Call{Pack}{L_{\rm even},h-1}$；$O\gets\Call{Pack}{L_{\rm odd},h-1}$
+  \State \rvvline{\textcolor{black}{$Z\gets X^{N/2^h}O$（$\operatorname{vloxei64}$ 索引加载与越界模负）}}
+  \State \rvvline{\textcolor{black}{$U\gets E+Z$；$V\gets E-Z$（$\operatorname{vadd}$ / $\operatorname{vsub}$ 后模校正）}}
+  \State \Return $U+\Call{AKS}{V,2^h+1}$
+\EndFunction
+\State $p\gets2^{\lceil\log_2m\rceil}$；$L_i\gets[N^{-1}L_i]_Q$；$L_m,\ldots,L_{p-1}\gets0$
+\State $C\gets\Call{Pack}{L,\log_2p}$
+\For{$s=N,N/2,\ldots$ 且 $s>p$}
+  \State $C\gets C+\Call{AKS}{C,s+1}$ \Comment{trace}
+\EndFor
+\State \Return 打包输出 $C$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{table}[t]
+\color{black}
+\centering
+\scriptsize
+\caption{密文矩阵向量乘中各步骤的 RVV 并行轴；$vl$ 为一次指令处理的元素数，不代表物理 lane 数}
+\label{tab:operator-rvv-mapping}
+\begin{tabularx}{\textwidth}{p{0.17\textwidth}p{0.24\textwidth}p{0.24\textwidth}X}
+\toprule
+步骤 & 一次向量迭代的独立工作 & 主要 RVV 操作 & 串行依赖或边界 \\
+\midrule
+NTT/INTT & 一个蝶形半块内最多 $vl$ 组系数对 & \texttt{vsetvl}、连续加载、向量模乘/模加减、存储 & 前后阶段有数据依赖；短半块限制 $vl$ \\
+\textcolor{black}{Barrett/Shoup MAC} & 同一模数下最多 $vl$ 个系数 & \textcolor{black}{乘积高低字、商估计及校正；固定乘数使用 Shoup 常数} & \textcolor{black}{准备阶段确定常数及取值范围} \\
+QP-to-Q & 同一目标模数下最多 $vl$ 个残值 & 连续加载、比较/选择、模减、常数模乘 & 等待对应位置的 Q 与 P 系数 \\
+CKKS Q 分量组合 & 同一目标模数下最多 $vl$ 个残值 & 连续加载、模减、常数模乘 & 依赖已转换到 Q 的 P 分量 \\
+系数域 Automorphism & 最多 $vl$ 个连续输出系数位置 & \texttt{vid}、\texttt{vmul}/\texttt{vand}、\texttt{vloxei64}、比较/选择、\texttt{vse64} & 按输出位置逆索引读取、连续写出 \\
+二维预计算 Automorphism & 一列的八个元素；两列保留独立寄存器组 & \texttt{vle64}、\texttt{vloxei64}、\texttt{vrgather}、\texttt{vsoxei64} & 预计算列/行映射；OpenFHE 适配含两侧位反转 \\
+提取/提升 & 同一模数下最多 $vl$ 个连续输出位置 & \texttt{vid}、\texttt{vrsub}/\texttt{vand}、\texttt{vloxei64}、比较/选择、\texttt{vse64} & 两步分别重排；提升后两个分量执行一次叶归一化 \\
+\textcolor{black}{Packing KeySwitch} & \textcolor{black}{塔内八系数基块；消费者可合并两块} & \textcolor{black}{成对 NTT/INTT、Shoup 密钥乘累加、QP-to-Q} & \textcolor{black}{两输出复用变换；P 逆变换先就绪，Q 末级直接消费} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\textcolor{black}{\textbf{OpenFHE 集成与 CKKS 路径。} Rodrigues 等人将 RVV NTT/INTT 接入 OpenFHE，使库级同态运算调用向量变换实现~\cite{rodrigues2025rvvntt}。本文进一步在 OpenFHE CKKS 的槽编码 BSGS 矩阵向量乘中接入 NTT、置换、模数转换和模乘累加优化。BSGS 将矩阵按对角线组织，以 baby-step 与 giant-step 旋转配合明文乘法及密文累加生成输出；旋转所调用的自同构和密钥切换使这些步骤共享前述 RVV 算子。该路径保留 CKKS 槽位和近似算术语义，系数编码 CHAM 则按行块计算并通过提取、打包生成输出。}
+
+\textcolor{black}{集成时，H4 通过 OpenFHE 的 NTT 接口替换正逆变换；PRIV 在置换前后进行位反转转换，以匹配 OpenFHE 存储顺序；A2 在特殊模数分量已转换后规范化残值并更新各 Q 塔。M1 在保持 level 与 depth 信息的条件下融合 56 个连续的明文乘法与密文累加对。适配层承担表示转换和参数衔接，完整 MatVec 计时包含这些调用成本。}
+% Integration evidence: worklog/MATVEC_KERNEL4_OPENFHE_INTEGRATION.md:L26-L70.
+
+\subsection{数据布局与调度}
+
+\begingroup\color{black}
+本文在系数、RNS 模数和矩阵行三个维度组织数据流。连续系数供 RVV 分块处理，输入变换供多个权重行块复用，密钥预排使频域乘累加直接使用变换输出。最终实现以单核顺序执行模数塔和打包树；塔间及节点间的线程并行属于另行实现的调度对照。
+\par\endgroup
+
+\begingroup\color{black}
+\textcolor{black}{\textbf{布局与访问。} 密文采用“分量--RNS 模数--系数”的存储顺序，同一分量、同一模数下的系数连续排列。通用 RVV 核沿系数维度分块访问。KeySwitch 的成对变换则在准备阶段将评估密钥按变换输出的位序与块内排列重新组织，同时准备对应的 Shoup 常数和旋转因子表。正变换末级由此可以按当前输出块直接读取匹配的密钥，逆变换入口按同一频域排列读取累加结果，减少算子之间独立的重排。}
+\par\endgroup
+
+\begingroup\color{black}
+\textbf{分块与输入复用。} 矩阵分块同时作用于行和列。多行系数编码将 $r$ 行权重放入一个多项式，每行占用 $s=N/r$ 个系数，因而长度为 $k$ 的输入需要 $\lceil k/s\rceil$ 个列块。在线计算先对各输入密文块执行正向 NTT，所得频域表示供多个权重行块共同使用；权重块在使用时变换，再与对应输入块逐系数相乘。属于同一行块的列块乘积累加到同一 $QP$ 频域缓冲区，使输入变换与权重行块的遍历分开组织。
+
+\textbf{行块与算子交接。} 一个行块的全部列块乘积累加完成后，对两个密文分量的 $Q_0$、$Q_1$、$P$ 多项式执行逆变换，再经 QP-to-Q 得到 $Q$ 基行块密文。随后按照行映射提取各行结果，提升并缩放为打包叶，放入对应的树位置。行块累加器、转换后的密文和打包叶分别对应不同的处理阶段，后续算子通过这些对象接收已完成的结果。默认执行流程先生成全部叶节点，再进行树归并。
+
+\textcolor{black}{\textbf{局部融合。} 分离的变换与密钥乘累加需要先保存完整频域结果，再重新加载。本文方法连续执行相邻两级 KL/Pease 蝶形，并在正变换末级将向量结果直接传给两个输出分量的密钥乘累加。首个分解项覆盖写入累加器，后续分解项读取并更新累加器。该连接省去正变换末级结果的独立数组及其读取，同时保留跨分解项的频域累加缓冲。}
+
+\textcolor{black}{逆向连接利用 QP-to-Q 对同位置 Q、P 残值的依赖。每个输出分量先完成 P 塔逆变换，保存规范化的 P 系数；随后 Q 塔逆变换末级直接读取对应 P 系数，执行中心化转换、乘以 $P^{-1}\bmod q_t$，并在第一分量合并 $c_0$ 后写出。这样无需先保存完整 Q 逆变换结果再遍历转换，也无需为 $c_0$ 合并单独遍历输出。中间变换阶段及 P 系数仍使用缓冲区，延迟约简遵循第 3.2 节的取值范围。行计算中的蝶形乘加减、变换入口重排及逆变换出口归一化采用各自的局部融合实现。}
+
+\textcolor{black}{\textbf{KeySwitch 内部调度。} 三个目标塔的正变换和密钥累加相互独立，QP-to-Q 则依赖对应 Q、P 系数。本文方法在单核上顺序推进各塔，完成频域累加后，对每个输出分量先逆变换 P 塔，再依次逆变换两个 Q 塔并直接转换。作为调度对照的多线程版本可以并行推进模数塔，在转换处等待所需数据；该版本与上述单核成对变换后端分别实现。塔内 RVV 系数并行和塔间线程并行对应不同层次，数据依赖见图~\ref{fig:public-cham-dependencies}。}
+
+\textcolor{black}{\textbf{打包树调度。} 打包树以两个已完成的子节点形成和、差分支，对差分支执行自同构与 KeySwitch，再生成父节点。本文方法顺序执行树归并和各轮 trace。调度对照版本利用同层节点的独立性并行归并，或在叶节点就绪后交给打包线程；父节点始终等待两个子结果，trace 各轮依次消费上一轮输出。节点并行、塔并行与叶生成交接分别受所用后端和线程配置约束。}
+
+上述布局与交接过程，以及模数塔和打包节点的调度依赖，见图~\ref{fig:public-cham-dependencies}。
+\par\endgroup
+
+\begin{figure*}[t]
+\color{black}
+\centering
+\begin{tikzpicture}[
+  x=1cm,y=1cm,>=Latex,
+  task/.style={draw,rounded corners=2pt,align=center,text width=2.7cm,minimum height=0.65cm,font=\scriptsize,fill=black!5},
+  dependencyjoin/.style={task,fill=black!10},
+  dep/.style={->,thick},
+  parallel/.style={densely dashed,thick},
+  labeltext/.style={font=\scriptsize,align=center}
+]
+\node[anchor=west,font=\small] at (0,4.8) {(a) 连续系数布局与输入复用};
+\node[task] (layout) at (1.6,3.8) {固定分量、模数\\连续系数 $i,\ldots,i+vl-1$};
+\node[labeltext] at (1.6,2.9) {RVV 分块加载、计算、写回};
+\node[task] (input) at (5.4,3.8) {输入密文块\\NTT 结果};
+\node[task] (rowa) at (10.1,4.1) {权重行块 A\\列块乘积累加};
+\node[task] (rowb) at (10.1,3.0) {权重行块 B\\列块乘积累加};
+\draw[dep] (input.east)--(rowa.west);
+\draw[dep] (input.east)--(rowb.west);
+\node[labeltext] at (7.4,2.8) {同一输入变换结果复用};
+
+\node[anchor=west,font=\small] at (0,2.1) {(b) KeySwitch 三塔：转换等待对应 Q、P 系数};
+\node[task] (q0) at (1.6,1.2) {$Q_0$：NTT / MAC / INTT};
+\node[task] (q1) at (5.4,1.2) {$Q_1$：NTT / MAC / INTT};
+\node[task] (p) at (10.1,1.2) {$P$：NTT / MAC / INTT};
+\draw[parallel] (q0.east)--(q1.west);
+\draw[parallel] (q1.east)--(p.west);
+\node[dependencyjoin] (down0) at (3.1,-0.1) {$Q_0$ 的 QP-to-Q\\等待对应 $Q_0,P$ 系数};
+\node[dependencyjoin] (down1) at (8.3,-0.1) {$Q_1$ 的 QP-to-Q\\等待对应 $Q_1,P$ 系数};
+\draw[dep] (q0.south)--(down0.north west);
+\draw[dep] (q1.south)--(down1.north west);
+\draw[dep] (p.south)--(down1.north east);
+\draw[dep] (p.south east)--++(0.45,-0.7)-|(down0.south east);
+
+\node[anchor=west,font=\small] at (0,-1.2) {(c) 打包节点并行与父节点等待};
+\node[task] (a) at (2.5,-2.1) {归并节点 A\\两个孩子就绪后执行};
+\node[task] (b) at (7.5,-2.1) {归并节点 B\\两个孩子就绪后执行};
+\draw[parallel] (a.east)--node[above,labeltext]{独立节点可并行}(b.west);
+\node[dependencyjoin] (parent) at (5,-3.4) {共同父节点\\等待 A、B 的结果};
+\draw[dep] (a.south)--(parent.north west);
+\draw[dep] (b.south)--(parent.north east);
+\node[task] (root) at (10.1,-3.4) {树根完成后\\trace 按轮次执行};
+\draw[dep] (parent.east)--node[above,labeltext]{后续树层}(root.west);
+\end{tikzpicture}
+\caption{\textcolor{black}{密文矩阵向量乘的数据布局、输入复用与调度依赖。(a) 输入频域表示供多个权重行块复用。(b) QP-to-Q 依赖对应的 Q、P 系数；本文单核后端先完成 P 逆变换，再消费 Q 逆变换末级结果。(c) 父节点等待两个子结果，trace 按轮次推进。虚线表示数据依赖允许的任务并行，在线程调度对照版本中使用；本文单核后端顺序执行。图形长度不表示执行周期。}}
+\Description{Panel a shows contiguous coefficients and input transform reuse. Panel b shows Q and P dependencies at modulus conversion; the single-core backend finishes P inverse transform before consuming Q inverse outputs. Panel c shows child-to-parent and trace dependencies. Dashed lines indicate task parallelism available to separate threaded variants.}
+\label{fig:public-cham-dependencies}
+\end{figure*}
+
+\subsection{参数覆盖与动态规模支持}
+
+\begingroup\color{black}
+\textcolor{black}{密文矩阵向量乘的参数实例由环维度 $N$、RNS 模数、编码参数和矩阵规模共同确定。执行前，系统检查输入密文、权重块和评估密钥与该实例的一致性，准备各模数的 NTT 常量、QP-to-Q 逆因子，以及打包树和 trace 使用的自同构评估密钥。本文的 KeySwitch 后端另准备匹配成对变换顺序的密钥、旋转因子及 Shoup 常数表。这些表增加准备时间和存储需求，在线求值复用其结果，并将输入密文的变换结果用于多个权重行块。表~\ref{tab:param-space} 区分通用执行器与专门后端的支持范围。}
+
+\textbf{矩阵规模与分块。} 对于 $m\times k$ 矩阵，多行编码规则确定每个权重多项式容纳的行数 $r$ 和每行占用的系数数目 $s=N/r$，由此形成 $\lceil k/s\rceil$ 个输入列块和相应的权重行块。最后一个列块仅编码有效元素，其余位置补零；有效行生成对应的打包叶，填充行对应零叶。当前执行器要求 $m\le N$，一次调用生成一个打包输出，并接受至多四个输入列块。
+\par\endgroup
+
+\begingroup\color{black}
+\textcolor{black}{\textbf{向量长度与后端范围。} 通用 RVV 核根据当前计算区间的剩余系数设置向量长度，并处理不足一个向量的尾段。本文的 KeySwitch 成对变换后端则针对 $N=256/4096$、SEW=64、VLEN=512 实现，以八个系数为 LMUL=1 基块；密钥乘累加和逆变换转换消费者使用 LMUL=2 合并两个基块。该后端采用串行上下文和顺序打包，通用核的其他 N 与 VLEN 功能检查不代表该专门后端已覆盖相同配置。矩阵分块由编码规则确定，向量分块决定块内系数的处理方式。}
+\par\endgroup
+
+\begin{table}[t]
+\color{black}
+\centering
+\scriptsize
+\caption{当前实现的参数约束与功能验证配置；各轴在固定条件下单独验证，配置及检查结果见实验节}
+\label{tab:param-space}
+\begin{tabularx}{\textwidth}{p{0.16\textwidth}p{0.42\textwidth}X}
+\toprule
+参数轴 & 当前实现约束 & 已验证配置 \\
+\midrule
+环维度 $N$ & 不超过 4096 的二次幂，并满足变换参数要求 & 256、512、1024、2048、4096 \\
+RNS 模数 & 固定两个 $Q$ 模数和一个特殊模数 $P$ & 当前固定模数组合，具体数值见实验设置 \\
+矩阵行数 $m$ & $1\le m\le N$，一次生成一个打包输出 & 8、32、64、128、256 \\
+矩阵列数 $k$ & 按 $s=N/r$ 分块，输入列块数至多四个 & 8、32、64、128、256；已验证点均为单输入块 \\
+\textcolor{black}{通用核 VLEN} & \textcolor{black}{动态向量长度循环} & 128、256、512 bit \\
+\textcolor{black}{KeySwitch 专门后端} & \textcolor{black}{$N=256/4096$；VLEN=512，八系数基块及双块消费者；串行调用} & \textcolor{black}{两种环维度的功能检查} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{algorithm}[t]
+\color{black}
+\caption{多行系数编码密文矩阵向量乘的默认执行流程}
+\label{alg:schedule}
+\begin{algorithmic}[1]
+\Require $1\le m\le N$；行列分块参数 $r,s=N/r$；$1\le\lceil k/s\rceil\le4$；编码权重块 $A_{b,j}$、加密输入块 $C_j$；已准备的 $QP$ 评估密钥与变换、约减参数
+\Ensure 一个打包输出密文 $Y$
+\For{输入块 $j$}
+  \State $\widehat C_j\gets\operatorname{NTT}_{QP}(C_j)$（供全部行块复用）
+\EndFor
+\For{多行编码的行块 $b$}
+  \State $S_b\gets0$（$QP$ 频域累加器）
+  \For{输入/权重列块 $j$}
+    \State $S_b\gets S_b+\widehat C_j\odot\operatorname{NTT}_{QP}(A_{b,j})$
+  \EndFor
+  \State $Q_b\gets\operatorname{QPtoQ}(\operatorname{INTT}_{QP}(S_b))$
+  \State 按行映射从 $Q_b$ 提取有效行系数，提升为未缩放叶 $L_i$
+\EndFor
+\State $Y\gets\operatorname{PackAndTrace}(L)$（算法~\ref{alg:rvv-pack-ks}，含一次叶归一化、零叶填充、打包树与 trace）
+\State \Return $Y$
+\end{algorithmic}
+\end{algorithm}
+
+\textcolor{black}{\textbf{执行计划。} 算法~\ref{alg:schedule} 给出上述参数实例的默认执行流程：先变换输入密文块，再逐行块累加各列块乘积；行块完成逆变换和 QP-to-Q 后，提取、提升并归一化为打包叶；全部叶节点生成后，执行打包树和 trace。叶归一化在伪代码中统一由 \texttt{PackAndTrace} 入口执行一次。第 3.3 节的融合与调度机制作用于其中的算子交接和独立任务。已验证的环维度、矩阵行列数与 VLEN 配置及其功能检查结果在实验节列出。}
+
+\section{实验设置与结果}
+
+\subsection{实验设置}
+
+\begingroup\color{black}
+主任务采用 CHAM 的 RNS 多行系数编码，在 $N=4096$ 下计算稠密 $64\times64$ 明文矩阵与加密向量的乘积，生成一个打包输出密文。求值端在 gem5 单核 O3、VLEN=512 模型上执行，配置见表~\ref{tab:setup}。输入、权重和参考密文来自 CHAM v1.2.0/SEAL 3.7.2，独立执行器不链接 OpenFHE。
+\par\endgroup
+
+\begin{table}[t]
+\color{black}\centering\scriptsize
+\caption{主实验的任务、软件来源与模拟配置}
+\label{tab:setup}
+\begin{tabularx}{\columnwidth}{lX}
+\toprule
+项目 & 配置 \\
+\midrule
+模拟器 & 修复版 gem5 24.1.0.2，RISC-V RVV \\
+处理器 & 单核 O3，1 GHz；发射宽度12，ROB 630项，物理向量寄存器768个 \\
+存储层次 & L1I 32 KiB、L1D 64 KiB，均4路；L2 1 MiB、L3 32 MiB，均16路；内存8 GiB \\
+向量配置 & VLEN=512，SEW=64；2个共享向量算术单元，整数向量乘法延迟5周期、可流水化，加法延迟2周期 \\
+任务 & $N=4096$，稠密 $64\times64$ 明文矩阵与加密向量相乘，一个输入密文、一个打包输出密文 \\
+密码参数 & $q_0=17314086913$，$q_1=17180393473$，$P=274886295553$；编码 $\mathrm{baseBits}=20$ \\
+算法与参考输出 & CHAM v1.2.0 的 RNS/multirow 系数编码算法；SEAL 3.7.2 参考密文 \\
+执行器 & 独立标量/RVV执行器；CHAM 主实验不链接 OpenFHE \\
+比较实现 & 标量、仅 NTT/INTT 向量化、逐算子 RVV、本文方法 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begingroup\color{black}
+比较对象为标量、仅 NTT/INTT 向量化（NTT-only）、逐算子 RVV 和本文方法。本文方法在单核上串行执行，采用第三章的成对变换及相邻算子连接。性能指标为 $S=C_{\mathrm{scalar}}/C_{\mathrm{impl}}$，标量为 $1\times$。标量记录采集于 gem5 25.1，三个向量版本采用修复版24.1.0.2；本文按作者提供的等值条件 $C_{\mathrm{scalar}}^{25.1}=C_{\mathrm{scalar}}^{24.1\mathrm{r}}=2351614696$ 周期计算主加速比。
+\par\endgroup
+
+\begingroup\color{black}
+在线计时从输入密文变换开始，覆盖行乘积、系数提取、打包及 trace，至输出密文生成结束。输入加密、矩阵编码、密钥生成和表准备位于窗口外，准备成本在下一节单列。完整任务报告单次在线窗口；独立算子预热一次，再在同一 guest 内执行三次并取中位数。正确性检查包括 SEAL 参考密文逐系数相等、全部解码系数及调用计数；最终计时程序另在 verify 运行中通过重复调用和节点参考比对。
+\par\endgroup
+
+\begingroup\color{black}
+主实例在多项式系数中编码模 $2^{20}$ 整数，未使用 CKKS 槽编码。秘密为逐系数均匀三元分布，误差采用 SEAL 的中心二项采样器 $b_1-b_2$，$b_i\sim\operatorname{Bin}(21,1/2)$；固定种子用于重现输入。当前参数关闭安全等级检查（\texttt{NO\_SECURITY\_ALIGNMENT}），用于实现与性能评价。通用执行器在环维度、矩阵行列数和 VLEN 四轴上共15个唯一配置通过完整输出检查；成对 KeySwitch 后端的功能覆盖限于 $N=256/4096$、VLEN=512，见表~\ref{tab:param-space}。
+\par\endgroup
+
+\subsection{\textcolor{black}{完整 HMVP 性能}}
+
+\begingroup\color{black}
+表~\ref{tab:hmvp-overall} 比较四种实现的完整在线成本。本文方法为81045892周期，按上述标量等值条件加速 $29.02\times$。仅向量化 NTT/INTT 时加速为 $1.21\times$，扩展到逐算子 RVV 后为 $3.32\times$，说明完整任务仍有较大的打包和密钥切换开销。本文方法相对逐算子 RVV 的完整实现增量约为 $8.75\times$，这一比较的两端使用相同修复模型、任务和资源，衡量整套实现的变化。
+\par\endgroup
+
+\begin{table}[t]
+\color{black}\centering\small
+\caption{主任务的完整在线周期及相对标量加速比；标量等值条件见实验设置。}
+\label{tab:hmvp-overall}
+\begin{tabularx}{\columnwidth}{Xrr}
+\toprule
+实现 & 周期 & 加速比 \\
+\midrule
+标量 & $2\,351\,614\,696$ & $1.00\times$ \\
+NTT-only & $1\,939\,751\,714$ & $1.21\times$ \\
+逐算子 RVV & $708\,933\,683$ & $3.32\times$ \\
+本文方法 & $81\,045\,892$ & $29.02\times$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begingroup\color{black}
+同模型的阶段分解表明，周期减少主要来自打包（表~\ref{tab:hmvp-current-stages}）。打包由659.11降至46.75百万周期，占完整周期减少量的97.53\%；其中 KeySwitch 由645.96降至33.51百万周期。两版均执行69次 KeySwitch，内部各有414次正变换和414次逆变换，调用工作量相同。成对变换、密钥预排和末级直接消费共同作用于这一窗口。\textcolor{red}{下面单独测量正变换末级直接消费的贡献。}
+\par\endgroup
+
+\begin{table}[t]
+\color{black}\centering\small
+\caption{同修复模型下主任务的阶段周期（cycle）；$N=4096$、$64\times64$、单核O3、VLEN512。KeySwitch为打包的子窗口。}
+\label{tab:hmvp-current-stages}
+\begin{tabularx}{\columnwidth}{Xrr}
+\toprule
+窗口 & 逐算子RVV & 本文方法 \\
+\midrule
+行计算 & $18\,075\,814$ & $2\,341\,864$ \\
+系数提取 & $31\,727\,479$ & $31\,929\,112$ \\
+打包 & $659\,105\,820$ & $46\,748\,149$ \\
+其中：KeySwitch & $645\,960\,678$ & $33\,508\,269$ \\
+其他 & $24\,570$ & $26\,767$ \\
+完整在线求值 & $708\,933\,683$ & $81\,045\,892$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begingroup\color{red}
+表~\ref{tab:forward-materialization} 只改变 KeySwitch 内正变换的末级交接。对照版本以相同的成对变换和 Shoup 算术生成频域向量，按相同顺序写入已有缓冲区，再由独立循环读取并更新两个累加器。密钥预排、逆变换和模数转换保持一致。直接消费使 KeySwitch 减少103.18万周期，完整在线减少101.46万周期，分别约为物化版本的2.99\%和1.24\%。该结果量化了这一处写回、重读与循环交接的合计成本。
+\par\endgroup
+
+\begin{table}[t]
+\color{red}\centering\scriptsize
+\caption{\textcolor{red}{正变换末级交接的受控消融。固定主任务的算术、密钥布局和模拟配置，周期单位为百万。}}
+\label{tab:forward-materialization}
+\begin{tabularx}{\columnwidth}{@{}Xrr@{}}
+\toprule
+交接方式 & 完整在线 & KeySwitch \\
+\midrule
+写回缓冲区后读取 & 82.06 & 34.54 \\
+直接消费 & 81.05 & 33.51 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begingroup\color{black}
+打包成本下降后，系数提取成为主要开销之一。它的绝对成本由31.73变为31.93百万周期，基本不变，而占本文方法在线周期的39.40\%。这一变化说明，改善主导算子后，完整任务的瓶颈会转移到此前占比较小的步骤。
+\par\endgroup
+
+\begingroup\color{red}
+准备时间决定低复用场景的成本。主任务的准备窗口为132.50百万周期，从读取输入工件后开始，包含计划、密钥表构造和对象复制。为检验准备复用后的实际成本，固定 $N=4096$ 的 MNIST $64\times64$ 层的权重、密钥、布局与变换表，准备一次后连续处理十个不同的输入密文。该次准备耗费134.58百万周期。前1、2、10次的实测均摊为216.40、148.48和93.49百万周期（图~\ref{fig:prepared-reuse}）。首个在线窗口为81.82百万周期，从第三次开始，单次在线周期落在79.68至79.79百万之间。十次计算均与相应参考密文一致，调用计数均通过检查。
+\par\endgroup
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.85cm,y=0.021cm, every node/.style={font=\scriptsize,text=red}]
+\foreach \y in {0,50,100,150,200}{
+  \draw[gray!22] (0.65,\y)--(10.3,\y);
+  \node[anchor=east] at (0.60,\y) {\y};
+}
+\draw[gray!75] (0.65,225)--(0.65,0)--(10.3,0);
+\foreach \x in {1,...,10} {
+  \draw[gray!75] (\x,0)--(\x,-4);
+  \node[anchor=north] at (\x,-5) {\x};
+}
+\node[anchor=south west] at (0.55,227) {百万周期};
+\node[anchor=north] at (5.5,-26) {调用序号（均摊取此前全部调用）};
+\draw[red!85!black,thick,mark=*] plot coordinates {(1,216.4011) (2,148.4837) (3,125.5801) (4,114.1144) (5,107.2273) (6,102.6369) (7,99.3707) (8,96.9238) (9,95.0172) (10,93.4916)};
+\draw[black!65,dashed,thick,mark=square*] plot coordinates {(1,81.8159) (2,80.5641) (3,79.7707) (4,79.7154) (5,79.6775) (6,79.6830) (7,79.7721) (8,79.7929) (9,79.7632) (10,79.7591)};
+\draw[red!85!black,thick] (5.1,216)--(5.8,216);
+\node[anchor=west] at (5.9,216) {含准备的前缀均摊};
+\draw[black!65,dashed,thick] (5.1,192)--(5.8,192);
+\node[anchor=west] at (5.9,192) {单次在线};
+\end{tikzpicture}
+\caption{\textcolor{red}{同一准备对象处理十个不同的 MNIST 中间层输入。均摊曲线包含一次准备及前 $r$ 次执行的实际累计周期。}}
+\label{fig:prepared-reuse}
+\end{figure}
+
+\begingroup\color{black}
+准备也增加存储占用。$N=4096$ 时，一套评估密钥系数为4718592字节，当前程序在原始对象、准备对象及频域预排与 Shoup 表中共保留五套，合计23592960字节（22.5 MiB）；变换与索引表另占1280976字节。该数字统计有效数组内容，未包含全部运行时对象及分配开销，不能视为峰值内存或算法最低需求。
+\par\endgroup
+
+\subsection{\textcolor{black}{关键算子分析}}
+
+\begingroup\color{black}
+公开 CHAM 独立算子实验展示各类计算的基础向量化收益（表~\ref{tab:operator-results}）。正、逆变换的收益随 $N$ 增加而提高，在4096点约为 $2.80\times$ 和 $2.81\times$；自同构与 QP-to-Q 分别约为 $4.38\times$ 和 $3.21\times$。自同构包含索引生成，QP-to-Q 包含双 Q 单 P、两个密文分量及输出分配，均按完整算子窗口计时。这些实验采用 gem5 25.1，用于分析独立算子，与上一节最终后端的完整比较分别解释。
+\par\endgroup
+
+\begin{table}[t]
+\color{black}\centering\scriptsize
+\caption{\textcolor{black}{公开CHAM独立算子相对同规模标量的加速比；gem5 25.1、单O3/VLEN512，预热1次、guest内重复3次取中位数。}}
+\label{tab:operator-results}
+\begin{tabularx}{\columnwidth}{Xrrrr}
+\toprule
+$N$ & NTT & INTT & 自同构 & QP-to-Q \\
+\midrule
+256 & $1.9429\times$ & $1.9597\times$ & $4.4597\times$ & $3.1378\times$ \\
+512 & $2.1743\times$ & $2.1801\times$ & $4.7972\times$ & $3.1914\times$ \\
+1024 & $2.3986\times$ & $2.4203\times$ & $4.4105\times$ & $3.1890\times$ \\
+2048 & $2.6331\times$ & $2.6411\times$ & $4.2932\times$ & $3.2415\times$ \\
+4096 & $2.8033\times$ & $2.8127\times$ & $4.3830\times$ & $3.2053\times$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begingroup\color{black}
+独立核的受控对照进一步说明调度和校正方式的影响。Ara（2 lanes、VLEN=512、SEW=64）的 $N=4096$ 正变换中，带掩码串行、无分支串行和 H4 调度分别为498874、382918和359329周期，而对应逆变换均约533千周期，收益具有方向性。Barrett 核的无分支校正将83457降至68610周期，ModDown 由47699降至33811周期，MAC 由24751降至20147周期。上述改动减少了各自窗口内的执行成本，未测得它们在最终 KeySwitch 中的独立增量。
+\par\endgroup
+
+\begingroup\color{black}
+数据依赖也会限制置换吞吐。Ara 二维自同构核中，为两列分别保留寄存器组后，完整核由66839降至46478周期，稳态迭代间隔由271降至181周期。该结果支持第三章中减少源寄存器复用依赖的安排；完整 HMVP 仍需承担表示转换和算子间交接成本，不能由独立核加速比相乘推得。
+\par\endgroup
+
+\subsection{\textcolor{black}{规模变化}}
+\label{sec:scalability}
+
+\begingroup\color{black}
+矩阵形状实验固定 $N=4096$、VLEN=512 和修复模型，以完整在线周期比较\textcolor{red}{标量和}三种向量实现（表~\ref{tab:shape-cycles}）。行数由8增加到32和64时，本文方法的成本由15.54增加到42.92和81.05百万周期，KeySwitch 调用数分别为16、38和69。行数增加同时带来行计算、提取和打包工作量的增长。
+\par\endgroup
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{\textcolor{red}{矩阵形状的完整在线周期。固定 $N=4096$、单核 O3、VLEN=512。$64\times64$ 行沿用主任务的标量等值条件，其余行的四档实现采用同一修复模型及输入。}}
+\label{tab:shape-cycles}
+\begin{tabularx}{\columnwidth}{@{}Xrrrr@{}}
+\toprule
+矩阵 & \textcolor{red}{标量} & NTT-only & 基础 RVV & 本文方法 \\
+\midrule
+$8\times64$ & \textcolor{red}{$983\,080\,088$} & $445\,635\,153$ & $173\,999\,851$ & $15\,538\,270$ \\
+$32\times64$ & \textcolor{red}{$2\,266\,341\,507$} & $1\,068\,844\,397$ & $397\,128\,457$ & $42\,922\,604$ \\
+$64\times64$ & \textcolor{red}{$2\,351\,614\,696$} & $1\,939\,751\,714$ & $708\,933\,683$ & $81\,045\,892$ \\
+$64\times8$ & \textcolor{red}{$4\,059\,270\,556$} & $1\,940\,248\,276$ & $708\,995\,536$ & $81\,055\,843$ \\
+$64\times32$ & \textcolor{red}{$4\,060\,579\,307$} & $1\,939\,812\,343$ & $709\,206\,191$ & $81\,042\,252$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begingroup\color{black}
+固定64行时，列数由64减少到32或8，本文方法仍需约81百万周期。三种形状均执行69次 KeySwitch，内部各包含414次正变换和414次逆变换，多项式长度均为4096。有效输入列数减少未缩短这些变换与打包步骤，因此该编码配置的完整成本没有随矩阵元素数同比下降。
+\par\endgroup
+
+\begingroup\color{black}
+环维度还会改变编码块数。多行编码中，一个多项式容纳 $r$ 行，每行占用 $s=N/r$ 个系数，输入列块数为 $\lceil k/s\rceil$。固定 $64\times64$ 任务时，$N=256,512,1024,2048,4096$ 对应32、16、8、4、2个权重块。\color{red}表~\ref{tab:ring-cycles} 给出环维度补测。$N=256$ 的四档实现均在带额外 RVV slide 次序修复的同一模拟器上执行，本文方法为652.03万周期，相对该点标量为 $37.43\times$。$N=512,1024,2048$ 三点采用主任务所在的修复版本，报告已测的三档实现。改变 $N$ 同时改变多项式长度和权重块数，因此成本需要结合这两个因素解释。
+\par\endgroup
+
+\begin{table}[t]
+\color{red}\centering\scriptsize
+\caption{\textcolor{red}{固定 $64\times64$ 时不同环维度的完整在线周期（百万）。$N=256$ 行使用额外修复 slide 次序的版本，各行内部使用同一模拟器。破折号表示该成对后端没有对应测量。}}
+\label{tab:ring-cycles}
+\begin{tabularx}{\columnwidth}{@{}Xrrrr@{}}
+\toprule
+$N$ & 标量 & NTT-only & 基础 RVV & 本文方法 \\
+\midrule
+256 & 244.03 & 142.35 & 53.58 & 6.52 \\
+512 & 464.09 & 257.32 & 94.89 & -- \\
+1024 & 932.41 & 491.08 & 179.01 & -- \\
+2048 & 1931.03 & 967.49 & 352.81 & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{讨论}
+
+\begingroup\color{black}
+\method{} 展示了通过标准 RVV 计算和数据排列衔接完整 HMVP 的软件路径。与 CHAM 等专用流水线相比，本文关注通用向量指令上的实现成本；任务尺寸、密码参数与硬件资源尚未对齐，现有数据不足以进行跨平台延迟排序。评价来自指定模拟模型，实际设备的功耗、面积和峰值内存仍需实测。
+\par\endgroup
+
+\begingroup\color{red}
+在 MNIST 上训练 $784\!\to\!64\!\to\!64\!\to\!10$ 的全连接网络，并从量化参考轨迹导出三层的输入和权重。各层以明文权重和独立加密的输入执行 $W_i a_{i-1}$。在相同输入、单核 O3 和 VLEN=512 的修复模型上，三层的完整在线加速比分别为 $48.86\times$、$50.18\times$ 和 $57.10\times$，均以各自的标量周期为基准（表~\ref{tab:mnist-layer-cycles}）。第一层比第二层多约25.06百万周期，其中约24.36百万来自行计算。它们均执行69次 KeySwitch，而权重块数从2增加到32。输出层的有效行数为10，KeySwitch 降为23次，打包时间也随之缩短（图~\ref{fig:mnist-layer-phases}）。
+\par\endgroup
+
+\begingroup\color{red}
+浮点模型和量化明文模型在10,000张测试图像上的分类准确率分别为97.23\%和97.00\%。固定样本用于性能计时。逐层功能验证使用覆盖十类标签及逐层最大绝对整数点积的13张图像检查输出，39次逐层测试均通过密文、解码与计数验证。层间输入取自量化明文参考轨迹，偏置、激活、再量化、密文转换及通信位于逐层计时窗口之外。
+\par\endgroup
+
+\begin{table}[t]
+\color{red}\centering\scriptsize
+\caption{\textcolor{red}{MNIST 三层的完整在线 HMVP 周期（百万）。各层各自以标量为 $1\times$，末列给出本文方法的加速比。}}
+\label{tab:mnist-layer-cycles}
+\begin{tabularx}{\columnwidth}{@{}Xrrrrr@{}}
+\toprule
+层形状 & 标量 & NTT-only & 基础 RVV & 本文方法 & 加速比 \\
+\midrule
+$64\times784$ & 5184.14 & 2397.40 & 917.45 & 106.11 & $48.86\times$ \\
+$64\times64$ & 4066.52 & 1938.21 & 708.91 & 81.05 & $50.18\times$ \\
+$10\times64$ & 1393.34 & 645.37 & 244.69 & 24.40 & $57.10\times$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.89cm,y=0.041cm,every node/.style={font=\scriptsize,text=red}]
+\foreach \y in {0,25,50,75,100}{
+  \draw[gray!22] (0,\y)--(9.0,\y);
+  \node[anchor=east] at (-0.08,\y) {\y};
+}
+\node[anchor=south west] at (-0.10,112) {百万周期};
+\draw[gray!75] (0,109)--(0,0)--(9.0,0);
+\fill[red!62!black] (0.92,0.00000) rectangle (2.08,26.70312);
+\fill[red!48] (0.92,26.70312) rectangle (2.08,59.29723);
+\fill[gray!52] (0.92,59.29723) rectangle (2.08,106.07354);
+\fill[gray!30] (0.92,106.07354) rectangle (2.08,106.10699);
+\fill[red!62!black] (3.92,0.00000) rectangle (5.08,2.34388);
+\fill[red!48] (3.92,2.34388) rectangle (5.08,34.27029);
+\fill[gray!52] (3.92,34.27029) rectangle (5.08,81.01849);
+\fill[gray!30] (3.92,81.01849) rectangle (5.08,81.04522);
+\fill[red!62!black] (6.92,0.00000) rectangle (8.08,2.34120);
+\fill[red!48] (6.92,2.34120) rectangle (8.08,10.27439);
+\fill[gray!52] (6.92,10.27439) rectangle (8.08,24.39505);
+\fill[gray!30] (6.92,24.39505) rectangle (8.08,24.40265);
+\node[anchor=south] at (1.5,106.1070) {106.11};
+\node[anchor=north] at (1.5,-2) {$64\times784$};
+\node[anchor=south] at (4.5,81.0452) {81.05};
+\node[anchor=north] at (4.5,-2) {$64\times64$};
+\node[anchor=south] at (7.5,24.4026) {24.40};
+\node[anchor=north] at (7.5,-2) {$10\times64$};
+\fill[red!62!black] (3.15,108) rectangle (3.42,112);
+\node[anchor=west] at (3.47,110) {行计算};
+\fill[red!48] (5.25,108) rectangle (5.52,112);
+\node[anchor=west] at (5.57,110) {提取};
+\fill[gray!52] (7.1,108) rectangle (7.37,112);
+\node[anchor=west] at (7.42,110) {打包};
+\end{tikzpicture}
+\caption{\textcolor{red}{本文方法在三个 MNIST 线性层上的在线成本分解。柱顶给出完整在线周期，低于0.04百万周期的其他开销计入总数。}}
+\label{fig:mnist-layer-phases}
+\end{figure}
+
+\section{结论}
+
+\begingroup\color{black}
+本文在标准 RVV 上实现公开系数编码 HMVP，通过输入变换复用、成对蝶形、密钥预排及相邻算子的直接交接减少中间数据读写。在 gem5 单核 O3、VLEN=512 的 $N=4096$、$64\times64$ 任务上，完整在线求值为81045892周期，按本文采用的标量等值条件加速 $29.02\times$。同模型阶段分解显示，周期下降主要位于打包和 KeySwitch；系数提取的成本基本不变，成为优化后的主要开销。结果说明，标准向量软件的完整任务收益需要同时考虑算子计算与数据衔接。
+\par\endgroup
+
+\appendix
+\section{\textcolor{black}{机器字范围说明}}
+\label{sec:arithmetic-contracts}
+
+\begingroup\color{black}
+设 $B=2^{64}$。算法~\ref{alg:rvv-barrett-mac} 令 $T=xy$、$U=\lfloor T/2^s\rfloor$、$D=2^{s+7}$ 和 $\mu=\lfloor2^{2\beta+3}/q\rfloor$。其机器字前提保证 $U,\mu<B$，且
+\[
+0\le T/q-U\mu/D<\tfrac12+\tfrac18=\tfrac58.
+\]
+因此估商至多少1，真余数小于 $2q<B$，低字减法保存该余数，一次条件减即可规范化。规范乘积与规范累加器之和也小于 $2q$。
+\par\endgroup
+
+\begingroup\color{black}
+Shoup 估商满足 $0\le xw/q-x\lfloor wB/q\rfloor/B<1$，故余数位于 $[0,2q)$。成对蝶形与密钥累加通过 $2q$ 校正维持此范围；Q 逆末级的和小于 $4q$。P 逆输出 $z\in[0,P)$，以 $\min(z,P-z)$ 和倒数约减形成目标 Q 塔的中心残值 $h\in[0,2q]$。若 Q 末级输入 $v\in[0,4q)$，则 $d=v-h+2q\in[0,6q)$；$q<2^{61}$ 保证 $6q<B$，随后乘 $P^{-1}\bmod q$ 并校正得到规范输出。保留塔 digit 的一次减法要求 $q_s\le2q_t$，当前两个 Q 模数满足该条件；P 中心化采用倒数约减，无需 $P\le2q_t$。
+\par\endgroup
+
+\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

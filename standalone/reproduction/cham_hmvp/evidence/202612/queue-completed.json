@@ -1,0 +1,298 @@
+[
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "mnist-L1-scalar",
+      "method": "scalar",
+      "n": 4096,
+      "rows": 64,
+      "columns": 784,
+      "layer": 1,
+      "fixture": "/assets/mnist/inputs/L1.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "mnist-L1-ntt-only",
+      "method": "ntt-only",
+      "n": 4096,
+      "rows": 64,
+      "columns": 784,
+      "layer": 1,
+      "fixture": "/assets/mnist/inputs/L1.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "mnist-L1-rvv",
+      "method": "rvv",
+      "n": 4096,
+      "rows": 64,
+      "columns": 784,
+      "layer": 1,
+      "fixture": "/assets/mnist/inputs/L1.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "mnist-L2-scalar",
+      "method": "scalar",
+      "n": 4096,
+      "rows": 64,
+      "columns": 64,
+      "layer": 2,
+      "fixture": "/assets/mnist/inputs/L2.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "mnist-L2-ntt-only",
+      "method": "ntt-only",
+      "n": 4096,
+      "rows": 64,
+      "columns": 64,
+      "layer": 2,
+      "fixture": "/assets/mnist/inputs/L2.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "mnist-L2-rvv",
+      "method": "rvv",
+      "n": 4096,
+      "rows": 64,
+      "columns": 64,
+      "layer": 2,
+      "fixture": "/assets/mnist/inputs/L2.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "mnist-L3-scalar",
+      "method": "scalar",
+      "n": 4096,
+      "rows": 10,
+      "columns": 64,
+      "layer": 3,
+      "fixture": "/assets/mnist/inputs/L3.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "mnist-L3-ntt-only",
+      "method": "ntt-only",
+      "n": 4096,
+      "rows": 10,
+      "columns": 64,
+      "layer": 3,
+      "fixture": "/assets/mnist/inputs/L3.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "mnist-L3-rvv",
+      "method": "rvv",
+      "n": 4096,
+      "rows": 10,
+      "columns": 64,
+      "layer": 3,
+      "fixture": "/assets/mnist/inputs/L3.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S01-N256-scalar",
+      "method": "scalar",
+      "n": 256,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N256.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S01-N256-ntt-only",
+      "method": "ntt-only",
+      "n": 256,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N256.bin"
+    }
+  },
+  {
+    "state": "FAILED",
+    "phase": "measure",
+    "task": {
+      "id": "S01-N256-rvv",
+      "method": "rvv",
+      "n": 256,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N256.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S01-N256-allopt",
+      "method": "allopt",
+      "n": 256,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N256.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S01-N512-scalar",
+      "method": "scalar",
+      "n": 512,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N512.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S01-N512-ntt-only",
+      "method": "ntt-only",
+      "n": 512,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N512.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S01-N512-rvv",
+      "method": "rvv",
+      "n": 512,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N512.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S01-N1024-scalar",
+      "method": "scalar",
+      "n": 1024,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N1024.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S01-N1024-ntt-only",
+      "method": "ntt-only",
+      "n": 1024,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N1024.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S01-N1024-rvv",
+      "method": "rvv",
+      "n": 1024,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N1024.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S01-N2048-scalar",
+      "method": "scalar",
+      "n": 2048,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N2048.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S01-N2048-ntt-only",
+      "method": "ntt-only",
+      "n": 2048,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N2048.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S01-N2048-rvv",
+      "method": "rvv",
+      "n": 2048,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N2048.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S02S03-n4096-m32-k64-scalar",
+      "method": "scalar",
+      "n": 4096,
+      "rows": 32,
+      "columns": 64,
+      "fixture": "/extra/inputs/n4096-m32-k64.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S02S03-n4096-m8-k64-scalar",
+      "method": "scalar",
+      "n": 4096,
+      "rows": 8,
+      "columns": 64,
+      "fixture": "/extra/inputs/n4096-m8-k64.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S02S03-n4096-m64-k8-scalar",
+      "method": "scalar",
+      "n": 4096,
+      "rows": 64,
+      "columns": 8,
+      "fixture": "/extra/inputs/n4096-m64-k8.bin"
+    }
+  },
+  {
+    "state": "ACCEPTED",
+    "task": {
+      "id": "S02S03-n4096-m64-k32-scalar",
+      "method": "scalar",
+      "n": 4096,
+      "rows": 64,
+      "columns": 32,
+      "fixture": "/extra/inputs/n4096-m64-k32.bin"
+    }
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "frozen_source_candidate": "ab858fd7c2fd98c8b0f2b3c78272050a7f4821a4",
+  "remote_runner_checkout": "73d95a8d0207ad2f0455afecfd5e809cf58b3d06",
+  "december_evidence_source_root": "90d18369f7ab2b5d88c233007b962573c8775fab",
+  "december_evidence_source_ara": "117553ee9f139f0a8c0a5bf0a3487f9f9cacd62d",
+  "dependencies": {
+    "CHAM": "1.2.0",
+    "SEAL": "3.7.2",
+    "OpenFHE": "not linked"
+  },
+  "server_snapshot": {
+    "date": "2026-12-05",
+    "inventory_sha256": "d6bb812e75b788f33bc043b797c219fd16b43e37dd16b914764bd542c368d07f",
+    "inventory_files": 566,
+    "accepted_output_hashes_verified": 96
+  },
+  "downloads": {
+    "cham-server-evidence.zip": {
+      "sha256": "34f1d66fbe5f253566c01e831c71bfc577b06b651b110abf84a723873ea6aba9",
+      "bytes": 2937167,
+      "files": 646
+    },
+    "cham-reproduction-inputs.zip": {
+      "sha256": "14fa87c3decb52b8dd4e36f4271a134e23191b970e72526d90c8e137c0dc3e6e",
+      "bytes": 178663718,
+      "files": 144
+    },
+    "gem5-cham-o3.opt": {
+      "sha256": "2ca3912dd1c753850239d9345d17324d25692887aa11916954ff62538e25b7f5",
+      "bytes": 852221640,
+      "source_commit": "332b86bdbf744570060ab5624ae32425032dfc49"
+    },
+    "gem5-cham-o3-slide-order.opt": {
+      "sha256": "dd4c8dc06837dc6c26018ebc3192eeb8a918ac50ecd38509ebf2c7d2e37aa930",
+      "bytes": 852241856,
+      "source_commit": "04b14411fb0d9f8f55d7ad3c0ce38a977d94c9d1"
+    }
+  }
+}

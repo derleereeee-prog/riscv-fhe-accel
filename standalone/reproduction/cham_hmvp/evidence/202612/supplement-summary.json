@@ -1,0 +1,169 @@
+{
+  "host_exit_codes": {
+    "n256": 0,
+    "ablation": 0,
+    "reuse": 0
+  },
+  "n256": {
+    "cycles": {
+      "scalar": 244030799,
+      "ntt-only": 142354539,
+      "base-rvv": 53575235,
+      "final": 6520296
+    },
+    "missing": [],
+    "speedups": {
+      "scalar": 1.0,
+      "ntt-only": 1.7142467020317491,
+      "base-rvv": 4.554917939230691,
+      "final": 37.42633754663899
+    }
+  },
+  "ablation": {
+    "cycles": {
+      "onlineCycles": 82060519,
+      "rowCycles": 2342340,
+      "extractionCycles": 31924982,
+      "packingCycles": 47766990,
+      "otherCycles": 26207,
+      "keySwitchCycles": 34540090
+    },
+    "fingerprint": "438937881833710923",
+    "kind": "ablation",
+    "state": "PASS",
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/supp/allopt-materialize",
+      "/supp/ablation-fixture.bin",
+      "measure",
+      "fused",
+      "direct",
+      "7",
+      "0",
+      "0",
+      "0"
+    ],
+    "sha256": {
+      "console.log": "5a10548574d2bdd9d40a9f61c95de4cb07748f2be4f973e99225170b94ed357f",
+      "measure/stats.txt": "14df10118cf768493833e21850fcac45aa3d9493e55836c34a991cabd05e7ae9",
+      "measure/config.ini": "cba74534b0ab2e2fede8eebf3acee11d55d7cef8a45f5f03dfeef4e54c6defca"
+    },
+    "direct_control_cycles": {
+      "onlineCycles": 81045892,
+      "keySwitchCycles": 33508269
+    },
+    "materialized_minus_direct_cycles": {
+      "onlineCycles": 1014627,
+      "keySwitchCycles": 1031821
+    }
+  },
+  "reuse": {
+    "setupCycles": 134581641,
+    "calls": [
+      {
+        "call": 1,
+        "onlineCycles": 81815943,
+        "elapsedCycles": 81819449,
+        "setupPlusElapsedCycles": 216401090
+      },
+      {
+        "call": 2,
+        "onlineCycles": 80564056,
+        "elapsedCycles": 162385668,
+        "setupPlusElapsedCycles": 296967309
+      },
+      {
+        "call": 3,
+        "onlineCycles": 79770736,
+        "elapsedCycles": 242158688,
+        "setupPlusElapsedCycles": 376740329
+      },
+      {
+        "call": 4,
+        "onlineCycles": 79715383,
+        "elapsedCycles": 321875931,
+        "setupPlusElapsedCycles": 456457572
+      },
+      {
+        "call": 5,
+        "onlineCycles": 79677497,
+        "elapsedCycles": 401555059,
+        "setupPlusElapsedCycles": 536136700
+      },
+      {
+        "call": 6,
+        "onlineCycles": 79682986,
+        "elapsedCycles": 481239611,
+        "setupPlusElapsedCycles": 615821252
+      },
+      {
+        "call": 7,
+        "onlineCycles": 79772101,
+        "elapsedCycles": 561013559,
+        "setupPlusElapsedCycles": 695595200
+      },
+      {
+        "call": 8,
+        "onlineCycles": 79792921,
+        "elapsedCycles": 640808402,
+        "setupPlusElapsedCycles": 775390043
+      },
+      {
+        "call": 9,
+        "onlineCycles": 79763163,
+        "elapsedCycles": 720573354,
+        "setupPlusElapsedCycles": 855154995
+      },
+      {
+        "call": 10,
+        "onlineCycles": 79759103,
+        "elapsedCycles": 800334307,
+        "setupPlusElapsedCycles": 934915948
+      }
+    ],
+    "averageCycles": {
+      "1": 216401090.0,
+      "2": 148483654.5,
+      "10": 93491594.8
+    },
+    "kind": "reuse",
+    "state": "PASS",
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/supp/allopt-reuse-v2",
+      "/supp/L2-s3.bin",
+      "/supp/L2-s2.bin",
+      "/supp/L2-s1.bin",
+      "/supp/L2-s18.bin",
+      "/supp/L2-s4.bin",
+      "/supp/L2-s8.bin",
+      "/supp/L2-s11.bin",
+      "/supp/L2-s0.bin",
+      "/supp/L2-s61.bin",
+      "/supp/L2-s7.bin"
+    ],
+    "sha256": {
+      "console.log": "88fdc6f1053d1c10f09de90df0dcb33eaa753b602af160f81b9f4b476430a5f4",
+      "measure/stats.txt": "822fa361cbd09d76abd4fc4d8299dd939ad17c14de95ade5393a5f09b49869c2",
+      "measure/config.ini": "47adc317f89323ba9d3a1eeb895d36311b87bac10ad243edae5d2ce99b1bf140"
+    }
+  }
+}

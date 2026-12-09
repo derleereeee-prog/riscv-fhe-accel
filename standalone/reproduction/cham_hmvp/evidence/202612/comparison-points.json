@@ -1,0 +1,1387 @@
+{
+  "S01-N1024-ntt-only": {
+    "task": {
+      "id": "S01-N1024-ntt-only",
+      "method": "ntt-only",
+      "n": 1024,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N1024.bin"
+    },
+    "cycles": {
+      "onlineCycles": 491079230,
+      "rowCycles": 31846147,
+      "extractionCycles": 35152348,
+      "packingCycles": 424065792,
+      "otherCycles": 14943
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S01-N1024-ntt-only/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/ntt-only",
+      "/extra/inputs/N1024.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 3895.519455056172,
+    "counts": {
+      "rowProducts": 8,
+      "keySwitches": 67
+    },
+    "fingerprint": "2559995112330968283",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/ntt-only": "b158797f27a371a8b70eddf96f9d9247c6e9a648b508af5a4ce1d9e28e780eaa",
+      "/extra/inputs/N1024.bin": "9174aebff07c1df939968bb97f9e9e82e33162be3f5ea3a4415a2dd31f8a9760",
+      "/out/S01-N1024-ntt-only/measure/console.log": "de57d1c6b2138b0aa8d4e0c0f87b3369b992438707822999ed2e49eeede02751",
+      "/out/S01-N1024-ntt-only/measure/stats.txt": "568689fbbb900d7c83b8dd110f986c5ff387d5b012be6b7536970b3ff77f6018",
+      "/out/S01-N1024-ntt-only/measure/config.ini": "2f26fc7d27a0fb13d3bb8ff4dd634c51a464d4a3f3f62e188348e580428a0512"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S01-N1024-ntt-only/measure/accepted.json",
+      "sha256": "68f52880b7b90f43b7ccdc20b29abafb4329345d712534b3111e2874926392d7"
+    }
+  },
+  "S01-N1024-rvv": {
+    "task": {
+      "id": "S01-N1024-rvv",
+      "method": "rvv",
+      "n": 1024,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N1024.bin"
+    },
+    "cycles": {
+      "onlineCycles": 179011444,
+      "rowCycles": 14467053,
+      "extractionCycles": 7964874,
+      "packingCycles": 156564996,
+      "otherCycles": 14521
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S01-N1024-rvv/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/rvv",
+      "/extra/inputs/N1024.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 2814.5448958752677,
+    "counts": {
+      "rowProducts": 8,
+      "keySwitches": 67
+    },
+    "fingerprint": "2559995112330968283",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/rvv": "73afa2efbf3851d516f59708e68ea20abbaa0bd25162e1267a089d245a83eadb",
+      "/extra/inputs/N1024.bin": "9174aebff07c1df939968bb97f9e9e82e33162be3f5ea3a4415a2dd31f8a9760",
+      "/out/S01-N1024-rvv/measure/console.log": "7b1c3a97abdb03e0598fc9fb03faee60d58dd8d56553cde4bcefbe8e8735c254",
+      "/out/S01-N1024-rvv/measure/stats.txt": "c31c85abd8b4a057d091e37e00144e69bbce45328486a10e9fa8d4330da1c8ab",
+      "/out/S01-N1024-rvv/measure/config.ini": "2e312210fce302df09a572ed753fb92e0b3a3270f8082850e22a167b146ca20f"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S01-N1024-rvv/measure/accepted.json",
+      "sha256": "467f509c015c50833254457ff0d93b6ccd055cd09e6791cb6143470736191cbc"
+    }
+  },
+  "S01-N1024-scalar": {
+    "task": {
+      "id": "S01-N1024-scalar",
+      "method": "scalar",
+      "n": 1024,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N1024.bin"
+    },
+    "cycles": {
+      "onlineCycles": 932409037,
+      "rowCycles": 70478724,
+      "extractionCycles": 35554593,
+      "packingCycles": 826359155,
+      "otherCycles": 16565
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S01-N1024-scalar/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/scalar",
+      "/extra/inputs/N1024.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 5131.4343800302595,
+    "counts": {
+      "rowProducts": 8,
+      "keySwitches": 67
+    },
+    "fingerprint": "2559995112330968283",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/scalar": "2b00077422f1a372f3f6b3d74e4df3297fd5c1d200beaf68cc938ce3902bcf82",
+      "/extra/inputs/N1024.bin": "9174aebff07c1df939968bb97f9e9e82e33162be3f5ea3a4415a2dd31f8a9760",
+      "/out/S01-N1024-scalar/measure/console.log": "5516fb03d0abd75cfc918918686cb14cef55865da4202213887a16fe40719115",
+      "/out/S01-N1024-scalar/measure/stats.txt": "65e9767ac2c0680293a470c084e3b299f91c1a5f19b47255e366a93c6dfa3233",
+      "/out/S01-N1024-scalar/measure/config.ini": "f66f3f4fdad7e5a7395563d2c460ed43aa29bc9d9710662dbf4e188ff1401ebf"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S01-N1024-scalar/measure/accepted.json",
+      "sha256": "f0fd258c6a580076ac4e0d0626a261b9aba613a52bd7164f479c7462cf0a7823"
+    }
+  },
+  "S01-N2048-ntt-only": {
+    "task": {
+      "id": "S01-N2048-ntt-only",
+      "method": "ntt-only",
+      "n": 2048,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N2048.bin"
+    },
+    "cycles": {
+      "onlineCycles": 967487840,
+      "rowCycles": 33615166,
+      "extractionCycles": 70336998,
+      "packingCycles": 863501228,
+      "otherCycles": 34448
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S01-N2048-ntt-only/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/ntt-only",
+      "/extra/inputs/N2048.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 9082.09857078828,
+    "counts": {
+      "rowProducts": 4,
+      "keySwitches": 68
+    },
+    "fingerprint": "5083426076785951744",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/ntt-only": "b158797f27a371a8b70eddf96f9d9247c6e9a648b508af5a4ce1d9e28e780eaa",
+      "/extra/inputs/N2048.bin": "e0955ef87d72c3070925fbe554ef841526ebc57ea585a5a4c1178521449d4993",
+      "/out/S01-N2048-ntt-only/measure/console.log": "afdb3b02334b4451eb4f83767a133d4b0313976425ac817887efa4f9b4310c31",
+      "/out/S01-N2048-ntt-only/measure/stats.txt": "f54f746d4c2139b9cb8adfb53622a5732aec23975c520fd664cc82e68e1d1790",
+      "/out/S01-N2048-ntt-only/measure/config.ini": "13fc71ee46b028f19024f8efe9eaf70051172b0ef6eda847f21f1202e2e4cfb3"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S01-N2048-ntt-only/measure/accepted.json",
+      "sha256": "790529c69bf8e10ff4474c36ea453490d5100c4c96b37ec072ebbb380ae3e242"
+    }
+  },
+  "S01-N2048-rvv": {
+    "task": {
+      "id": "S01-N2048-rvv",
+      "method": "rvv",
+      "n": 2048,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N2048.bin"
+    },
+    "cycles": {
+      "onlineCycles": 352806886,
+      "rowCycles": 15643553,
+      "extractionCycles": 15903331,
+      "packingCycles": 321231632,
+      "otherCycles": 28370
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S01-N2048-rvv/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/rvv",
+      "/extra/inputs/N2048.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 7038.144909800962,
+    "counts": {
+      "rowProducts": 4,
+      "keySwitches": 68
+    },
+    "fingerprint": "5083426076785951744",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/rvv": "73afa2efbf3851d516f59708e68ea20abbaa0bd25162e1267a089d245a83eadb",
+      "/extra/inputs/N2048.bin": "e0955ef87d72c3070925fbe554ef841526ebc57ea585a5a4c1178521449d4993",
+      "/out/S01-N2048-rvv/measure/console.log": "95c594940ad3af6eefb2d1abb5a8bdf7c5cbaf0506142577669171c1506a035f",
+      "/out/S01-N2048-rvv/measure/stats.txt": "9f2ccca3838cd61730bb472d2c8ef35eafbd24455d160e0787bf2a37faddb91d",
+      "/out/S01-N2048-rvv/measure/config.ini": "02406f1b2cf8f98675e675b8f0dcf0053016dad54ccb2cecbd53876163510ed7"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S01-N2048-rvv/measure/accepted.json",
+      "sha256": "8ee16016a2b7fdc2245f041bea2b8f64924fdefe96bb704b902f8bf6cefa45ff"
+    }
+  },
+  "S01-N2048-scalar": {
+    "task": {
+      "id": "S01-N2048-scalar",
+      "method": "scalar",
+      "n": 2048,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N2048.bin"
+    },
+    "cycles": {
+      "onlineCycles": 1931034943,
+      "rowCycles": 80287515,
+      "extractionCycles": 70987137,
+      "packingCycles": 1779730555,
+      "otherCycles": 29736
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S01-N2048-scalar/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/scalar",
+      "/extra/inputs/N2048.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 12125.104246210307,
+    "counts": {
+      "rowProducts": 4,
+      "keySwitches": 68
+    },
+    "fingerprint": "5083426076785951744",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/scalar": "2b00077422f1a372f3f6b3d74e4df3297fd5c1d200beaf68cc938ce3902bcf82",
+      "/extra/inputs/N2048.bin": "e0955ef87d72c3070925fbe554ef841526ebc57ea585a5a4c1178521449d4993",
+      "/out/S01-N2048-scalar/measure/console.log": "599585b008505bba6436c10c534cd1e81501fbd0b284f8eda3e2597583532c5b",
+      "/out/S01-N2048-scalar/measure/stats.txt": "36dcc026ed187a7dbc5d2bf8869a3ec1adb8df15b8877a48c575c3cad286ac7b",
+      "/out/S01-N2048-scalar/measure/config.ini": "4622b21521a642d113c98ed18994154d0770b82565976ceaefa39c845da5ee15"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S01-N2048-scalar/measure/accepted.json",
+      "sha256": "48df571b0652f57144c1aa1e3f99cc894512add10af417c8e0903bce1308797c"
+    }
+  },
+  "S01-N256-allopt": {
+    "task": {
+      "id": "S01-N256-allopt",
+      "method": "allopt",
+      "n": 256,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N256.bin"
+    },
+    "cycles": {
+      "onlineCycles": 6520296,
+      "rowCycles": 1792861,
+      "extractionCycles": 2007983,
+      "packingCycles": 2707225,
+      "otherCycles": 12227
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S01-N256-allopt/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/assets/mnist/bin/allopt",
+      "/extra/inputs/N256.bin",
+      "measure",
+      "fused",
+      "direct",
+      "7",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 550.5543111409061,
+    "counts": {
+      "rowProducts": 32,
+      "keySwitches": 65
+    },
+    "fingerprint": "1228530063982273532",
+    "host_exit": 0,
+    "hashes": {
+      "/assets/mnist/bin/allopt": "d55b2a354a4f069ede3b833fd34bc007af7f88a74d57d9d317ded127d6e3e08b",
+      "/extra/inputs/N256.bin": "78386845d03c73a1839be96fd3cc9da160a2526620473f6c8a099b95db501073",
+      "/out/S01-N256-allopt/measure/console.log": "cbf88e4e941c6668411d21267afa9ffe0e739e3b2a1d7f75edbab9c9d895f262",
+      "/out/S01-N256-allopt/measure/stats.txt": "4f2d5c27e8c2e02d3b90362e7053e36f313249b466678b1bd0f3f6c17b45db79",
+      "/out/S01-N256-allopt/measure/config.ini": "a079c6b1161b49266f271463d87aee544d7fdfce2cb2a6d6dbc187e229ccdf8a"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S01-N256-allopt/measure/accepted.json",
+      "sha256": "05844f61e56860cc6dda4b2f4b9bedfe06fc158f114466ae54b7e4d379dc064d"
+    }
+  },
+  "S01-N256-ntt-only": {
+    "task": {
+      "id": "S01-N256-ntt-only",
+      "method": "ntt-only",
+      "n": 256,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N256.bin"
+    },
+    "cycles": {
+      "onlineCycles": 142354539,
+      "rowCycles": 30723423,
+      "extractionCycles": 8903777,
+      "packingCycles": 102706981,
+      "otherCycles": 20358
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S01-N256-ntt-only/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/ntt-only",
+      "/extra/inputs/N256.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 1010.1599107258953,
+    "counts": {
+      "rowProducts": 32,
+      "keySwitches": 65
+    },
+    "fingerprint": "1228530063982273532",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/ntt-only": "b158797f27a371a8b70eddf96f9d9247c6e9a648b508af5a4ce1d9e28e780eaa",
+      "/extra/inputs/N256.bin": "78386845d03c73a1839be96fd3cc9da160a2526620473f6c8a099b95db501073",
+      "/out/S01-N256-ntt-only/measure/console.log": "59ca59e2912a75e560f6ccf73a1d3e026457acde9951dae574de33fc8ac1c004",
+      "/out/S01-N256-ntt-only/measure/stats.txt": "48cfdc76bc2414648b5705b8ea11eeada0794331437bacd31444be08934713e4",
+      "/out/S01-N256-ntt-only/measure/config.ini": "828b1f67546a311ca32cae8c698e9943b5344ef824e2354db13e8afdc96bbe17"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S01-N256-ntt-only/measure/accepted.json",
+      "sha256": "dde38af25df5f9c84f65388edc5775ab016d3a87615acb407a3b8c7eba0b5a35"
+    }
+  },
+  "S01-N256-scalar": {
+    "task": {
+      "id": "S01-N256-scalar",
+      "method": "scalar",
+      "n": 256,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N256.bin"
+    },
+    "cycles": {
+      "onlineCycles": 244030799,
+      "rowCycles": 58179479,
+      "extractionCycles": 8998071,
+      "packingCycles": 176840327,
+      "otherCycles": 12922
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S01-N256-scalar/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/scalar",
+      "/extra/inputs/N256.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 1303.5399378589354,
+    "counts": {
+      "rowProducts": 32,
+      "keySwitches": 65
+    },
+    "fingerprint": "1228530063982273532",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/scalar": "2b00077422f1a372f3f6b3d74e4df3297fd5c1d200beaf68cc938ce3902bcf82",
+      "/extra/inputs/N256.bin": "78386845d03c73a1839be96fd3cc9da160a2526620473f6c8a099b95db501073",
+      "/out/S01-N256-scalar/measure/console.log": "c78c9fe37fba01477893812ade531e5b728db05c2ebee51c5b233f53cd6f8139",
+      "/out/S01-N256-scalar/measure/stats.txt": "d45d4f389bcdf6f943715a9ad4395e37766afef94670ce48401e2664fb544d1e",
+      "/out/S01-N256-scalar/measure/config.ini": "36f1b2528fbc7b86c80aea6faaddcee4e27fe6ca0fc54301546eeb9a83a6f83b"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S01-N256-scalar/measure/accepted.json",
+      "sha256": "480e0ac50f38fd0961c2d2df6e0cee29c8587814f6a59e7702d58f714f49ee54"
+    }
+  },
+  "S01-N512-ntt-only": {
+    "task": {
+      "id": "S01-N512-ntt-only",
+      "method": "ntt-only",
+      "n": 512,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N512.bin"
+    },
+    "cycles": {
+      "onlineCycles": 257317827,
+      "rowCycles": 31051335,
+      "extractionCycles": 17642887,
+      "packingCycles": 208608439,
+      "otherCycles": 15166
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S01-N512-ntt-only/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/ntt-only",
+      "/extra/inputs/N512.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 1855.920430411119,
+    "counts": {
+      "rowProducts": 16,
+      "keySwitches": 66
+    },
+    "fingerprint": "5936545783606720565",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/ntt-only": "b158797f27a371a8b70eddf96f9d9247c6e9a648b508af5a4ce1d9e28e780eaa",
+      "/extra/inputs/N512.bin": "5122da7ba1967d1e2eb39cc58b5bdd50f860030e27ef0fce30f78a093fa45649",
+      "/out/S01-N512-ntt-only/measure/console.log": "e28eb90b157103663ac1232486d5fd01b022843d3b6f5a2233e977b152373a2d",
+      "/out/S01-N512-ntt-only/measure/stats.txt": "ee5443e912763dacdae3992d7005b1eb96ab864d46ba5bb5f5b41b0baa012601",
+      "/out/S01-N512-ntt-only/measure/config.ini": "a8069aa198160c4bd8f5c60b138384b6f6c6c072026057065eca827e4a0699bf"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S01-N512-ntt-only/measure/accepted.json",
+      "sha256": "eb9a4276f49b882bc5dd3ef459d9c848bba3e680346d4f9820adf7900399723d"
+    }
+  },
+  "S01-N512-rvv": {
+    "task": {
+      "id": "S01-N512-rvv",
+      "method": "rvv",
+      "n": 512,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N512.bin"
+    },
+    "cycles": {
+      "onlineCycles": 94894607,
+      "rowCycles": 13892319,
+      "extractionCycles": 4014243,
+      "packingCycles": 76973354,
+      "otherCycles": 14691
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S01-N512-rvv/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/rvv",
+      "/extra/inputs/N512.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 1316.7573785097338,
+    "counts": {
+      "rowProducts": 16,
+      "keySwitches": 66
+    },
+    "fingerprint": "5936545783606720565",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/rvv": "73afa2efbf3851d516f59708e68ea20abbaa0bd25162e1267a089d245a83eadb",
+      "/extra/inputs/N512.bin": "5122da7ba1967d1e2eb39cc58b5bdd50f860030e27ef0fce30f78a093fa45649",
+      "/out/S01-N512-rvv/measure/console.log": "53e49874c315936cbcad0659fdf754ce2cffda48e91da31df68698834c549c12",
+      "/out/S01-N512-rvv/measure/stats.txt": "57ce7e358777c1b5d13e689bd96c87674062f431a22712b299d2025548b44f17",
+      "/out/S01-N512-rvv/measure/config.ini": "9e35aa85bf672b781d7bd53f59cdf4f7eb26e9147810a66e1176d28317f65ab4"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S01-N512-rvv/measure/accepted.json",
+      "sha256": "57c3378a20ccad6318df70c0fee233ceabc66dd2d82e57d598da9da93bb2e1aa"
+    }
+  },
+  "S01-N512-scalar": {
+    "task": {
+      "id": "S01-N512-scalar",
+      "method": "scalar",
+      "n": 512,
+      "rows": 64,
+      "columns": 64,
+      "fixture": "/extra/inputs/N512.bin"
+    },
+    "cycles": {
+      "onlineCycles": 464089967,
+      "rowCycles": 63650687,
+      "extractionCycles": 17845295,
+      "packingCycles": 382579113,
+      "otherCycles": 14872
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S01-N512-scalar/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/scalar",
+      "/extra/inputs/N512.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 2472.2740806252696,
+    "counts": {
+      "rowProducts": 16,
+      "keySwitches": 66
+    },
+    "fingerprint": "5936545783606720565",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/scalar": "2b00077422f1a372f3f6b3d74e4df3297fd5c1d200beaf68cc938ce3902bcf82",
+      "/extra/inputs/N512.bin": "5122da7ba1967d1e2eb39cc58b5bdd50f860030e27ef0fce30f78a093fa45649",
+      "/out/S01-N512-scalar/measure/console.log": "3344a9d53759c656f6ea79c5ac1e0ab49e848a5655d85ef3110bcc4b6d477268",
+      "/out/S01-N512-scalar/measure/stats.txt": "97f9608bf85085be38d4747acdf9cce949112aea198688c45b9c4302b8bb3898",
+      "/out/S01-N512-scalar/measure/config.ini": "b750e0df9cd5a3deb9ce2b7daf429a9ced7b5321d261022bcf2c4733d34a70c7"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S01-N512-scalar/measure/accepted.json",
+      "sha256": "8e38bd871dddf860224bd82e29333c71143d406ad3f65acb977ddbabe09194f9"
+    }
+  },
+  "S02S03-n4096-m32-k64-scalar": {
+    "task": {
+      "id": "S02S03-n4096-m32-k64-scalar",
+      "method": "scalar",
+      "n": 4096,
+      "rows": 32,
+      "columns": 64,
+      "fixture": "/extra/inputs/n4096-m32-k64.bin"
+    },
+    "cycles": {
+      "onlineCycles": 2266341507,
+      "rowCycles": 95717653,
+      "extractionCycles": 70441147,
+      "packingCycles": 2100168800,
+      "otherCycles": 13907
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S02S03-n4096-m32-k64-scalar/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/scalar",
+      "/extra/inputs/n4096-m32-k64.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 25274.39615226211,
+    "counts": {
+      "rowProducts": 2,
+      "keySwitches": 38
+    },
+    "fingerprint": "158333018060672675",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/scalar": "2b00077422f1a372f3f6b3d74e4df3297fd5c1d200beaf68cc938ce3902bcf82",
+      "/extra/inputs/n4096-m32-k64.bin": "94eeb9f0316e6c1abc96ff10af90483cf403d4820d9277145f9be5bf8b31e623",
+      "/out/S02S03-n4096-m32-k64-scalar/measure/console.log": "bee8e2ab7f9c626e21114065d236ec136e9ecc518419cdbd4bc894cbce4a180b",
+      "/out/S02S03-n4096-m32-k64-scalar/measure/stats.txt": "a183ec700cb996ae4950ce52b42b7ccce8870184f4c0213ba6e74fb459f6c4d7",
+      "/out/S02S03-n4096-m32-k64-scalar/measure/config.ini": "b015d174e8a40d7d051a4bfd3a415b156be08af70cdfdaa49a2fb1482d74619b"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S02S03-n4096-m32-k64-scalar/measure/accepted.json",
+      "sha256": "040ef2a4242651c675e4545dcb43b3f233393135ff6814fa37f0341834a182ba"
+    }
+  },
+  "S02S03-n4096-m64-k32-scalar": {
+    "task": {
+      "id": "S02S03-n4096-m64-k32-scalar",
+      "method": "scalar",
+      "n": 4096,
+      "rows": 64,
+      "columns": 32,
+      "fixture": "/extra/inputs/n4096-m64-k32.bin"
+    },
+    "cycles": {
+      "onlineCycles": 4060579307,
+      "rowCycles": 95651522,
+      "extractionCycles": 141606710,
+      "packingCycles": 3823295594,
+      "otherCycles": 25481
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S02S03-n4096-m64-k32-scalar/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/scalar",
+      "/extra/inputs/n4096-m64-k32.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 30838.490493576042,
+    "counts": {
+      "rowProducts": 2,
+      "keySwitches": 69
+    },
+    "fingerprint": "8777969629829805736",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/scalar": "2b00077422f1a372f3f6b3d74e4df3297fd5c1d200beaf68cc938ce3902bcf82",
+      "/extra/inputs/n4096-m64-k32.bin": "c0560ff872d11fe429a1495fa73f95f97e0160f271b6291dea7902c6f5dcfa81",
+      "/out/S02S03-n4096-m64-k32-scalar/measure/console.log": "8162f1dd940720f6b08ea1f1bd014f825658df92bf42fdec9e932b168b5d5513",
+      "/out/S02S03-n4096-m64-k32-scalar/measure/stats.txt": "bf902daadc26f699d8a49f20228587557ec11abb272aa54dfaf598b23ba82f0f",
+      "/out/S02S03-n4096-m64-k32-scalar/measure/config.ini": "8b0d1ef79f2ea9bff285e822f7fa24db355ba1550eaa800dbdec5beae2908f43"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S02S03-n4096-m64-k32-scalar/measure/accepted.json",
+      "sha256": "da7aa7c91720004d49820b46b4ba26154ea536f2411261abd7016ebf2b9df4f2"
+    }
+  },
+  "S02S03-n4096-m64-k8-scalar": {
+    "task": {
+      "id": "S02S03-n4096-m64-k8-scalar",
+      "method": "scalar",
+      "n": 4096,
+      "rows": 64,
+      "columns": 8,
+      "fixture": "/extra/inputs/n4096-m64-k8.bin"
+    },
+    "cycles": {
+      "onlineCycles": 4059270556,
+      "rowCycles": 94918167,
+      "extractionCycles": 141425788,
+      "packingCycles": 3822901876,
+      "otherCycles": 24725
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S02S03-n4096-m64-k8-scalar/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/scalar",
+      "/extra/inputs/n4096-m64-k8.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 30523.88193019107,
+    "counts": {
+      "rowProducts": 2,
+      "keySwitches": 69
+    },
+    "fingerprint": "13476285425993331549",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/scalar": "2b00077422f1a372f3f6b3d74e4df3297fd5c1d200beaf68cc938ce3902bcf82",
+      "/extra/inputs/n4096-m64-k8.bin": "521f9629ab33432a271646777dd50060a28b910c824c037c56f0cca397a35751",
+      "/out/S02S03-n4096-m64-k8-scalar/measure/console.log": "7b4271cea4c8df1e32511009943142f1e5784041e961d202586f8589582265e6",
+      "/out/S02S03-n4096-m64-k8-scalar/measure/stats.txt": "bba3386b51e041852feffcc9425604cd6855d3cbc8bfb2adf108429a73a977fa",
+      "/out/S02S03-n4096-m64-k8-scalar/measure/config.ini": "4fa49bb5117e169fe7c0eaf5707ad6bed876d2b7a87ff69cf78a5bebf5f75aba"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S02S03-n4096-m64-k8-scalar/measure/accepted.json",
+      "sha256": "91e7415a48d4efd09cd9e4efab95755f38fe88fd3c51c5741de8485b702bc7a4"
+    }
+  },
+  "S02S03-n4096-m8-k64-scalar": {
+    "task": {
+      "id": "S02S03-n4096-m8-k64-scalar",
+      "method": "scalar",
+      "n": 4096,
+      "rows": 8,
+      "columns": 64,
+      "fixture": "/extra/inputs/n4096-m8-k64.bin"
+    },
+    "cycles": {
+      "onlineCycles": 983080088,
+      "rowCycles": 95562283,
+      "extractionCycles": 17770354,
+      "packingCycles": 869742997,
+      "otherCycles": 4454
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/S02S03-n4096-m8-k64-scalar/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/scalar",
+      "/extra/inputs/n4096-m8-k64.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 21226.29223017115,
+    "counts": {
+      "rowProducts": 2,
+      "keySwitches": 16
+    },
+    "fingerprint": "17652865825001992560",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/scalar": "2b00077422f1a372f3f6b3d74e4df3297fd5c1d200beaf68cc938ce3902bcf82",
+      "/extra/inputs/n4096-m8-k64.bin": "d43850df14dcca4d46cd82c5ce906171f06e70ee05a6858ac2f55c7792e87da9",
+      "/out/S02S03-n4096-m8-k64-scalar/measure/console.log": "66d744923f7929e3df72d2cd21f03209bac0396168ab91ff45168bbd97035b5d",
+      "/out/S02S03-n4096-m8-k64-scalar/measure/stats.txt": "24ad24e82e132f1d639f5dc25391d30b59f8a9400bd0722622493d397d80bde5",
+      "/out/S02S03-n4096-m8-k64-scalar/measure/config.ini": "16bf80d31da766cf379f7d6d671548fc9da79df48262b9961f1d160c662e171a"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/S02S03-n4096-m8-k64-scalar/measure/accepted.json",
+      "sha256": "d8d4daeb562ec8582119b289f976726586968e4a2ebbd471ae3c8d32e5f6bc0d"
+    }
+  },
+  "mnist-L1-ntt-only": {
+    "task": {
+      "id": "mnist-L1-ntt-only",
+      "method": "ntt-only",
+      "n": 4096,
+      "rows": 64,
+      "columns": 784,
+      "layer": 1,
+      "fixture": "/assets/mnist/inputs/L1.bin"
+    },
+    "cycles": {
+      "onlineCycles": 2397402110,
+      "rowCycles": 496593201,
+      "extractionCycles": 140946411,
+      "packingCycles": 1759827941,
+      "otherCycles": 34557
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/mnist-L1-ntt-only/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/ntt-only",
+      "/assets/mnist/inputs/L1.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 28439.95592880575,
+    "counts": {
+      "rowProducts": 32,
+      "keySwitches": 69
+    },
+    "fingerprint": "6333099845625828589",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/ntt-only": "b158797f27a371a8b70eddf96f9d9247c6e9a648b508af5a4ce1d9e28e780eaa",
+      "/assets/mnist/inputs/L1.bin": "2ff57f851c02c384ab311d35701bb1e025b026ce5ee7e08a86e3326a023418f2",
+      "/out/mnist-L1-ntt-only/measure/console.log": "76a53dafd8677764994154e1a676c0a11077bb27008f3f49708bf813ad94ccf6",
+      "/out/mnist-L1-ntt-only/measure/stats.txt": "2b298da29e202a5851f26bfb3e373e0aa08fb133ebc5adc2747d91fa06d373dc",
+      "/out/mnist-L1-ntt-only/measure/config.ini": "3325f1db7488c1f8bd3aadd778773e8712f0801122b1d4ba1ad69e2ce152f2b6"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/mnist-L1-ntt-only/measure/accepted.json",
+      "sha256": "39214be4ec99dde91334264cfd4a399e62a92e99f7b9fca52b65fc47d541a6be"
+    }
+  },
+  "mnist-L1-rvv": {
+    "task": {
+      "id": "mnist-L1-rvv",
+      "method": "rvv",
+      "n": 4096,
+      "rows": 64,
+      "columns": 784,
+      "layer": 1,
+      "fixture": "/assets/mnist/inputs/L1.bin"
+    },
+    "cycles": {
+      "onlineCycles": 917450016,
+      "rowCycles": 224435606,
+      "extractionCycles": 31762531,
+      "packingCycles": 661218329,
+      "otherCycles": 33550
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/mnist-L1-rvv/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/rvv",
+      "/assets/mnist/inputs/L1.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 24320.353740213905,
+    "counts": {
+      "rowProducts": 32,
+      "keySwitches": 69
+    },
+    "fingerprint": "6333099845625828589",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/rvv": "73afa2efbf3851d516f59708e68ea20abbaa0bd25162e1267a089d245a83eadb",
+      "/assets/mnist/inputs/L1.bin": "2ff57f851c02c384ab311d35701bb1e025b026ce5ee7e08a86e3326a023418f2",
+      "/out/mnist-L1-rvv/measure/console.log": "83fe9471fe4dac3dab1fd365e1b436c7280194756912339b4f4578ad0a9af0b8",
+      "/out/mnist-L1-rvv/measure/stats.txt": "12b7020d55e37cad7ee81b8c72110deafe48878a04028709a77db6dfa47931ca",
+      "/out/mnist-L1-rvv/measure/config.ini": "ce6adc70db4ee458d286dfc6300ef08caa89b173bc66f3c39c4c53d892a23e1c"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/mnist-L1-rvv/measure/accepted.json",
+      "sha256": "6da95ff12ad0e52452e5e8610f8faee47f0550d4c87c9bd128bcdc33076f9c93"
+    }
+  },
+  "mnist-L1-scalar": {
+    "task": {
+      "id": "mnist-L1-scalar",
+      "method": "scalar",
+      "n": 4096,
+      "rows": 64,
+      "columns": 784,
+      "layer": 1,
+      "fixture": "/assets/mnist/inputs/L1.bin"
+    },
+    "cycles": {
+      "onlineCycles": 5184143988,
+      "rowCycles": 1222358340,
+      "extractionCycles": 141973514,
+      "packingCycles": 3819780986,
+      "otherCycles": 31148
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/mnist-L1-scalar/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/scalar",
+      "/assets/mnist/inputs/L1.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 37101.04184821667,
+    "counts": {
+      "rowProducts": 32,
+      "keySwitches": 69
+    },
+    "fingerprint": "6333099845625828589",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/scalar": "2b00077422f1a372f3f6b3d74e4df3297fd5c1d200beaf68cc938ce3902bcf82",
+      "/assets/mnist/inputs/L1.bin": "2ff57f851c02c384ab311d35701bb1e025b026ce5ee7e08a86e3326a023418f2",
+      "/out/mnist-L1-scalar/measure/console.log": "a3d6989d93d1e4a06b216620cd4d0ef70cf2efc5c2900ddeb8a12ea3b73accc2",
+      "/out/mnist-L1-scalar/measure/stats.txt": "b1379dcc86d5b573583e120aa8a46dfd479640f0a53d647bb173f46bbfdb38a9",
+      "/out/mnist-L1-scalar/measure/config.ini": "577b25c764e3dafbc031b324adb7a3c05b7a76810619b64d94c2f1aac74d19ff"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/mnist-L1-scalar/measure/accepted.json",
+      "sha256": "90f5e502533807a12a20efe7a70fdbf2eb25b72ea81ce8d50b858f0094ae0110"
+    }
+  },
+  "mnist-L2-ntt-only": {
+    "task": {
+      "id": "mnist-L2-ntt-only",
+      "method": "ntt-only",
+      "n": 4096,
+      "rows": 64,
+      "columns": 64,
+      "layer": 2,
+      "fixture": "/assets/mnist/inputs/L2.bin"
+    },
+    "cycles": {
+      "onlineCycles": 1938205127,
+      "rowCycles": 37066766,
+      "extractionCycles": 140243287,
+      "packingCycles": 1760869584,
+      "otherCycles": 25490
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/mnist-L2-ntt-only/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/ntt-only",
+      "/assets/mnist/inputs/L2.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 23714.88369577704,
+    "counts": {
+      "rowProducts": 2,
+      "keySwitches": 69
+    },
+    "fingerprint": "5928758906659480510",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/ntt-only": "b158797f27a371a8b70eddf96f9d9247c6e9a648b508af5a4ce1d9e28e780eaa",
+      "/assets/mnist/inputs/L2.bin": "c85eaefe318da00ca713898145eab14d395e97b14c65a51ef36de492c0595709",
+      "/out/mnist-L2-ntt-only/measure/console.log": "b013d934f6db9e26f1efaa7c99ef2838baa6081db6ecf883c096aa3650f806d7",
+      "/out/mnist-L2-ntt-only/measure/stats.txt": "72b17eed287f27b5a4c9d82d21bfd36fa74b39b4c1e9e5acff886c9a12da2794",
+      "/out/mnist-L2-ntt-only/measure/config.ini": "7889be866fdd7dd0b20e99a44762abc3b230df8e4112ca62a658dd66a97ef052"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/mnist-L2-ntt-only/measure/accepted.json",
+      "sha256": "e441bf0b0b4dd33d71b2b03c88c3202e72356f4fbe269541f6c75cd63552920f"
+    }
+  },
+  "mnist-L2-rvv": {
+    "task": {
+      "id": "mnist-L2-rvv",
+      "method": "rvv",
+      "n": 4096,
+      "rows": 64,
+      "columns": 64,
+      "layer": 2,
+      "fixture": "/assets/mnist/inputs/L2.bin"
+    },
+    "cycles": {
+      "onlineCycles": 708909664,
+      "rowCycles": 18024081,
+      "extractionCycles": 31736518,
+      "packingCycles": 659124224,
+      "otherCycles": 24841
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/mnist-L2-rvv/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/rvv",
+      "/assets/mnist/inputs/L2.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 20215.19738998823,
+    "counts": {
+      "rowProducts": 2,
+      "keySwitches": 69
+    },
+    "fingerprint": "5928758906659480510",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/rvv": "73afa2efbf3851d516f59708e68ea20abbaa0bd25162e1267a089d245a83eadb",
+      "/assets/mnist/inputs/L2.bin": "c85eaefe318da00ca713898145eab14d395e97b14c65a51ef36de492c0595709",
+      "/out/mnist-L2-rvv/measure/console.log": "f90086c3a9b5b10b3d945564e2823237e3bf75b605ae7f234576db8ddb81228f",
+      "/out/mnist-L2-rvv/measure/stats.txt": "72f19acdab00db841557e33c21873aaf77c6e7ce5164e39de7e63f754e1a4d9a",
+      "/out/mnist-L2-rvv/measure/config.ini": "722c254997fcb2c4f26ca5b5ab10af3cf098cb41eb570b85c5f2f6f6c055e9b0"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/mnist-L2-rvv/measure/accepted.json",
+      "sha256": "ebe843109114bc255ca06724af55a925391e670f63976d421a961e1069317c05"
+    }
+  },
+  "mnist-L2-scalar": {
+    "task": {
+      "id": "mnist-L2-scalar",
+      "method": "scalar",
+      "n": 4096,
+      "rows": 64,
+      "columns": 64,
+      "layer": 2,
+      "fixture": "/assets/mnist/inputs/L2.bin"
+    },
+    "cycles": {
+      "onlineCycles": 4066522330,
+      "rowCycles": 96242174,
+      "extractionCycles": 141412173,
+      "packingCycles": 3828842530,
+      "otherCycles": 25453
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/mnist-L2-scalar/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/scalar",
+      "/assets/mnist/inputs/L2.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 30690.224285473116,
+    "counts": {
+      "rowProducts": 2,
+      "keySwitches": 69
+    },
+    "fingerprint": "5928758906659480510",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/scalar": "2b00077422f1a372f3f6b3d74e4df3297fd5c1d200beaf68cc938ce3902bcf82",
+      "/assets/mnist/inputs/L2.bin": "c85eaefe318da00ca713898145eab14d395e97b14c65a51ef36de492c0595709",
+      "/out/mnist-L2-scalar/measure/console.log": "86db9125407fc7fedc00ba4bf289c03504dccea47a0ea421e8a64b2e6102dca2",
+      "/out/mnist-L2-scalar/measure/stats.txt": "feabae17944b04bf958a4ec9597b38294817df403fc9f80c6fe4a2d9b59c56ac",
+      "/out/mnist-L2-scalar/measure/config.ini": "cfb86de0e1129ef0db651f3713536a1ca61291dee59375c8c1775d2ccafc8c5a"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/mnist-L2-scalar/measure/accepted.json",
+      "sha256": "9922a3958c7b7438098873149e930b2adda9f2f01c1dbd160293fcb1c70c38ae"
+    }
+  },
+  "mnist-L3-ntt-only": {
+    "task": {
+      "id": "mnist-L3-ntt-only",
+      "method": "ntt-only",
+      "n": 4096,
+      "rows": 10,
+      "columns": 64,
+      "layer": 3,
+      "fixture": "/assets/mnist/inputs/L3.bin"
+    },
+    "cycles": {
+      "onlineCycles": 645370384,
+      "rowCycles": 37018636,
+      "extractionCycles": 35138430,
+      "packingCycles": 573205271,
+      "otherCycles": 8047
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/mnist-L3-ntt-only/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/ntt-only",
+      "/assets/mnist/inputs/L3.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 19228.30184470862,
+    "counts": {
+      "rowProducts": 2,
+      "keySwitches": 23
+    },
+    "fingerprint": "11081624731240736230",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/ntt-only": "b158797f27a371a8b70eddf96f9d9247c6e9a648b508af5a4ce1d9e28e780eaa",
+      "/assets/mnist/inputs/L3.bin": "8b3b9bb175d5f511499d466788aabf3a998d03e228d66b8473946dc67b68d9f0",
+      "/out/mnist-L3-ntt-only/measure/console.log": "ba22893cc4a849df44d7461c578e9042bc88983caec2f1767ecc4ec536f9b09a",
+      "/out/mnist-L3-ntt-only/measure/stats.txt": "8f5ecc5423e2b17208fbf80c27e8d34211c3db3c828cdb7d6cdbbe17c620e1ed",
+      "/out/mnist-L3-ntt-only/measure/config.ini": "93cfceb2fb8c9475d025f222de9ee006992ae79d6db9fd8430054b4d728c5b23"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/mnist-L3-ntt-only/measure/accepted.json",
+      "sha256": "d9bc3b583c8fc66e486853f1d76e38894c665836fedf8e73d34c74e755a4ed6d"
+    }
+  },
+  "mnist-L3-rvv": {
+    "task": {
+      "id": "mnist-L3-rvv",
+      "method": "rvv",
+      "n": 4096,
+      "rows": 10,
+      "columns": 64,
+      "layer": 3,
+      "fixture": "/assets/mnist/inputs/L3.bin"
+    },
+    "cycles": {
+      "onlineCycles": 244685472,
+      "rowCycles": 18014629,
+      "extractionCycles": 7940115,
+      "packingCycles": 218723036,
+      "otherCycles": 7692
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/mnist-L3-rvv/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/rvv",
+      "/assets/mnist/inputs/L3.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 18410.012265687343,
+    "counts": {
+      "rowProducts": 2,
+      "keySwitches": 23
+    },
+    "fingerprint": "11081624731240736230",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/rvv": "73afa2efbf3851d516f59708e68ea20abbaa0bd25162e1267a089d245a83eadb",
+      "/assets/mnist/inputs/L3.bin": "8b3b9bb175d5f511499d466788aabf3a998d03e228d66b8473946dc67b68d9f0",
+      "/out/mnist-L3-rvv/measure/console.log": "6a224417c1f13f39483b95d9a4d598318052ca29a8cf543a2253a7d18784f395",
+      "/out/mnist-L3-rvv/measure/stats.txt": "f1d178b31078afa210b0cb3a2eee3f83fbc50e46cd05f9a70c8aefc4eab3a296",
+      "/out/mnist-L3-rvv/measure/config.ini": "e9f22f22bd72772514fad2f17bf3e6ed90099d8e4aaea869180a670869a4a0da"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/mnist-L3-rvv/measure/accepted.json",
+      "sha256": "23edf5467e4862b886c3504be7b80078cd04648215826c26170167f4eba4f330"
+    }
+  },
+  "mnist-L3-scalar": {
+    "task": {
+      "id": "mnist-L3-scalar",
+      "method": "scalar",
+      "n": 4096,
+      "rows": 10,
+      "columns": 64,
+      "layer": 3,
+      "fixture": "/assets/mnist/inputs/L3.bin"
+    },
+    "cycles": {
+      "onlineCycles": 1393342791,
+      "rowCycles": 95740115,
+      "extractionCycles": 35525563,
+      "packingCycles": 1262069214,
+      "otherCycles": 7899
+    },
+    "command": [
+      "/sim/gem5.opt",
+      "-d",
+      "/out/mnist-L3-scalar/measure",
+      "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+      "--cpu-type",
+      "o3",
+      "--vlen",
+      "512",
+      "--mem-size",
+      "8GiB",
+      "/extra/bin/scalar",
+      "/assets/mnist/inputs/L3.bin",
+      "measure",
+      "materialized",
+      "off",
+      "0",
+      "0",
+      "0"
+    ],
+    "host_elapsed_seconds": 22291.442066969816,
+    "counts": {
+      "rowProducts": 2,
+      "keySwitches": 23
+    },
+    "fingerprint": "11081624731240736230",
+    "host_exit": 0,
+    "hashes": {
+      "/extra/bin/scalar": "2b00077422f1a372f3f6b3d74e4df3297fd5c1d200beaf68cc938ce3902bcf82",
+      "/assets/mnist/inputs/L3.bin": "8b3b9bb175d5f511499d466788aabf3a998d03e228d66b8473946dc67b68d9f0",
+      "/out/mnist-L3-scalar/measure/console.log": "cf5f6a389e33fb3dc45f5d05a9456517c4eb39451eba83ff73a86499f8acea43",
+      "/out/mnist-L3-scalar/measure/stats.txt": "f1dba4accaf5cdc42a444f79c9781bc610b3efd9b3a2c0a8cb32ac58b61065a5",
+      "/out/mnist-L3-scalar/measure/config.ini": "ab08cf397395ce92bdb856f866825117cb86cd5c3080ebccb88e873359463fdb"
+    },
+    "original_record": {
+      "path": "runs/comparison-queue-20261128-v2/mnist-L3-scalar/measure/accepted.json",
+      "sha256": "6c9b2dc5aa77bf25223be396ad97d6ab6995c958a73214f01269de1a77bd3d66"
+    }
+  }
+}

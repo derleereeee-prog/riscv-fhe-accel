@@ -1,0 +1,40 @@
+{
+  "layer": 2,
+  "cycles": {
+    "onlineCycles": 81045223,
+    "rowCycles": 2343882,
+    "extractionCycles": 31926403,
+    "packingCycles": 46748204,
+    "otherCycles": 26734
+  },
+  "key_switches": 69,
+  "row_products": 2,
+  "command": [
+    "/sim/gem5.opt",
+    "-d",
+    "/out/L2-measure-v1/measure",
+    "/repo/standalone/reproduction/cham_hmvp/gem5/main.py",
+    "--cpu-type",
+    "o3",
+    "--vlen",
+    "512",
+    "--mem-size",
+    "8GiB",
+    "/assets/mnist/bin/allopt",
+    "/assets/mnist/inputs/L2.bin",
+    "measure",
+    "fused",
+    "direct",
+    "7",
+    "0",
+    "0",
+    "0"
+  ],
+  "host_exit": 0,
+  "hashes": {
+    "console.log": "a979a0bcc63da3c837a62f884f596e38059a12ff3f44d4c057eed578beb7cd4c",
+    "config.ini": "b2e9da006a37e10b87ac06bd3c8f42919dbac5612c34e50889bde9bc7440912f",
+    "stats.txt": "da8bcd9828a84b0d73ea2882ab975c200b1fb3d675c5dae1eecca1c53a883002",
+    "L2.bin": "c85eaefe318da00ca713898145eab14d395e97b14c65a51ef36de492c0595709"
+  }
+}

@@ -1,6 +1,6 @@
 # Evidence coverage for the current manuscript
 
-The project writing entry is `paper/draft6_single.tex` in the working workspace. Final English pagination and submission binding remain open. The archived October `draft_v7` is an earlier review snapshot.
+The table records the November artifact coverage. For the current December manuscript and later measurements, use the [December evidence and reproduction entry](RELEASE.md#results).
 
 | Current manuscript material | Evidence and replay status |
 |---|---|

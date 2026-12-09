@@ -1,0 +1,29 @@
+{
+  "state": "PASS",
+  "host_exit": 0,
+  "hardware_matches_failed_o3": true,
+  "gates": {
+    "EXACT_SEAL_CIPHERTEXT": "PASS",
+    "ALL_DECODED_COEFFICIENTS": "PASS",
+    "PLAN_OBSERVED_COUNTS": "PASS"
+  },
+  "fingerprint": "1228530063982273532",
+  "counts": {
+    "rowProducts": 32,
+    "keySwitches": 65
+  },
+  "cycles": {
+    "onlineCycles": 53575235,
+    "rowCycles": 13633988,
+    "extractionCycles": 2053247,
+    "packingCycles": 37867812,
+    "otherCycles": 20188
+  },
+  "sha256": {
+    "console.log": "ae8b47151c93d9b652e7c7c987f6f1695d560dbb8c10c157f100e6e10bfd9170",
+    "stats.txt": "4b70c8a5df880506ca2006ae01a8b41ea80d758352c23458a95d4c1dedb49777",
+    "config.ini": "fdd98da66cf17549f6397b62f8cc4a5ab0d8752cf2ed6b7ef9a38da038ddbace",
+    "host-time.txt": "c13ff5d798345ec066ee4579e23059ed39ce9e97fbb874b97ae08103ffaa0dd2",
+    "exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

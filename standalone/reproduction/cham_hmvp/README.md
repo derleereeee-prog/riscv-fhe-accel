@@ -17,6 +17,6 @@ The second command rebuilds the frozen RVV programs and runs QEMU functional gat
 
 ## MNIST
 
-[MNIST_README.md](MNIST_README.md) describes the three independently verified layers and the one-layer timing entry. Use the frozen executable hash from [ASSETS.json](ASSETS.json). The gem5 repair and source commit are in [gem5](gem5). No large binaries, fixtures, build outputs or raw run logs are tracked. The asset manifest identifies the required bytes. A downloadable GitHub asset release remains pending.
+[MNIST_README.md](MNIST_README.md) describes the three independently verified layers and the one-layer timing entry. Use the frozen executable hash from [ASSETS.json](ASSETS.json). The gem5 repair and source commit are in [gem5](gem5). No large binaries, fixtures, build outputs or raw run logs are tracked. The asset manifest identifies the required bytes. The [December release](RELEASE.md) provides the assets, original measurement evidence and the complete MNIST comparison.
 
 Launch at most one layer at a time on the tested WSL host. The accepted 10×64 execution took about 9.5 hours of wall time.

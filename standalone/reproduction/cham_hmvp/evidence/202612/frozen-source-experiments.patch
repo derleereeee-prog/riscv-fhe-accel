@@ -1,0 +1,200 @@
+--- a/source/standalone/benchmark/coefficient_hmvp/public_cham.h
++++ b/source/standalone/benchmark/coefficient_hmvp/public_cham.h
+@@ -78,6 +78,8 @@
+                                      unsigned wavefrontMode = 0, unsigned inverseModdownMode = 0,
+                                      unsigned packingScheduleMode = 0);
+ RawRnsCiphertext EvalPublicCham(const PublicChamPrepared &, PublicChamStats * = nullptr);
++RawRnsCiphertext EvalPublicChamInputs(const PublicChamPrepared &,
++    const std::vector<RawRnsCiphertext> &, PublicChamStats *);
+ // key.terms must be the prepared NTT representation, never fixture coefficient data.
+ RawRnsCiphertext EvalPublicChamGalois(const RawRnsCiphertext &, const PublicChamKey &,
+                                       const QpToQParameters &,
+--- a/source/standalone/benchmark/coefficient_hmvp/public_cham.cpp
++++ b/source/standalone/benchmark/coefficient_hmvp/public_cham.cpp
+@@ -998,12 +998,29 @@
+ }
+ #endif
+ RawRnsCiphertext EvalPublicCham(const PublicChamPrepared &prepared, PublicChamStats *stats) {
++    return EvalPublicChamInputs(prepared, prepared.fixture.inputs, stats);
++}
++
++RawRnsCiphertext EvalPublicChamInputs(const PublicChamPrepared &prepared,
++        const std::vector<RawRnsCiphertext> &input, PublicChamStats *stats) {
++    if (input.empty() || input.size() != prepared.fixture.inputs.size())
++        throw std::invalid_argument("prepared input blocks differ");
++    for (size_t i = 0; i < input.size(); ++i) {
++        const auto &original = prepared.fixture.inputs[i];
++        const auto &replacement = input[i];
++        if (replacement.ringDimension != original.ringDimension ||
++            replacement.componentCount != original.componentCount ||
++            replacement.moduli != original.moduli ||
++            replacement.coefficients.size() != original.coefficients.size())
++            throw std::invalid_argument("prepared input representation differs");
++    }
++
+     const auto &f = prepared.fixture;
+     const auto &p = f.parameters;
+     PublicChamStats s;
+     uint64_t start = ticks(), rstart = start;
+     std::vector<RawRnsCiphertext> inputNtt;
+-    for (const auto &c : f.inputs) {
++    for (const auto &c : input) {
+         auto transformed = AllocateRawRnsCiphertext(p.ringDimension, 2, c.moduli);
+         for (size_t t = 0; t < c.moduli.size(); ++t)
+             for (uint32_t component = 0; component < 2; ++component)
+@@ -1014,7 +1031,7 @@
+     }
+     uint32_t padded = ceil2(f.rows);
+     std::vector<RawRnsCiphertext> leaves(padded);
+-    size_t colBlocks = f.inputs.size(), rowBlocks = f.weights.size() / colBlocks;
++    size_t colBlocks = input.size(), rowBlocks = f.weights.size() / colBlocks;
+     if (f.weights.size() != rowBlocks * colBlocks || rowBlocks * f.subRows != padded)
+         throw std::invalid_argument("public packed shape");
+     auto keyFor = [&](uint32_t g) -> const PublicChamKey & {
+@@ -1110,7 +1127,7 @@
+     };
+     try {
+     for (size_t b = 0; b < rowBlocks; b++) {
+-        auto acc = AllocateRawRnsCiphertext(p.ringDimension, 2, f.inputs[0].moduli);
++        auto acc = AllocateRawRnsCiphertext(p.ringDimension, 2, input[0].moduli);
+         for (size_t j = 0; j < colBlocks; j++) {
+             const auto &w = f.weights[b * colBlocks + j];
+             for (size_t t = 0; t < 3; t++) {
+--- a/source/standalone/benchmark/coefficient_hmvp/public_cham_allopt_rvv.c
++++ b/source/standalone/benchmark/coefficient_hmvp/public_cham_allopt_rvv.c
+@@ -65,13 +65,29 @@
+                 vuint64m2_t od=__riscv_vset_v_u64m1_u64m2(__riscv_vlmul_ext_v_u64m1_u64m2(r1),1,r3);
+                 vuint64m2_t zi=__riscv_vle64_v_u64m2(zip,16);
+                 ev=__riscv_vrgather_vv_u64m2(ev,zi,16);od=__riscv_vrgather_vv_u64m2(od,zi,16);
++#ifdef CHAM_ABLATE_FORWARD_MATERIALIZE
++                __riscv_vse64_v_u64m1(output+4*b, __riscv_vget_v_u64m2_u64m1(ev,0),8);
++                __riscv_vse64_v_u64m1(output+4*b+8, __riscv_vget_v_u64m2_u64m1(od,0),8);
++                __riscv_vse64_v_u64m1(output+4*b+16, __riscv_vget_v_u64m2_u64m1(ev,1),8);
++                __riscv_vse64_v_u64m1(output+4*b+24, __riscv_vget_v_u64m2_u64m1(od,1),8);
++#else
+                 cham_ntt_m1_resident(4*b,__riscv_vget_v_u64m2_u64m1(ev,0),__riscv_vget_v_u64m2_u64m1(od,0),8);
+                 cham_ntt_m1_resident(4*b+16,__riscv_vget_v_u64m2_u64m1(ev,1),__riscv_vget_v_u64m2_u64m1(od,1),8);
++#endif
+             } else {
+                 __riscv_vsse64_v_u64m1(output+4*b,32,r0,8);__riscv_vsse64_v_u64m1(output+4*b+1,32,r1,8);
+                 __riscv_vsse64_v_u64m1(output+4*b+2,32,r2,8);__riscv_vsse64_v_u64m1(output+4*b+3,32,r3,8);
+             }
+         }
++#ifdef CHAM_ABLATE_FORWARD_MATERIALIZE
++        if (stage+1==p->pairs) {
++            for (uint32_t offset=0;offset<p->n;offset+=16) {
++                vuint64m1_t even=__riscv_vle64_v_u64m1(output+offset,8);
++                vuint64m1_t odd=__riscv_vle64_v_u64m1(output+offset+8,8);
++                cham_ntt_m1_resident(offset,even,odd,8);
++            }
++        }
++#endif
+         uint64_t *swap=input;input=output;output=swap;
+     }
+     cham_ntt_m1.mode=0;
+--- /dev/null
++++ b/source/standalone/benchmark/coefficient_hmvp/bench_public_cham_reuse.cpp
+@@ -0,0 +1,103 @@
++#include "public_cham.h"
++#include <array>
++#include <iostream>
++#include <stdexcept>
++#include <string_view>
++#include <utility>
++
++using namespace coefficient_hmvp;
++
++static uint64_t cycles() {
++    uint64_t value;
++    asm volatile("rdcycle %0" : "=r"(value) :: "memory");
++    return value;
++}
++
++static bool equal(const RawRnsCiphertext &a, const RawRnsCiphertext &b) {
++    return a.ringDimension == b.ringDimension && a.componentCount == b.componentCount &&
++           a.moduli == b.moduli && a.coefficients == b.coefficients;
++}
++
++static void validate_preparation(const PublicChamFixture &a, const PublicChamFixture &b) {
++    if (a.rows != b.rows || a.columns != b.columns || a.baseBits != b.baseBits ||
++        a.subRows != b.subRows || a.subColumns != b.subColumns ||
++        a.parameters.ringDimension != b.parameters.ringDimension ||
++        a.parameters.retainedModuli != b.parameters.retainedModuli ||
++        a.parameters.specialModulus != b.parameters.specialModulus ||
++        a.secret.coefficients != b.secret.coefficients ||
++        a.weightRowMap != b.weightRowMap || a.weights.size() != b.weights.size() ||
++        a.keys.size() != b.keys.size())
++        throw std::invalid_argument("reuse preparation identity differs");
++    for (size_t i = 0; i < a.weights.size(); ++i)
++        if (!equal(a.weights[i], b.weights[i]))
++            throw std::invalid_argument("reuse weights differ");
++    for (size_t i = 0; i < a.keys.size(); ++i) {
++        if (a.keys[i].index != b.keys[i].index || a.keys[i].terms.size() != b.keys[i].terms.size())
++            throw std::invalid_argument("reuse key identities differ");
++        for (size_t j = 0; j < a.keys[i].terms.size(); ++j)
++            if (!equal(a.keys[i].terms[j], b.keys[i].terms[j]))
++                throw std::invalid_argument("reuse key terms differ");
++    }
++}
++
++int main(int argc, char **argv) {
++    try {
++        constexpr size_t runs = 10;
++        const bool decode = argc == runs+2 && std::string_view(argv[runs+1]) == "--decode";
++        if (argc != runs+1 && !decode)
++            throw std::invalid_argument("provide ten 64x64 fixtures and optional --decode");
++        std::array<PublicChamFixture, runs> fixtures;
++        for (size_t i = 0; i < runs; ++i) {
++            fixtures[i] = ReadPublicChamFixture(argv[i+1]);
++            validate_preparation(fixtures[0], fixtures[i]);
++            if (fixtures[i].inputs.size() != 1)
++                throw std::invalid_argument("expected one input ciphertext");
++            for (size_t j = 0; j < i; ++j)
++                if (equal(fixtures[j].inputs[0], fixtures[i].inputs[0]))
++                    throw std::invalid_argument("duplicate input ciphertext");
++        }
++        const auto &f = fixtures[0];
++        if (f.rows != 64 || f.columns != 64 || f.parameters.ringDimension != 4096)
++            throw std::invalid_argument("unexpected reuse workload");
++        std::array<RawRnsCiphertext, runs> outputs;
++        std::array<PublicChamStats, runs> stats;
++        std::array<uint64_t, runs> elapsed;
++        const auto begin = cycles();
++        const auto prepared = PreparePublicCham(f, true, true, 7);
++        const auto setup = cycles()-begin;
++        const auto loop = cycles();
++        for (size_t i = 0; i < runs; ++i) {
++            outputs[i] = EvalPublicChamInputs(prepared, fixtures[i].inputs, &stats[i]);
++            elapsed[i] = cycles()-loop;
++        }
++        std::cout << "setupCycles=" << setup << '\n';
++        constexpr size_t stride = 64;
++        for (size_t i = 0; i < runs; ++i) {
++            const auto &out = outputs[i];
++            const auto &fixture = fixtures[i];
++            const auto &s = stats[i];
++            if (!equal(out, fixture.reference))
++                throw std::runtime_error("reuse exact SEAL mismatch at "+std::to_string(i));
++            for (uint32_t j = 0; decode && j < f.parameters.ringDimension; ++j) {
++                uint64_t value = DecodeChamQResidues(DecryptRawRlweCoefficient(
++                    out, fixture.secret, j), fixture.baseBits, fixture.parameters);
++                if (value != (j%stride == 0 ? fixture.expected[j/stride] : 0))
++                    throw std::runtime_error("reuse decoded mismatch at "+std::to_string(i));
++            }
++            if (s.keySwitches != 69 || s.rowProducts != 2 ||
++                s.decompositionForward != 414 || s.keyInverse != 414 ||
++                s.keyProducts != 828 || s.extraction != 64 ||
++                s.onlineCycles != s.rowCycles+s.extractionCycles+s.packingCycles+s.otherCycles)
++                throw std::runtime_error("reuse count mismatch at "+std::to_string(i));
++            std::cout << "call=" << i+1 << " onlineCycles=" << s.onlineCycles
++                      << " elapsedCycles=" << elapsed[i]
++                      << " setupPlusElapsedCycles=" << setup+elapsed[i] << '\n';
++        }
++        std::cout << "REUSE_EXACT_AND_COUNTS=PASS\n"
++                  << "REUSE_DECODED=" << (decode ? "PASS" : "NOT_RUN") << '\n';
++        return 0;
++    } catch (const std::exception &e) {
++        std::cerr << e.what() << '\n';
++        return 1;
++    }
++}

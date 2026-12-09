@@ -1,0 +1,58 @@
+{
+  "gem5_sha256": "2ca3912dd1c753850239d9345d17324d25692887aa11916954ff62538e25b7f5",
+  "ablation": {
+    "guest": [
+      "allopt-materialize",
+      "ablation-fixture.bin",
+      "measure",
+      "fused",
+      "direct",
+      "7",
+      "0",
+      "0",
+      "0"
+    ],
+    "reference": {
+      "N": "4096",
+      "rows": "64",
+      "columns": "64",
+      "OUTPUT_FINGERPRINT": "438937881833710923",
+      "keySwitches": "69",
+      "rowProducts": "2",
+      "keyProducts": "828",
+      "keyInverse": "414"
+    },
+    "sha256": {
+      "allopt-materialize": "54f1641fb3cf5a11f94377c37910140f03b1bc9a213170614358289358107173",
+      "ablation-fixture.bin": "29e9577abe07b9806ab93b004e65cd5a4d9138fee29a1d9fe107df6026a2d3f3"
+    }
+  },
+  "reuse": {
+    "guest": [
+      "allopt-reuse-v2",
+      "L2-s3.bin",
+      "L2-s2.bin",
+      "L2-s1.bin",
+      "L2-s18.bin",
+      "L2-s4.bin",
+      "L2-s8.bin",
+      "L2-s11.bin",
+      "L2-s0.bin",
+      "L2-s61.bin",
+      "L2-s7.bin"
+    ],
+    "sha256": {
+      "allopt-reuse-v2": "3361638c69a8a0c8fc4a9ecb912dc66bc7434b5ae0502f08b66950a1581690d2",
+      "L2-s3.bin": "6e8142a01305d9be4817ba1f8b90f70ac7deb245432e51b1c0f8f8bfde395248",
+      "L2-s2.bin": "15ee0b680cba8605f87f288d6c3c0dd23079e9b1ce83936d1a2a3f3e7b5331b0",
+      "L2-s1.bin": "b9daf7520a1416c27d7694537d52ee0a151471cf4cc3b4c9772e7b47a8312364",
+      "L2-s18.bin": "b340e01bbcb52c1de0c8bf4d8f8dc00fb49a228c29fb60e5da9f9c9dddbbfdb5",
+      "L2-s4.bin": "d7634e0f7bad38b4df5d5e1dd0ebb4141047b34ced984ec5011b9b803a904131",
+      "L2-s8.bin": "44be35a09d73c454fba5181e5773a3916b457ead99b787164d5406f0c8b8f5b3",
+      "L2-s11.bin": "c196b715cc43f0f5ac8d64b4300358e242ded2a4a30dee7eb1827dd4bd1d7643",
+      "L2-s0.bin": "c85eaefe318da00ca713898145eab14d395e97b14c65a51ef36de492c0595709",
+      "L2-s61.bin": "cb5d063de5aacaed5b5381d5645525ba2817548a700ef6b3d2af68cba4447ecf",
+      "L2-s7.bin": "e51eb32b299c02fd2d91a18c2e59b119981b885f3e01d45bb85a6c82bd7a0d28"
+    }
+  }
+}
